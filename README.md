@@ -29,6 +29,7 @@
 </td>
 </tr>
 </table>
+
 ## Sobre o projeto
 
 Classificação da profissão de bonecas Barbie a partir de fotos. Projeto final da disciplina Tópicos Avançados em Sistemas Inteligentes (2026.2).
