@@ -1,7 +1,10 @@
 # configurações usadas em todos os notebooks
 
-# profissões que o modelo vai classificar (a posição na lista vira o rótulo: medica = 0, chef = 1...)
-classes = ["medica", "chef", "astronauta", "veterinaria", "piloto"]
+# profissões que o modelo vai classificar (a posição na lista vira o rótulo: medica = 0, bailarina = 1...)
+classes = ["medica", "bailarina", "professora", "chef", "astronauta"]
+
+# máximo de imagens da mesma boneca, para nenhuma dominar a classe
+max_por_boneca = 8
 
 # número fixo para a aleatoriedade, assim os resultados se repetem
 seed = 42
