@@ -1,6 +1,10 @@
 # imagens e pesos ficam no google drive
-data/
+# (metadata.csv e splits.csv continuam no github)
+data/raw/
+data/curated/
+pesos/
 *.pt
+*.joblib
 *.zip
 
 # arquivos temporários do python e do jupyter
