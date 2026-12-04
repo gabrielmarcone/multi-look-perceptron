@@ -1,0 +1,16 @@
+# configurações usadas em todos os notebooks
+
+# profissões que o modelo vai classificar (a posição na lista vira o rótulo: medica = 0, chef = 1...)
+classes = ["medica", "chef", "astronauta", "veterinaria", "piloto"]
+
+# número fixo para a aleatoriedade, assim os resultados se repetem
+seed = 42
+
+# tamanho das imagens que entram nas redes
+img_size = 224
+
+# pasta do google drive onde ficam as imagens e os pesos
+pasta_drive = "/content/drive/MyDrive/barbie-profissoes"
+pasta_dados = pasta_drive + "/data"
+pasta_pesos = pasta_drive + "/pesos"
+pasta_resultados = pasta_drive + "/resultados"

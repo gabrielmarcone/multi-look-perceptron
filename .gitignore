@@ -1,0 +1,8 @@
+# imagens e pesos ficam no google drive
+data/
+*.pt
+*.zip
+
+# arquivos temporários do python e do jupyter
+__pycache__/
+.ipynb_checkpoints/

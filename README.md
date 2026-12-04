@@ -29,3 +29,14 @@
 </td>
 </tr>
 </table>
+## Sobre o projeto
+
+Classificação da profissão de bonecas Barbie a partir de fotos. Projeto final da disciplina Tópicos Avançados em Sistemas Inteligentes (2026.2).
+
+## Como rodar
+
+1. Adicione a pasta `barbie-profissoes` (compartilhada no Drive) ao seu **Meu Drive**.
+2. Abra `notebooks/00_setup.ipynb` no Colab, ative a GPU e rode.
+3. Rode os outros notebooks em ordem.
+
+As imagens e os pesos ficam no Google Drive, não no GitHub.
