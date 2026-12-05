@@ -4,7 +4,8 @@
 classes = ["medica", "bailarina", "professora", "chef", "astronauta"]
 
 # máximo de imagens da mesma boneca, para nenhuma dominar a classe
-max_por_boneca = 8
+# (começou em 8; subimos para 15 porque há poucos produtos distintos por profissão)
+max_por_boneca = 15
 
 # número fixo para a aleatoriedade, assim os resultados se repetem
 seed = 42
