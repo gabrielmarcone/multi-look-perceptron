@@ -1,7 +1,10 @@
 torch
 torchvision
-scikit-learn
+scikit-learn==1.9.1
 scikit-image
 numpy
+pandas
 matplotlib
 pillow
+ddgs
+imagehash
