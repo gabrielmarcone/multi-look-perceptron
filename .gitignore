@@ -6,6 +6,7 @@ pesos/
 *.pt
 *.joblib
 *.zip
+*.npz
 
 # arquivos temporários do python e do jupyter
 __pycache__/

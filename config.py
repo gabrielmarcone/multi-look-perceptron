@@ -18,3 +18,6 @@ pasta_drive = "/content/drive/MyDrive/barbie-profissoes"
 pasta_dados = pasta_drive + "/data"
 pasta_pesos = pasta_drive + "/pesos"
 pasta_resultados = pasta_drive + "/resultados"
+
+# imagens já padronizadas e segmentadas pelo notebook 03 (versões A e B em 256x256)
+arquivo_preprocessadas = pasta_dados + "/preprocessadas.npz"

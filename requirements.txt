@@ -2,6 +2,7 @@ torch
 torchvision
 scikit-learn==1.9.1
 scikit-image
+scipy
 numpy
 pandas
 matplotlib
