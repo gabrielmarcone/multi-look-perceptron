@@ -1,0 +1,51 @@
+arquivo,classe,boneca_id,acessorio,x0,y0,x1,y1,observacao
+medica/0a635e50c1d8.jpg,medica,medica_bebes_verde,estetoscópio,80,64,108,120,na caixa; foto com reflexo
+medica/0615961fee40.jpg,medica,medica_vestido_marinho,estetoscópio,60,60,96,104,o tubo escuro se confunde com o vestido azul-marinho
+medica/0d58d8315c6c.jpg,medica,medica_rosa_lilas,estetoscópio,58,36,90,70,
+medica/354e2271c819.jpg,medica,medica_careers_2015,estetoscópio,70,58,100,84,na caixa
+medica/1e4e3c98214c.jpg,medica,medica_bebes_verde,estetoscópio,92,58,122,130,na caixa
+medica/6897a443f6a6.jpg,medica,medica_vestido_marinho,estetoscópio,104,54,132,124,
+medica/40bd9f61db53.jpg,medica,medica_rosa_lilas,estetoscópio,144,48,180,138,duas bonecas: coberto só o da boneca fora da caixa
+medica/43520e79aa36.jpg,medica,medica_careers_2015,estetoscópio,76,54,112,106,na caixa
+medica/21e37ef9dad8.jpg,medica,medica_bebes_verde,estetoscópio,66,48,104,138,
+medica/a8cfb7219f33.jpg,medica,medica_vestido_marinho,estetoscópio,100,44,128,124,
+bailarina/031d8b11736b.jpg,bailarina,bailarina_lago_dos_cisnes_colecao,,,,,,sapatilhas escondidas pelo tutu e pela caixa
+bailarina/26de5b3edc9a.jpg,bailarina,bailarina_ballet_wishes_rosa_claro,sapatilhas,124,126,156,180,par de sapatilhas solto dentro da caixa
+bailarina/59b6b7a0da07.jpg,bailarina,bailarina_i_can_be,sapatilhas,110,228,184,256,pés afastados: a caixa cobre os dois
+bailarina/863d06e22ec5.jpg,bailarina,bailarina_ballet_wishes_lilas,sapatilhas,116,212,140,240,na caixa
+bailarina/f19747d659c0.jpg,bailarina,bailarina_maria_tallchief,sapatilhas,192,214,230,256,duas bonecas: coberto só o da boneca fora da caixa
+bailarina/4566c0ee64a6.jpg,bailarina,bailarina_rosa_verde_fundo,sapatilhas,96,194,146,230,
+bailarina/dd9d5b335ffa.jpg,bailarina,bailarina_suporte_prata,sapatilhas,126,192,150,216,
+bailarina/03ad8d76cb3c.jpg,bailarina,bailarina_lago_dos_cisnes_colecao,,,,,,sapatilhas escondidas pelo tutu e pela caixa
+bailarina/2b4e1cb51799.jpg,bailarina,bailarina_ballet_wishes_rosa_claro,sapatilhas,146,206,180,236,na caixa; pouco visíveis
+bailarina/626778941501.jpg,bailarina,bailarina_i_can_be,sapatilhas,130,192,170,236,
+professora/02c77a613121.jpg,professora,professora_blusa_rosa_saia_floral,globo,108,90,144,132,na caixa
+professora/33c95165038d.jpg,professora,professora_teacher_barbie_1995,lousa,150,56,226,126,na caixa
+professora/a1da3e48201b.jpg,professora,professora_caixa_sjoele,lousa,142,28,210,78,na caixa
+professora/069e75f7d52a.jpg,professora,professora_blusa_rosa_saia_floral,globo,108,208,160,256,
+professora/4882cdf4a458.jpg,professora,professora_teacher_barbie_1995,lousa,156,44,244,118,na caixa
+professora/0b77ae973f3c.jpg,professora,professora_blusa_rosa_saia_floral,globo,112,94,148,136,na caixa
+professora/4bc3ddb2492e.jpg,professora,professora_teacher_barbie_1995,lousa,148,40,240,116,na caixa
+professora/15914ff57d68.jpg,professora,professora_blusa_rosa_saia_floral,globo,118,206,162,256,
+professora/67e1b4cd97cb.jpg,professora,professora_teacher_barbie_1995,lousa,154,66,204,122,na caixa; foto escura
+professora/1e04cab49517.jpg,professora,professora_blusa_rosa_saia_floral,globo,118,204,162,256,
+chef/0ed1b879ee16.jpg,chef,chef_padaria_cupcake,tigela,138,86,176,114,sem touca
+chef/12416041d50d.jpg,chef,chef_pizza,batedeira,192,92,226,126,sem touca
+chef/4370c519a826.jpg,chef,chef_cookie_bdt28,touca,114,26,154,54,na caixa
+chef/4a3d9cd19ad5.jpg,chef,chef_cozinha_grande_rosa,batedeira,156,74,190,120,na caixa; sem touca
+chef/eaec506c6345.jpg,chef,chef_bolo_bll70,touca,156,0,200,32,
+chef/23556702681f.jpg,chef,chef_cozinha_rosa_pequena,touca,144,36,172,58,
+chef/30bd4552b05b.jpg,chef,chef_padaria_cupcake,cupcake,146,96,180,130,sem touca
+chef/8662f4fe5bac.jpg,chef,chef_pizza,touca,44,4,84,32,
+chef/df1215d2ec6a.jpg,chef,chef_cookie_bdt28,touca,80,0,118,24,
+chef/7854432d5951.jpg,chef,chef_cozinha_grande_rosa,panela,170,110,208,138,sem touca
+astronauta/2411e4194cc5.jpg,astronauta,astronauta_miss_1965,bandeira,152,140,226,234,sem capacete na foto
+astronauta/488ffac8b5f0.jpg,astronauta,astronauta_e_cientista,capacete,88,118,128,160,na caixa
+astronauta/3354d29430a5.jpg,astronauta,astronauta_miss_1965,capacete,88,132,112,164,na caixa
+astronauta/5741232941d5.jpg,astronauta,astronauta_e_cientista,capacete,84,120,126,162,na caixa
+astronauta/3aa2e7a210b0.jpg,astronauta,astronauta_miss_1965,capacete,78,120,108,152,na caixa
+astronauta/59ef3a4b61db.jpg,astronauta,astronauta_e_cientista,capacete,90,114,124,152,na caixa
+astronauta/3ec44556ba6f.jpg,astronauta,astronauta_miss_1965,capacete,72,78,110,126,
+astronauta/635a977d710a.jpg,astronauta,astronauta_e_cientista,capacete,76,12,120,60,capacete na cabeça: cobre também o rosto
+astronauta/61f43eb3f9c7.jpg,astronauta,astronauta_miss_1965,capacete,204,102,244,150,duas bonecas: coberto só o da boneca fora da caixa
+astronauta/96da7ee3476e.jpg,astronauta,astronauta_e_cientista,capacete,86,122,124,162,na caixa
