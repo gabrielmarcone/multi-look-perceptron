@@ -12,7 +12,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-etapa%206%20de%2010-ff1493?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-etapa%207%20de%2010-ff1493?style=for-the-badge)
 
 <br/>
 
@@ -47,7 +47,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 
 1. **Modelo linear sobre features feitas à mão** (cor HSV, HOG e LBP);
 2. **CNN própria**, treinada do zero;
-3. **Transfer learning com ResNet18** pré-treinada no ImageNet *(em andamento)*.
+3. **Transfer learning com ResNet18** pré-treinada no ImageNet.
 
 > [!NOTE]
 > **Pergunta de pesquisa:** o modelo reconhece a profissão pelos **acessórios** (estetoscópio, touca, capacete) ou só pela **cor e forma da roupa**?
@@ -109,7 +109,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 | 3 | Pré-processamento, segmentação e augmentation | `03_preprocessamento` | ✅ |
 | 4 | Modelo linear sobre features feitas à mão | `04_modelo_linear_features` | ✅ |
 | 5 | CNN própria | `05_cnn_propria` | ✅ |
-| 6 | Transfer learning com ResNet18 | `06_transfer_learning` | 💅 em andamento |
+| 6 | Transfer learning com ResNet18 | `06_transfer_learning` | ✅ |
 | 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ⏳ |
 | 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ⏳ |
 | 9 | Artigo científico (ABNT) | — | ⏳ |
@@ -261,7 +261,7 @@ entrada 3×224×224
 </details>
 
 <details>
-<summary><b>🔁 Etapa 6: ResNet18 com transfer learning (em andamento)</b></summary>
+<summary><b>🔁 Etapa 6: ResNet18 com transfer learning</b></summary>
 
 <br/>
 
@@ -287,14 +287,14 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 
 | Abordagem | Melhor configuração | F1-macro | Acurácia |
 |---|---|:---:|:---:|
-| 🚀 **CNN própria** | 4 blocos, sem augmentation, lr 1e-3 | **0,610 ± 0,058** | 0,618 |
+| 🔁 **ResNet18** | fases A + B, lr do `layer4` 1e-4, com augmentation | **0,800 ± 0,072** | 0,815 |
+| 🧠 CNN própria | 4 blocos, sem augmentation, lr 1e-3 | 0,610 ± 0,058 | 0,618 |
 | 📐 Regressão logística | versão B (recorte), C = 0,01 | 0,558 ± 0,080 | 0,568 |
 | 📐 SVM linear | versão B (recorte), C = 0,01 | 0,522 ± 0,040 | 0,530 |
 | 📐 k-NN (referência) | versão B (recorte), k = 1 | 0,389 ± 0,053 | 0,409 |
-| 🔁 ResNet18 | — | *em andamento* | — |
 
 <div align="center">
-<img src="docs/figuras/f1_por_classe.png" width="80%" alt="F1 por profissão: modelo linear e CNN própria"/>
+<img src="docs/figuras/f1_por_classe.png" width="80%" alt="F1 por profissão: modelo linear, CNN própria e ResNet18"/>
 </div>
 
 ### 🔍 O que já aprendemos
@@ -310,10 +310,15 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
   | cor + forma | 0,556 |
   | todas | **0,558** |
 
-- 🩰 **A bailarina é a profissão mais fácil** nos dois modelos (F1 de 0,78 na CNN), como a hipótese previa: a roupa já define a classe.
-- 👩‍🍳 **A chef é a mais difícil:** 19% delas são confundidas com médica, pela roupa branca. Também 18% das astronautas vão para chef.
+- 🩰 **A bailarina é a profissão mais fácil** nos três modelos (F1 de 0,91 na ResNet18), como a hipótese previa: a roupa já define a classe.
+- 👩‍🍳 **A chef era a mais difícil** no modelo linear e na CNN: 19% delas iam para médica, pela roupa branca. Na ResNet18 ela teve o maior ganho (F1 de 0,48 para 0,79) e só 10% vão para médica.
 - 🧠 **A CNN própria foi melhor na média** que o modelo linear (+0,052, ganhando em 4 de 5 folds). Mas, com só 5 folds, a diferença **não é estatisticamente significativa** (teste t pareado, p ≈ 0,30).
-- 📉 **A CNN treinada do zero ainda decora o treino:** F1 de cerca de 0,9 no treino contra 0,6 na validação. É o que a ResNet18 pré-treinada deve melhorar.
+- 📉 **A CNN treinada do zero decora o treino:** F1 de cerca de 0,9 no treino contra 0,6 na validação.
+- 🔁 **A ResNet18 pré-treinada é a melhor abordagem até aqui:** F1-macro de **0,800 ± 0,072**, ganhando da CNN própria em **5 de 5 folds** (+0,190 em média, p ≈ 0,02) e do modelo linear em 5 de 5 (+0,242, p ≈ 0,003). Todas as profissões melhoraram.
+- ✨ **O fine-tuning é o que faz a diferença:** só com a cabeça nova (backbone congelado), a ResNet18 ficou em 0,68 no fold 0, perto do modelo linear (0,69). Liberar o `layer4` acrescentou de 0,13 a 0,18. A taxa do `layer4` (1e-4 ou 3e-5) quase não mudou o resultado, e a augmentation ajudou um pouco (ao contrário da CNN).
+- 📚 **A professora, que devia ser a mais difícil, ficou em segundo lugar** na ResNet18 (F1 de 0,84). Ela acerta 95% das professoras, mas recebe muitas médicas (12%) e astronautas (13%).
+- 🚀 **A astronauta passou a ser a mais difícil** (F1 de 0,70, só 61% acertadas). É a classe com menos produtos distintos (12, só 2 em cada fold), então cada boneca pesa muito no resultado.
+- ⚠️ **A ResNet18 ainda decora o treino** (F1 de treino perto de 1,0), mas, por partir de features do ImageNet, chega bem mais longe na validação que a CNN treinada do zero.
 
 <details>
 <summary><b>📈 Ver matrizes de confusão e curvas de treino</b></summary>
@@ -322,13 +327,17 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 
 <div align="center">
 
-| Modelo linear (regressão logística, recorte) | CNN própria |
-|:---:|:---:|
-| <img src="docs/figuras/matriz_linear_validacao.png" width="100%" alt="matriz de confusão do modelo linear"/> | <img src="docs/figuras/matriz_cnn_validacao.png" width="100%" alt="matriz de confusão da CNN própria"/> |
+| Modelo linear (regressão logística, recorte) | CNN própria | ResNet18 |
+|:---:|:---:|:---:|
+| <img src="docs/figuras/matriz_linear_validacao.png" width="100%" alt="matriz de confusão do modelo linear"/> | <img src="docs/figuras/matriz_cnn_validacao.png" width="100%" alt="matriz de confusão da CNN própria"/> | <img src="docs/figuras/matriz_resnet18_validacao.png" width="100%" alt="matriz de confusão da ResNet18"/> |
 
 <img src="docs/figuras/curvas_cnn_cv.png" width="75%" alt="F1 de validação da CNN por época nos 5 folds"/>
 
 *F1 de validação da CNN a cada época, nos 5 folds: com a taxa de aprendizado descendo em cosseno, o treino se estabiliza no fim.*
+
+<img src="docs/figuras/resnet18_cv_e_comparacao.png" width="100%" alt="F1 de validação da ResNet18 por época nos 5 folds e comparação das três abordagens"/>
+
+*À esquerda, F1 de validação da ResNet18 a cada época nos 5 folds (a linha tracejada marca o início do fine-tuning). À direita, o F1-macro das três abordagens em cada fold.*
 
 </div>
 
@@ -356,7 +365,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 | | otimizadores (AdamW), taxa de aprendizado, regularização | treino das redes |
 | | overfitting, curvas de treino × validação | análise da CNN |
 | | data augmentation | Etapa 3 |
-| | transfer learning e fine-tuning | Etapa 6 *(em andamento)* |
+| | transfer learning e fine-tuning | Etapa 6 |
 | | interpretabilidade (Grad-CAM, oclusão) | Etapa 8 *(planejada)* |
 
 ---
@@ -407,7 +416,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 | `03_preprocessamento` | gera as versões A e B (`preprocessadas.npz`) | só se o `preprocess.py` mudar | 5 min |
 | `04_modelo_linear_features` | features + modelo linear | — | 15 min |
 | `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
-| `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | cerca de 40 min (GPU) |
+| `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | 35 min (GPU) |
 
 ---
 
