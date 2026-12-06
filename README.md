@@ -150,7 +150,7 @@ multi-look-perceptron/
 ├── src/
 │   ├── preprocess.py       # padronização, segmentação, augmentation e dataset
 │   ├── features.py         # histograma HSV, HOG e LBP
-│   ├── models.py           # CNN própria
+│   ├── models.py           # CNN própria e ResNet18 (transfer learning)
 │   ├── train.py            # laço de treino das redes (CNN e ResNet18)
 │   ├── evaluate.py         # métricas, validação cruzada e gravação segura no Drive
 │   └── utils.py            # seed fixa e escolha do dispositivo
@@ -265,11 +265,12 @@ entrada 3×224×224
 
 <br/>
 
-ResNet18 pré-treinada no ImageNet, com a última camada trocada por `Linear(512, 5)`. O treino tem duas fases:
-- **Fase A:** só a nova camada aprende (extração de features).
-- **Fase B:** *fine-tuning* do último bloco.
+ResNet18 pré-treinada no ImageNet, com a última camada trocada por `Linear(512, 5)` (`ResNet18Transfer`, em `src/models.py`). O treino tem duas fases:
+- **Fase A (extração de features):** o backbone fica congelado, inclusive as estatísticas da BatchNorm, e só a nova camada aprende (2.565 parâmetros, lr 1e-3, 10 épocas).
+- **Fase B (*fine-tuning*):** continuando da fase A, o último estágio (`layer4`) é descongelado e aprende com uma taxa menor que a da cabeça (lr 1e-4 ou 3e-5 no `layer4`, 1e-3 na cabeça, 20 épocas).
+- **Busca (fold 0):** {só fase A, fase A + B} × lr do `layer4` ∈ {1e-4, 3e-5} × com/sem augmentation = 6 configurações. As 2 melhores vão para a validação cruzada completa.
 
-Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própria.
+Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própria: épocas fixas, aquecimento + cosseno em cada fase, métrica da última época e peso por classe (sem early stopping, pelo mesmo motivo da Etapa 5).
 
 </details>
 
@@ -406,6 +407,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 | `03_preprocessamento` | gera as versões A e B (`preprocessadas.npz`) | só se o `preprocess.py` mudar | 5 min |
 | `04_modelo_linear_features` | features + modelo linear | — | 15 min |
 | `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
+| `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | cerca de 40 min (GPU) |
 
 ---
 
