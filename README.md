@@ -152,7 +152,7 @@ multi-look-perceptron/
 │   ├── features.py         # histograma HSV, HOG e LBP
 │   ├── models.py           # CNN própria e ResNet18 (transfer learning)
 │   ├── train.py            # laço de treino das redes (CNN e ResNet18)
-│   ├── evaluate.py         # métricas, validação cruzada e gravação segura no Drive
+│   ├── evaluate.py         # métricas, validação cruzada, matrizes, bootstrap por boneca e gravação no Drive
 │   └── utils.py            # seed fixa e escolha do dispositivo
 └── docs/figuras/           # gráficos usados neste README
 ```
@@ -417,6 +417,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 | `04_modelo_linear_features` | features + modelo linear | — | 15 min |
 | `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
 | `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | 35 min (GPU) |
+| `07_selecao_e_teste_final` | tabela de candidatos, escolha do modelo final e o teste | pode rodar de novo: o teste **não** é refeito (usa as previsões salvas) | 3 min |
 
 ---
 

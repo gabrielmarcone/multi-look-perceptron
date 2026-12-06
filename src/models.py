@@ -11,6 +11,7 @@
 #
 # as duas redes devolvem logits, sem softmax: a CrossEntropyLoss aplica o softmax por dentro.
 
+import torch
 from torch import nn
 from torchvision import models
 
@@ -121,3 +122,17 @@ def contar_parametros(modelo):
 def contar_treinaveis(modelo):
     # só os parâmetros que o otimizador vai mudar (requires_grad = True)
     return sum(p.numel() for p in modelo.parameters() if p.requires_grad)
+
+
+def carregar_rede(caminho, device="cpu"):
+    # abre um arquivo salvo pelos notebooks 05 ou 06 (cnn_propria.pt ou resnet18.pt) e devolve a rede
+    # pronta para prever, em modo de avaliação, e o pacote com a configuração e a receita.
+    # a ResNet18 é montada sem baixar os pesos do ImageNet, porque todos os pesos vêm do arquivo
+    pacote = torch.load(caminho, map_location=device)
+    cfg = pacote["config"]
+    if "n_blocos" in cfg:
+        modelo = CNNPropria(n_blocos=cfg["n_blocos"])
+    else:
+        modelo = ResNet18Transfer(pretreinada=False)
+    modelo.load_state_dict(pacote["estado"])
+    return modelo.to(device).eval(), pacote

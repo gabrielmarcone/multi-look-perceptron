@@ -117,6 +117,16 @@ def avaliar(modelo, loader, criterio, device):
     return soma_perda / len(reais), reais, previstos
 
 
+@torch.no_grad()
+def prever(modelo, imagens, device, tamanho=config.img_size):
+    # probabilidades (softmax) de cada classe para cada imagem, sem augmentation e sem embaralhar.
+    # imagens: array N x TAM_BASE x TAM_BASE x 3 em uint8. devolve um array N x 5, na ordem das imagens
+    modelo.eval()
+    loader = criar_loader(imagens, np.zeros(len(imagens), dtype=int), pp.transform_avaliacao(tamanho), embaralhar=False)
+    probs = [torch.softmax(modelo(xb.to(device)), dim=1).cpu() for xb, _ in loader]
+    return torch.cat(probs).numpy()
+
+
 def _rodar(criar_modelo, criar_otimizador, loader_treino, loader_valid, device, n_epocas, pesos_classes,
            seed, mostrar):
     # o treino de verdade, usado por treinar() e por treinar_sem_validacao(): mesma receita nos dois

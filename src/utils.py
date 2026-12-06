@@ -1,3 +1,4 @@
+import hashlib
 import random
 import numpy as np
 import torch
@@ -22,3 +23,13 @@ def pegar_device():
         return torch.device("cuda")
     print("sem gpu! ative em: ambiente de execução > alterar o tipo > t4 gpu")
     return torch.device("cpu")
+
+
+def hash_arquivo(caminho):
+    # impressão digital (sha256) de um arquivo: muda se qualquer byte do arquivo mudar.
+    # serve para provar que o modelo testado é o mesmo que foi escolhido
+    h = hashlib.sha256()
+    with open(caminho, "rb") as f:
+        for pedaco in iter(lambda: f.read(1 << 20), b""):
+            h.update(pedaco)
+    return h.hexdigest()
