@@ -103,8 +103,8 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 
 ## 🗺️ Etapas
 
-| | Etapa | Notebook | |
-|:---:|---|---|:---:|
+| | Etapa | Notebook |
+|:---:|---|:---:|
 | 0 | Organização e setup | `00_setup` |
 | 1 | Coleta e curadoria das imagens | `01_coleta`, `01b_agrupamento` |
 | 2 | Divisão: teste + 5 folds por boneca | `02_divisao` |
