@@ -12,7 +12,6 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-etapa%2010%20de%2010-ff1493?style=for-the-badge)
 
 <br/>
 
@@ -104,19 +103,19 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 
 ## 🗺️ Etapas
 
-| | Etapa | Notebook | Situação |
+| | Etapa | Notebook | |
 |:---:|---|---|:---:|
-| 0 | Organização e setup | `00_setup` | ✅ |
-| 1 | Coleta e curadoria das imagens | `01_coleta`, `01b_agrupamento` | ✅ |
-| 2 | Divisão: teste + 5 folds por boneca | `02_divisao` | ✅ |
-| 3 | Pré-processamento, segmentação e augmentation | `03_preprocessamento` | ✅ |
-| 4 | Modelo linear sobre features feitas à mão | `04_modelo_linear_features` | ✅ |
-| 5 | CNN própria | `05_cnn_propria` | ✅ |
-| 6 | Transfer learning com ResNet18 | `06_transfer_learning` | ✅ |
-| 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ✅ |
-| 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ✅ |
-| 9 | Artigo científico (SBC + ABNT) | [`docs/artigo`](docs/artigo/Artigo_Profissoes_Barbie.pdf) | ✅ |
-| 10 | Apresentação | — | ⏳ |
+| 0 | Organização e setup | `00_setup` |
+| 1 | Coleta e curadoria das imagens | `01_coleta`, `01b_agrupamento` |
+| 2 | Divisão: teste + 5 folds por boneca | `02_divisao` |
+| 3 | Pré-processamento, segmentação e augmentation | `03_preprocessamento` |
+| 4 | Modelo linear sobre features feitas à mão | `04_modelo_linear_features` |
+| 5 | CNN própria | `05_cnn_propria` |
+| 6 | Transfer learning com ResNet18 | `06_transfer_learning` |
+| 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` |
+| 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` |
+| 9 | Artigo científico (SBC + ABNT) | [`docs/artigo`](docs/artigo/Artigo_Profissoes_Barbie.pdf) |
+| 10 | Apresentação | - |
 
 ---
 
@@ -534,13 +533,13 @@ O artigo final está em [`docs/artigo/Artigo_Profissoes_Barbie.pdf`](docs/artigo
 | Notebook | O que faz | Precisa rodar de novo? | Tempo aproximado |
 |---|---|---|---|
 | `00_setup` | confere o Drive e o ambiente | não | 1 min |
-| `01_coleta` | coleta original das imagens | ❌ **não rodar** (refaria a coleta e apagaria a curadoria) | — |
+| `01_coleta` | coleta original das imagens | ❌ **não rodar** (refaria a coleta e apagaria a curadoria) | - |
 | `01b_agrupamento` | aplica a anotação do `bonecas.csv` e gera o `metadata.csv` | só se o `bonecas.csv` mudar | 5 min |
 | `02_divisao` | gera o `splits.csv` (congelado) | não | 3 min |
 | `03_preprocessamento` | gera as versões A e B (`preprocessadas.npz`) | só se o `preprocess.py` mudar | 5 min |
-| `04_modelo_linear_features` | features + modelo linear | — | 15 min |
-| `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
-| `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | 35 min (GPU) |
+| `04_modelo_linear_features` | features + modelo linear | - | 15 min |
+| `05_cnn_propria` | CNN própria (retoma de onde parou) | - | 1h15 (GPU) |
+| `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | - | 35 min (GPU) |
 | `07_selecao_e_teste_final` | tabela de candidatos, escolha do modelo final e o teste | pode rodar de novo: o teste **não** é refeito (usa as previsões salvas) | 3 min |
 | `08_analise_erros` | galeria de erros, Grad-CAM, oclusão, tons de cinza, caixa e robustez | rodar de novo depois de preencher o `data/oclusao_acessorios.csv` | 5 min (GPU) |
 
