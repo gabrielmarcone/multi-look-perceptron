@@ -12,7 +12,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-etapa%209%20de%2010-ff1493?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-etapa%2010%20de%2010-ff1493?style=for-the-badge)
 
 <br/>
 
@@ -35,6 +35,7 @@
 - [📊 Resultados na validação cruzada](#-resultados-na-validação-cruzada)
 - [🎯 Modelo final e teste](#-modelo-final-e-teste)
 - [🔬 Análise de erros e pergunta de pesquisa](#-análise-de-erros-e-pergunta-de-pesquisa)
+- [📄 Artigo](#-artigo)
 - [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
 - [🛠️ Tecnologias](#️-tecnologias)
 - [🚀 Como rodar](#-como-rodar)
@@ -114,7 +115,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 | 6 | Transfer learning com ResNet18 | `06_transfer_learning` | ✅ |
 | 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ✅ |
 | 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ✅ |
-| 9 | Artigo científico (ABNT) | — | ⏳ |
+| 9 | Artigo científico (SBC + ABNT) | [`docs/artigo`](docs/artigo/Artigo_Profissoes_Barbie.pdf) | ✅ |
 | 10 | Apresentação | — | ⏳ |
 
 ---
@@ -136,6 +137,7 @@ flowchart LR
     F3 --> G
     G --> H["🎯 Teste<br/>(uma única vez)"]
     H --> I["🔍 Análise de erros<br/>Grad-CAM · oclusão"]
+    I --> J["📄 Artigo<br/>SBC + ABNT"]
 ```
 
 ### Estrutura do repositório
@@ -157,7 +159,9 @@ multi-look-perceptron/
 │   ├── evaluate.py         # métricas, validação cruzada, matrizes, bootstrap por boneca e gravação no Drive
 │   ├── analise.py          # Grad-CAM, oclusão e perturbações (etapa 8)
 │   └── utils.py            # seed fixa e escolha do dispositivo
-└── docs/figuras/           # gráficos usados neste README
+└── docs/
+    ├── figuras/            # gráficos usados neste README
+    └── artigo/             # artigo final (PDF)
 ```
 
 As imagens, os pesos dos modelos e os resultados brutos ficam no **Google Drive** compartilhado (`barbie-profissoes/`), não no GitHub.
@@ -442,12 +446,26 @@ Com todas as profissões juntas, a queda ao cobrir o acessório (0,196) é muito
 
 **Depende da profissão.**
 
-- 🩰 **Bailarina: pela roupa.** Cobrir as sapatilhas não muda nada, o Grad-CAM cai no tutu, e o desempenho se mantém sem cor.
+- 🩰 **Bailarina: pela roupa.** Cobrir as sapatilhas não muda nada, o Grad-CAM cai no tutu, e ela tem o maior F1 sem cor (0,776).
 - 🩺🚀 **Médica e astronauta: pelos acessórios.** Sem o estetoscópio ou o capacete, a confiança cai cerca de 0,3, contra quase nada no controle. Isso confirma a hipótese de que o trio de roupa branca se separa pelos acessórios.
 - 👩‍🍳 **Chef:** a touca e os utensílios pesam, mas menos, e o cenário da cozinha também conta.
 - 📚 **Professora: pelo cenário e pela cor.** A lousa e o globo pesam, ela some sem cor e erra quando aparece sem sala de aula.
 
-As figuras com fotos das bonecas (galeria de erros, Grad-CAM, exemplos de oclusão) estão no notebook e no Drive, e não neste repositório, porque as imagens são de terceiros.
+As figuras com fotos das bonecas (galeria de erros, Grad-CAM, exemplos de oclusão) ficam no notebook e no Drive, porque as imagens são de terceiros. O artigo mostra só alguns exemplos, com a fonte indicada.
+
+---
+
+## 📄 Artigo
+
+O artigo final está em [`docs/artigo/Artigo_Profissoes_Barbie.pdf`](docs/artigo/Artigo_Profissoes_Barbie.pdf). Ele tem 10 páginas e segue o modelo de artigos da SBC, com citações e referências nas normas da ABNT (NBR 10520:2023 e NBR 6023:2018).
+
+| Seção | O que tem |
+|---|---|
+| Resumo e Abstract | problema, abordagem, resultado principal e conclusão, com palavras-chave |
+| 1 Introdução | o problema, por que é difícil para a Visão Computacional, objetivo, contribuições e trabalhos relacionados |
+| 2 Métodos | dataset, divisão por boneca, pré-processamento, os três modelos, métricas e a escolha do modelo final |
+| 3 Resultados | desempenho no teste, matriz de confusão, curvas de treino e galeria de erros com Grad-CAM |
+| 4 Discussão e conclusão | resposta à pergunta de pesquisa, efeito da caixa, limitações e trabalhos futuros |
 
 ---
 
@@ -544,7 +562,7 @@ As figuras com fotos das bonecas (galeria de erros, Grad-CAM, exemplos de oclus�
 
 - Projeto **acadêmico**, sem fins comerciais.
 - *Barbie* é marca registrada da Mattel, Inc. Este projeto não tem relação com a Mattel.
-- As imagens foram coletadas de páginas públicas da web, servem só para o estudo e **não são distribuídas** neste repositório.
+- As imagens foram coletadas de páginas públicas da web e servem só para o estudo. O conjunto de imagens **não é distribuído** neste repositório; o artigo mostra apenas alguns exemplos, com a fonte indicada.
 
 <div align="center">
 
