@@ -154,6 +154,7 @@ multi-look-perceptron/
 │   ├── models.py           # CNN própria e ResNet18 (transfer learning)
 │   ├── train.py            # laço de treino das redes (CNN e ResNet18)
 │   ├── evaluate.py         # métricas, validação cruzada, matrizes, bootstrap por boneca e gravação no Drive
+│   ├── analise.py          # Grad-CAM, oclusão e perturbações (etapa 8)
 │   └── utils.py            # seed fixa e escolha do dispositivo
 └── docs/figuras/           # gráficos usados neste README
 ```
@@ -411,7 +412,7 @@ Google Colab com GPU Tesla T4, Python 3.13, CUDA 13.0, PyTorch 2.14.1, torchvisi
 | | overfitting, curvas de treino × validação | análise da CNN |
 | | data augmentation | Etapa 3 |
 | | transfer learning e fine-tuning | Etapa 6 |
-| | interpretabilidade (Grad-CAM, oclusão) | Etapa 8 *(planejada)* |
+| | interpretabilidade (Grad-CAM, oclusão) | Etapa 8 |
 
 ---
 
@@ -463,6 +464,7 @@ Google Colab com GPU Tesla T4, Python 3.13, CUDA 13.0, PyTorch 2.14.1, torchvisi
 | `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
 | `06_transfer_learning` | ResNet18: fases A e B (retoma de onde parou) | — | 35 min (GPU) |
 | `07_selecao_e_teste_final` | tabela de candidatos, escolha do modelo final e o teste | pode rodar de novo: o teste **não** é refeito (usa as previsões salvas) | 3 min |
+| `08_analise_erros` | galeria de erros, Grad-CAM, oclusão, tons de cinza, caixa e robustez | rodar de novo depois de preencher o `data/oclusao_acessorios.csv` | 5 min (GPU) |
 
 ---
 

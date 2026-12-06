@@ -11,6 +11,8 @@ pandas==2.2.3
 matplotlib==3.10.0
 pillow==11.3.0
 joblib==1.6.0
+# Grad-CAM de referência (notebook 08)
+grad-cam
 # usadas só na coleta (notebook 01)
 ddgs
 imagehash
