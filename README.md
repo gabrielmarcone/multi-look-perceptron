@@ -32,7 +32,7 @@
 - [📸 Dataset](#-dataset)
 - [✨ Pré-processamento](#-pré-processamento)
 - [🧠 Abordagens](#-abordagens)
-- [📊 Resultados até agora](#-resultados-até-agora)
+- [📊 Resultados na validação cruzada](#-resultados-na-validação-cruzada)
 - [🎯 Modelo final e teste](#-modelo-final-e-teste)
 - [🔬 Análise de erros e pergunta de pesquisa](#-análise-de-erros-e-pergunta-de-pesquisa)
 - [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
@@ -279,7 +279,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 
 ---
 
-## 📊 Resultados até agora
+## 📊 Resultados na validação cruzada
 
 > [!IMPORTANT]
 > Os números desta seção são da **validação cruzada no desenvolvimento** (558 imagens, 5 folds agrupados por boneca), que é onde as escolhas foram feitas. O teste foi aberto uma única vez, na Etapa 7: veja [Modelo final e teste](#-modelo-final-e-teste).
