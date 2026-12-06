@@ -12,7 +12,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-etapa%208%20de%2010-ff1493?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-etapa%209%20de%2010-ff1493?style=for-the-badge)
 
 <br/>
 
@@ -34,6 +34,7 @@
 - [🧠 Abordagens](#-abordagens)
 - [📊 Resultados até agora](#-resultados-até-agora)
 - [🎯 Modelo final e teste](#-modelo-final-e-teste)
+- [🔬 Análise de erros e pergunta de pesquisa](#-análise-de-erros-e-pergunta-de-pesquisa)
 - [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
 - [🛠️ Tecnologias](#️-tecnologias)
 - [🚀 Como rodar](#-como-rodar)
@@ -112,7 +113,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 | 5 | CNN própria | `05_cnn_propria` | ✅ |
 | 6 | Transfer learning com ResNet18 | `06_transfer_learning` | ✅ |
 | 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ✅ |
-| 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ⏳ |
+| 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ✅ |
 | 9 | Artigo científico (ABNT) | — | ⏳ |
 | 10 | Apresentação | — | ⏳ |
 
@@ -388,6 +389,65 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 ### 🧪 Ambiente do teste
 
 Google Colab com GPU Tesla T4, Python 3.13, CUDA 13.0, PyTorch 2.14.1, torchvision 0.29.1. As versões das bibliotecas estão no [`requirements.txt`](requirements.txt).
+
+---
+
+## 🔬 Análise de erros e pergunta de pesquisa
+
+Tudo nesta seção usa o modelo final **sem mudar nenhum peso**, sobre as 140 imagens do teste (o plano permite usar o teste para análise). O notebook `08_analise_erros` confere que o modelo é o mesmo testado na Etapa 7 e que as previsões são idênticas às oficiais.
+
+### 🧸 Onde o modelo erra
+
+Dos 25 erros, **17 vêm de três bonecas**, quase sempre na caixa:
+
+| Confusão | Hipótese |
+|---|---|
+| médica → professora (8) | kit de médica com bebês na caixa: as crianças e o berço lembram a professora com alunos mirins |
+| bailarina → astronauta (6) | bailarina do Lago dos Cisnes: tutu branco numa caixa azul-escura com lua e estrelas, parecido com o traje no espaço |
+| chef → médica (4) | blusa rosa parecida com o pijama cirúrgico rosa; touca ou utensílio pequeno ou ausente |
+| chef → professora (2) | caixa cheia de objetos coloridos, parecida com a da sala de aula |
+| professora → astronauta (3) | vestido escuro estampado na caixa (o modelo ignora a lousa) |
+| astronauta → médica (1) | kit com uma segunda boneca de jaleco branco (quase empate) |
+| professora → médica (1) | professora sem sala de aula, só de blusa rosa |
+
+### 🩺 Oclusão do acessório
+
+O acessório principal foi coberto com um retângulo cinza em 48 imagens acertadas (de 8 a 10 por profissão). Como **controle**, um retângulo do mesmo tamanho cobre outro pedaço da boneca. A tabela mostra quanto a confiança na classe certa cai em cada caso.
+
+| Profissão | Acessório coberto | Queda ao cobrir o acessório | Queda no controle | Mudaram de classe |
+|---|---|:---:|:---:|:---:|
+| 🩺 Médica | estetoscópio | **0,334** | 0,002 | 3 de 10 |
+| 🚀 Astronauta | capacete | **0,293** | 0,015 | 2 de 10 |
+| 📚 Professora | lousa ou globo | **0,217** | 0,063 | 2 de 10 |
+| 👩‍🍳 Chef | touca ou utensílio | 0,092 | −0,003 | 2 de 10 |
+| 🩰 Bailarina | sapatilhas | 0,007 | 0,023 | 0 de 8 |
+
+Com todas as profissões juntas, a queda ao cobrir o acessório (0,196) é muito maior que a do controle (0,020): Wilcoxon pareado, p < 0,0001.
+
+### 🎨 Sem cor e com a imagem alterada
+
+<div align="center">
+<img src="docs/figuras/teste_tons_de_cinza.png" width="85%" alt="F1 por profissão com a imagem colorida e em tons de cinza"/>
+</div>
+
+- **Tons de cinza:** o F1-macro cai de 0,826 para 0,544. Médica, chef e bailarina perdem cerca de 0,1, porque a forma do jaleco, da touca e do tutu ainda funciona. A **professora cai para 0**: sem cor, quase todas viram astronauta.
+- **Caixa:** comparando **a mesma boneca**, a acurácia é de 0,736 com caixa e 0,906 sem. A caixa atrapalha de verdade, e não é um atalho.
+- **Robustez:** o modelo aguenta bem mudanças de brilho entre 0,5 e 1,0, mas é sensível a desfoque (raio 1 já tira 0,09 do F1) e a ruído forte.
+
+<div align="center">
+<img src="docs/figuras/robustez.png" width="85%" alt="F1-macro com ruído, desfoque e brilho"/>
+</div>
+
+### 💡 Resposta: acessório ou cor e forma da roupa?
+
+**Depende da profissão.**
+
+- 🩰 **Bailarina: pela roupa.** Cobrir as sapatilhas não muda nada, o Grad-CAM cai no tutu, e o desempenho se mantém sem cor.
+- 🩺🚀 **Médica e astronauta: pelos acessórios.** Sem o estetoscópio ou o capacete, a confiança cai cerca de 0,3, contra quase nada no controle. Isso confirma a hipótese de que o trio de roupa branca se separa pelos acessórios.
+- 👩‍🍳 **Chef:** a touca e os utensílios pesam, mas menos, e o cenário da cozinha também conta.
+- 📚 **Professora: pelo cenário e pela cor.** A lousa e o globo pesam, ela some sem cor e erra quando aparece sem sala de aula.
+
+As figuras com fotos das bonecas (galeria de erros, Grad-CAM, exemplos de oclusão) estão no notebook e no Drive, e não neste repositório, porque as imagens são de terceiros.
 
 ---
 
