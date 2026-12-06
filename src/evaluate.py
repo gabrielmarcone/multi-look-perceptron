@@ -1,14 +1,18 @@
-# avaliação usada pelas três abordagens (etapas 4 a 7)
+# avaliação e gravação de resultados, usadas pelas três abordagens (etapas 4 a 7)
 #
-# todas as abordagens usam as mesmas métricas e gravam no mesmo resultados/validacao.csv,
-# com uma linha por configuração e fold. esse arquivo vira a tabela de candidatos do artigo.
+# todas as abordagens usam as mesmas métricas. cada abordagem grava os seus resultados em
+# config.pasta_resultados, num arquivo próprio (nenhuma sobrescreve a de outra):
+#   validacao_<abordagem>.csv   uma linha por configuração e fold (vira a tabela de candidatos)
+#   oof_<abordagem>.npz         previsões out-of-fold (matriz de confusão da validação)
+# e as figuras vão para config.pasta_figuras.
 
 import os
+import shutil
+import tempfile
 import time
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import make_pipeline
@@ -47,15 +51,20 @@ def avaliar_cv(classificador, X, y, folds):
     return linhas, previsto
 
 
-def salvar_validacao(caminho_csv, novas_linhas):
-    # grava no validacao.csv trocando só as linhas das abordagens que estão em novas_linhas
-    # (rodar um notebook de novo não apaga os resultados dos outros)
-    novas = pd.DataFrame(novas_linhas)
-    if os.path.exists(caminho_csv):
-        antigas = pd.read_csv(caminho_csv)
-        antigas = antigas[~antigas["abordagem"].isin(novas["abordagem"].unique())]
-        novas = pd.concat([antigas, novas], ignore_index=True)
-    novas.to_csv(caminho_csv, index=False)
+def gravar(caminho, escrever):
+    # grava um arquivo no drive com segurança: escreve primeiro numa pasta local do colab, apaga a
+    # versão antiga no drive (se existir) e só então copia o arquivo pronto. regravar o mesmo arquivo
+    # direto no drive pode deixar cópias com o mesmo nome, e uma queda no meio deixaria um arquivo
+    # pela metade. `escrever` recebe o caminho local, por exemplo lambda c: tabela.to_csv(c, index=False)
+    pasta_local = tempfile.mkdtemp()
+    temporario = os.path.join(pasta_local, os.path.basename(caminho))
+    escrever(temporario)
+    assert os.path.exists(temporario), f"nada foi escrito em {temporario}"
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    if os.path.exists(caminho):
+        os.remove(caminho)
+    shutil.copyfile(temporario, caminho)
+    shutil.rmtree(pasta_local)
 
 
 def plotar_matriz(y_true, y_pred, titulo, caminho=None):
@@ -78,6 +87,6 @@ def plotar_matriz(y_true, y_pred, titulo, caminho=None):
     ax.set_title(titulo, fontsize=10)
     plt.tight_layout()
     if caminho:
-        plt.savefig(caminho, dpi=200)
+        gravar(caminho, lambda c: plt.savefig(c, dpi=200))
     plt.show()
     return absoluta
