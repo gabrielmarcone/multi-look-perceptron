@@ -1,6 +1,72 @@
-# multi-look-perceptron
-## Integrantes
+<div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffb6d9,50:ff69b4,100:e0218a&height=200&section=header&text=multi-look-perceptron&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Qual%20%C3%A9%20a%20profiss%C3%A3o%20dessa%20Barbie%3F&descAlignY=56&descSize=20" width="100%" alt="multi-look-perceptron"/>
+
+### 💖 Classificação da profissão de bonecas Barbie a partir de fotos 💖
+
+*Projeto final de **Tópicos Avançados em Sistemas Inteligentes** (Visão Computacional) · UESB · Ciência da Computação · 2026.2*
+
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3-e0218a?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Status](https://img.shields.io/badge/status-etapa%206%20de%2010-ff1493?style=for-the-badge)
+
+<br/>
+
+| 🩺 **Médica** | 🩰 **Bailarina** | 📚 **Professora** | 👩‍🍳 **Chef** | 🚀 **Astronauta** |
+|:---:|:---:|:---:|:---:|:---:|
+
+</div>
+
+---
+
+## 🎀 Sumário
+
+- [💗 Sobre o projeto](#-sobre-o-projeto)
+- [👯 Integrantes](#-integrantes)
+- [🗺️ Etapas](#️-etapas)
+- [🏗️ Arquitetura](#️-arquitetura)
+- [📸 Dataset](#-dataset)
+- [✨ Pré-processamento](#-pré-processamento)
+- [🧠 Abordagens](#-abordagens)
+- [📊 Resultados até agora](#-resultados-até-agora)
+- [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
+- [🛠️ Tecnologias](#️-tecnologias)
+- [🚀 Como rodar](#-como-rodar)
+- [🔒 Cuidados para um resultado honesto](#-cuidados-para-um-resultado-honesto)
+- [📎 Avisos](#-avisos)
+
+---
+
+## 💗 Sobre o projeto
+
+O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre cinco classes. Comparamos três abordagens de Visão Computacional, do clássico ao profundo, e escolhemos a melhor pela validação cruzada:
+
+1. **Modelo linear sobre features feitas à mão** (cor HSV, HOG e LBP);
+2. **CNN própria**, treinada do zero;
+3. **Transfer learning com ResNet18** pré-treinada no ImageNet *(em andamento)*.
+
+> [!NOTE]
+> **Pergunta de pesquisa:** o modelo reconhece a profissão pelos **acessórios** (estetoscópio, touca, capacete) ou só pela **cor e forma da roupa**?
+
+| Classe | Pistas visuais típicas | Dificuldade esperada |
+|---|---|---|
+| 🩺 Médica | jaleco branco, estetoscópio, prancheta, paciente mirim | jaleco × dólmã de chef; acessórios pequenos |
+| 🩰 Bailarina | tutu, collant, sapatilha de ponta, coque | a roupa já define a classe |
+| 📚 Professora | lousa, livros, globo, alunos mirins, óculos | roupa comum e variada |
+| 👩‍🍳 Chef | dólmã branco, touca alta, avental, panelas | roupa branca parecida com a da médica |
+| 🚀 Astronauta | traje espacial, capacete, bandeira, foguete | traje branco; capacete às vezes fora da foto |
+
+**Hipótese:** a bailarina é reconhecida pela roupa. Médica, chef e astronauta usam roupa branca, então só se separam pelos acessórios. A professora depende quase só do cenário.
+
+---
+
+## 👯 Integrantes
+
+<div align="center">
 <table>
 <tr>
 <td align="center">
@@ -29,15 +95,343 @@
 </td>
 </tr>
 </table>
+</div>
 
-## Sobre o projeto
+---
 
-Classificação da profissão de bonecas Barbie a partir de fotos. Projeto final da disciplina Tópicos Avançados em Sistemas Inteligentes (2026.2).
+## 🗺️ Etapas
 
-## Como rodar
+| | Etapa | Notebook | Situação |
+|:---:|---|---|:---:|
+| 0 | Organização e setup | `00_setup` | ✅ |
+| 1 | Coleta e curadoria das imagens | `01_coleta`, `01b_agrupamento` | ✅ |
+| 2 | Divisão: teste + 5 folds por boneca | `02_divisao` | ✅ |
+| 3 | Pré-processamento, segmentação e augmentation | `03_preprocessamento` | ✅ |
+| 4 | Modelo linear sobre features feitas à mão | `04_modelo_linear_features` | ✅ |
+| 5 | CNN própria | `05_cnn_propria` | ✅ |
+| 6 | Transfer learning com ResNet18 | `06_transfer_learning` | 💅 em andamento |
+| 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ⏳ |
+| 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ⏳ |
+| 9 | Artigo científico (ABNT) | — | ⏳ |
+| 10 | Apresentação | — | ⏳ |
 
-1. Adicione a pasta `barbie-profissoes` (compartilhada no Drive) ao seu **Meu Drive**.
-2. Abra `notebooks/00_setup.ipynb` no Colab, ative a GPU e rode.
-3. Rode os outros notebooks em ordem.
+---
 
-As imagens e os pesos ficam no Google Drive, não no GitHub.
+## 🏗️ Arquitetura
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffe0f0','primaryTextColor':'#5a1036','primaryBorderColor':'#e0218a','lineColor':'#e0218a','fontFamily':'arial'}}}%%
+flowchart LR
+    A["📥 Coleta na web<br/>(DuckDuckGo)"] --> B["🧹 Curadoria<br/>limpeza + recortes"]
+    B --> C["🏷️ Anotação por produto<br/>boneca_id · caixa · fundo"]
+    C --> D["✂️ Divisão por boneca<br/>teste 20% + 5 folds"]
+    D --> E["✨ Pré-processamento<br/>versão A (inteira)<br/>versão B (recorte)"]
+    E --> F1["📐 Linear<br/>HSV + HOG + LBP"]
+    E --> F2["🧠 CNN própria"]
+    E --> F3["🔁 ResNet18<br/>transfer learning"]
+    F1 --> G["🏆 Escolha pela<br/>validação cruzada"]
+    F2 --> G
+    F3 --> G
+    G --> H["🎯 Teste<br/>(uma única vez)"]
+    H --> I["🔍 Análise de erros<br/>Grad-CAM · oclusão"]
+```
+
+### Estrutura do repositório
+
+```text
+multi-look-perceptron/
+├── config.py               # classes, seed, tamanhos e caminhos no Drive
+├── requirements.txt
+├── data/
+│   ├── bonecas.csv         # anotação manual: boneca_id, tem_caixa, fundo
+│   ├── metadata.csv        # todas as imagens com fonte, url e anotações
+│   └── splits.csv          # divisão congelada: teste / dev + fold
+├── notebooks/              # um notebook por etapa (rodam no Colab)
+├── src/
+│   ├── preprocess.py       # padronização, segmentação, augmentation e dataset
+│   ├── features.py         # histograma HSV, HOG e LBP
+│   ├── models.py           # CNN própria
+│   ├── train.py            # laço de treino das redes (CNN e ResNet18)
+│   ├── evaluate.py         # métricas, validação cruzada e gravação segura no Drive
+│   └── utils.py            # seed fixa e escolha do dispositivo
+└── docs/figuras/           # gráficos usados neste README
+```
+
+As imagens, os pesos dos modelos e os resultados brutos ficam no **Google Drive** compartilhado (`barbie-profissoes/`), não no GitHub.
+
+---
+
+## 📸 Dataset
+
+**Coleta.** Busca de imagens com o DuckDuckGo (biblioteca `ddgs`), com 10 termos por profissão e filtro pelo título. Imagens repetidas foram removidas por *perceptual hash* (pHash). Depois, o grupo apagou à mão as imagens que não serviam e fez recortes de algumas fotos. Esses recortes, 83 no total, aparecem como `tratada pelo grupo` na coluna `fonte`.
+
+**Anotação por produto.** O ponto mais importante do dataset: fotos do **mesmo produto** (a mesma boneca com a mesma roupa, na caixa ou fora dela, de lojas diferentes) recebem o mesmo `boneca_id`. Assim, a mesma boneca nunca aparece no treino e no teste ao mesmo tempo. Um agrupamento automático com a ResNet18 foi testado primeiro, mas separava fotos do mesmo produto, e por isso foi trocado por uma anotação manual. Cada imagem também foi anotada com `tem_caixa` (boneca na embalagem) e `fundo` (`limpo` ou `cenario`).
+
+| Profissão | Imagens | Bonecas distintas | Usadas (máx. 15 por boneca) | Desenvolvimento | Teste | Bonecas no teste |
+|---|---:|---:|---:|---:|---:|---:|
+| 🩺 Médica | 192 | 28 | 169 | 136 | 33 | 5 |
+| 🩰 Bailarina | 226 | 33 | 150 | 120 | 30 | 7 |
+| 📚 Professora | 174 | 23 | 139 | 111 | 28 | 3 |
+| 👩‍🍳 Chef | 172 | 26 | 130 | 104 | 26 | 6 |
+| 🚀 Astronauta | 175 | 12 | 110 | 87 | 23 | 2 |
+| **Total** | **939** | **122** | **698** | **558** | **140** | **23** |
+
+**Divisão** (`StratifiedGroupKFold`, agrupando por boneca):
+- **Teste:** 20% das bonecas, guardado até a Etapa 7.
+- **Desenvolvimento:** os outros 80%, divididos em 5 folds para a validação cruzada.
+- **Seed da divisão:** escolhida só pelo equilíbrio das contagens entre os folds, nunca por resultado de modelo.
+
+**Conferências antes de salvar:**
+- nenhuma boneca no teste e no desenvolvimento ao mesmo tempo;
+- nenhum código de produto da Mattel nos dois lados;
+- nenhuma imagem quase idêntica (pHash) entre teste e desenvolvimento.
+
+> [!WARNING]
+> Astronauta tem só **12 produtos distintos**, e apenas 2 deles caem no teste. A nota dessa classe no teste vai ser instável, e isso fica registrado como limitação.
+
+---
+
+## ✨ Pré-processamento
+
+Todo o pré-processamento fica em `src/preprocess.py` e é o mesmo para as três abordagens. Nada nele é calculado a partir do conjunto de dados, então não há vazamento entre treino, validação e teste.
+
+**1. Padronização (versão A, a imagem inteira):**
+- converte qualquer formato para RGB; o fundo transparente vira branco;
+- reduz mantendo a proporção e completa até um quadrado de 256×256;
+- o preenchimento usa a **cor da borda da própria imagem**, para não criar faixas artificiais que viram pista falsa;
+- a rede recebe 224×224, normalizada com a média e o desvio do ImageNet.
+
+**2. Segmentação boneca/fundo (versão B, só a boneca):**
+
+`HSV → mapa de diferença para a cor do fundo → limiar de Otsu → abertura e fechamento → preenchimento de buracos → componentes conectados → recorte pela caixa da máscara`
+
+Quando o fundo não é liso, a versão B fica igual à A. Assim, um recorte errado nunca entra no treino.
+
+| Tipo de foto (desenvolvimento) | Segmentação funcionou |
+|---|:---:|
+| fundo liso, sem caixa | **92%** |
+| fundo liso, na caixa | **76%** |
+| com cenário | 19–32% |
+
+**3. Augmentation (só no treino):**
+
+| Transformação | Valor |
+|---|---|
+| Rotação (cantos com a cor do fundo) | ±10° |
+| Recorte aleatório | escala 0,7–1,0, proporção 0,9–1,1 |
+| Espelhamento horizontal | p = 0,5 |
+| Brilho / contraste / matiz | 0,2 / 0,2 / 0,02 |
+| Desfoque gaussiano | p = 0,2 |
+
+---
+
+## 🧠 Abordagens
+
+<details open>
+<summary><b>📐 Etapa 4: modelo linear sobre features feitas à mão</b></summary>
+
+<br/>
+
+| Descritor | O que mede | Tamanho |
+|---|---|---:|
+| Histograma HSV 8×8×8 | quais cores aparecem | 512 |
+| HOG (células 16×16, 9 orientações) | forma e contornos | 1.764 |
+| LBP uniforme (P = 8, R = 1) | textura | 10 |
+
+As features são padronizadas com z-score (ajustado só no treino de cada fold) e entram num classificador: **regressão logística**, **SVM linear** ou **k-NN** como referência. A busca testou 48 configurações (C, `class_weight`, k, com e sem recorte) × 5 folds.
+
+</details>
+
+<details open>
+<summary><b>🧠 Etapa 5: CNN própria</b></summary>
+
+<br/>
+
+```text
+entrada 3×224×224
+ → [Conv 3×3 → BatchNorm → ReLU → MaxPool] × 4   (32 → 64 → 128 → 256 filtros)
+ → GlobalAvgPool → Dropout(0,5) → Linear(256, 5)        ≈ 390 mil parâmetros
+```
+
+- **Otimização:** AdamW, com entropia cruzada ponderada por classe.
+- **Taxa de aprendizado:** aquecimento de 2 épocas e depois descida em cosseno.
+- **Duração:** 40 épocas fixas, sem early stopping. A métrica é a da **última época**, então nenhuma escolha de época é feita olhando a validação.
+- **Busca:** 16 configurações no fold 0 (lr, weight decay, augmentation, 3 ou 4 blocos). As 2 melhores foram para a validação cruzada completa.
+
+</details>
+
+<details>
+<summary><b>🔁 Etapa 6: ResNet18 com transfer learning (em andamento)</b></summary>
+
+<br/>
+
+ResNet18 pré-treinada no ImageNet, com a última camada trocada por `Linear(512, 5)`. O treino tem duas fases:
+- **Fase A:** só a nova camada aprende (extração de features).
+- **Fase B:** *fine-tuning* do último bloco.
+
+Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própria.
+
+</details>
+
+---
+
+## 📊 Resultados até agora
+
+> [!IMPORTANT]
+> Todos os números abaixo são da **validação cruzada no desenvolvimento** (558 imagens, 5 folds agrupados por boneca). O **teste ainda não foi aberto**: ele só é usado uma vez, na Etapa 7, com o modelo final.
+
+<div align="center">
+<img src="docs/figuras/f1_por_modelo.png" width="80%" alt="F1-macro de cada abordagem na validação cruzada"/>
+</div>
+
+| Abordagem | Melhor configuração | F1-macro | Acurácia |
+|---|---|:---:|:---:|
+| 🚀 **CNN própria** | 4 blocos, sem augmentation, lr 1e-3 | **0,610 ± 0,058** | 0,618 |
+| 📐 Regressão logística | versão B (recorte), C = 0,01 | 0,558 ± 0,080 | 0,568 |
+| 📐 SVM linear | versão B (recorte), C = 0,01 | 0,522 ± 0,040 | 0,530 |
+| 📐 k-NN (referência) | versão B (recorte), k = 1 | 0,389 ± 0,053 | 0,409 |
+| 🔁 ResNet18 | — | *em andamento* | — |
+
+<div align="center">
+<img src="docs/figuras/f1_por_classe.png" width="80%" alt="F1 por profissão: modelo linear e CNN própria"/>
+</div>
+
+### 🔍 O que já aprendemos
+
+- 💅 **O recorte da boneca ajuda o modelo linear.** A versão B ganhou da A em **5 de 5 folds** (+0,032 em média) e em 103 de 120 comparações entre configurações.
+- 🎨 **Cor e forma se completam** (ablação do modelo linear):
+
+  | Features | F1-macro |
+  |---|:---:|
+  | só cor (HSV) | 0,451 |
+  | só forma (HOG) | 0,475 |
+  | só textura (LBP) | 0,217 |
+  | cor + forma | 0,556 |
+  | todas | **0,558** |
+
+- 🩰 **A bailarina é a profissão mais fácil** nos dois modelos (F1 de 0,78 na CNN), como a hipótese previa: a roupa já define a classe.
+- 👩‍🍳 **A chef é a mais difícil:** 19% delas são confundidas com médica, pela roupa branca. Também 18% das astronautas vão para chef.
+- 🧠 **A CNN própria foi melhor na média** que o modelo linear (+0,052, ganhando em 4 de 5 folds). Mas, com só 5 folds, a diferença **não é estatisticamente significativa** (teste t pareado, p ≈ 0,30).
+- 📉 **A CNN treinada do zero ainda decora o treino:** F1 de cerca de 0,9 no treino contra 0,6 na validação. É o que a ResNet18 pré-treinada deve melhorar.
+
+<details>
+<summary><b>📈 Ver matrizes de confusão e curvas de treino</b></summary>
+
+<br/>
+
+<div align="center">
+
+| Modelo linear (regressão logística, recorte) | CNN própria |
+|:---:|:---:|
+| <img src="docs/figuras/matriz_linear_validacao.png" width="100%" alt="matriz de confusão do modelo linear"/> | <img src="docs/figuras/matriz_cnn_validacao.png" width="100%" alt="matriz de confusão da CNN própria"/> |
+
+<img src="docs/figuras/curvas_cnn_cv.png" width="75%" alt="F1 de validação da CNN por época nos 5 folds"/>
+
+*F1 de validação da CNN a cada época, nos 5 folds: com a taxa de aprendizado descendo em cosseno, o treino se estabiliza no fim.*
+
+</div>
+
+</details>
+
+---
+
+## 📚 Conteúdos de TASI no projeto
+
+| Unidade | Conteúdo | Onde aparece |
+|---|---|---|
+| **I: Processamento de imagens** | espaços de cor (RGB → HSV, cinza) | padronização, segmentação, features |
+| | histogramas | histograma HSV, LBP, limiar de Otsu |
+| | limiarização (Otsu) | segmentação boneca/fundo |
+| | morfologia matemática (abertura, fechamento, preenchimento) | limpeza da máscara |
+| | componentes conectados | escolha das partes da boneca |
+| | filtragem e reamostragem (gaussiano, LANCZOS) | redução de tamanho, augmentation |
+| | transformações geométricas (rotação, recorte, espelhamento) | augmentation |
+| **II: Features e classificação** | descritores clássicos: HOG, LBP, histograma de cor | Etapa 4 |
+| | padronização z-score | pipeline do modelo linear |
+| | regressão logística, SVM linear, k-NN | Etapa 4 |
+| | validação cruzada, F1-macro, matriz de confusão | Etapas 2 a 5 |
+| **III: Redes neurais** | MLP, forward, backpropagation, entropia cruzada | Etapa 5 |
+| | convolução, pooling, BatchNorm, Dropout, GlobalAvgPool | CNN própria |
+| | otimizadores (AdamW), taxa de aprendizado, regularização | treino das redes |
+| | overfitting, curvas de treino × validação | análise da CNN |
+| | data augmentation | Etapa 3 |
+| | transfer learning e fine-tuning | Etapa 6 *(em andamento)* |
+| | interpretabilidade (Grad-CAM, oclusão) | Etapa 8 *(planejada)* |
+
+---
+
+## 🛠️ Tecnologias
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-ff69b4?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-ff69b4?style=flat-square&logo=pytorch&logoColor=white)
+![torchvision](https://img.shields.io/badge/torchvision-ff69b4?style=flat-square&logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ff69b4?style=flat-square&logo=scikitlearn&logoColor=white)
+![scikit-image](https://img.shields.io/badge/scikit--image-ff69b4?style=flat-square&logo=python&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-ff69b4?style=flat-square&logo=scipy&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-ff69b4?style=flat-square&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-ff69b4?style=flat-square&logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-ff69b4?style=flat-square&logo=python&logoColor=white)
+![Pillow](https://img.shields.io/badge/Pillow-ff69b4?style=flat-square&logo=python&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-ff69b4?style=flat-square&logo=googlecolab&logoColor=white)
+![Google Drive](https://img.shields.io/badge/Google%20Drive-ff69b4?style=flat-square&logo=googledrive&logoColor=white)
+![Git](https://img.shields.io/badge/Git-ff69b4?style=flat-square&logo=git&logoColor=white)
+
+</div>
+
+| Para quê | Biblioteca |
+|---|---|
+| Redes neurais, DataLoader e augmentation | `torch`, `torchvision` |
+| Modelos clássicos, validação cruzada e métricas | `scikit-learn` (versão fixa 1.9.1) |
+| HOG, LBP, Otsu, morfologia | `scikit-image`, `scipy` |
+| Imagens | `Pillow`, `numpy` |
+| Tabelas e gráficos | `pandas`, `matplotlib` |
+| Coleta e remoção de repetidas | `ddgs`, `imagehash` |
+| GPU e armazenamento | Google Colab (GPU T4) e Google Drive |
+
+---
+
+## 🚀 Como rodar
+
+1. No Google Drive, abra **Compartilhados comigo**, clique com o botão direito em `barbie-profissoes` e escolha **Organizar > Adicionar atalho > Meu Drive**.
+2. Abra os notebooks no Colab a partir do GitHub, ative a **GPU T4** (Ambiente de execução > Alterar o tipo de ambiente de execução) e rode cada um do começo ao fim.
+
+| Notebook | O que faz | Precisa rodar de novo? | Tempo aproximado |
+|---|---|---|---|
+| `00_setup` | confere o Drive e o ambiente | não | 1 min |
+| `01_coleta` | coleta original das imagens | ❌ **não rodar** (refaria a coleta e apagaria a curadoria) | — |
+| `01b_agrupamento` | aplica a anotação do `bonecas.csv` e gera o `metadata.csv` | só se o `bonecas.csv` mudar | 5 min |
+| `02_divisao` | gera o `splits.csv` (congelado) | não | 3 min |
+| `03_preprocessamento` | gera as versões A e B (`preprocessadas.npz`) | só se o `preprocess.py` mudar | 5 min |
+| `04_modelo_linear_features` | features + modelo linear | — | 15 min |
+| `05_cnn_propria` | CNN própria (retoma de onde parou) | — | 1h15 (GPU) |
+
+---
+
+## 🔒 Cuidados para um resultado honesto
+
+- 🧊 **Divisão congelada antes de qualquer treino.** O `splits.csv` não muda mais, e o **teste é aberto uma única vez**, na Etapa 7.
+- 👯 **Divisão por boneca, e não por foto.** Fotos do mesmo produto ficam sempre do mesmo lado, e isso é conferido também por código de produto e por pHash.
+- 🧪 **Sem vazamento.** A normalização usa valores fixos do ImageNet, a segmentação é calculada imagem por imagem, e o z-score do modelo linear e os pesos por classe são ajustados só no treino de cada fold.
+- 🎲 **Reprodutível.** A seed é fixa e fixada dentro do treino, as versões das bibliotecas ficam registradas, e dois treinos iguais dão resultados idênticos (conferido nos notebooks).
+- 📏 **Comparação justa entre abordagens.** Todas usam os mesmos 5 folds, a mesma métrica (F1-macro) e uma regra de escolha definida antes de ver os resultados. Na CNN, a métrica é a da última época, sem escolher a melhor época na validação.
+- 📝 **Mudanças de método registradas.** A troca do early stopping pela taxa de aprendizado em cosseno está documentada no notebook 05, com o motivo.
+
+---
+
+## 📎 Avisos
+
+- Projeto **acadêmico**, sem fins comerciais.
+- *Barbie* é marca registrada da Mattel, Inc. Este projeto não tem relação com a Mattel.
+- As imagens foram coletadas de páginas públicas da web, servem só para o estudo e **não são distribuídas** neste repositório.
+
+<div align="center">
+
+<br/>
+
+💖 *Feito com muito rosa pela turma de TASI 2026.2* 💖
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:e0218a,50:ff69b4,100:ffb6d9&height=110&section=footer" width="100%" alt=""/>
+
+</div>
