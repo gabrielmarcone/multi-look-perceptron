@@ -1,0 +1,314 @@
+{
+  "data_hora": "2026-12-06T09:22:16-03:00",
+  "modelo_final": "ResNet18",
+  "config": "{\"augmentation\": true, \"fases\": \"A+B\", \"lr_backbone\": 0.0001}",
+  "arquivo_pesos": "pesos/modelo_final.pt",
+  "sha256_pesos": "f6c13b4a9c1d3b55643c225a78b85eb043149c2e903a0d438d89314a5204595e",
+  "sha256_splits": "4858227f2745dccfdc0cf5e42cca7ae8f1a0d14b600d4faf71571d47121950cc",
+  "n_bonecas": 23,
+  "n_imagens": 140,
+  "acuracia": 0.8214285714285714,
+  "f1_macro": 0.8257424938964208,
+  "precisao_macro": 0.8444022770398482,
+  "recall_macro": 0.8280942246159638,
+  "por_classe": {
+    "medica": {
+      "precisao": 0.8064516129032258,
+      "recall": 0.7575757575757576,
+      "f1": 0.78125,
+      "suporte": 33
+    },
+    "bailarina": {
+      "precisao": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888,
+      "suporte": 30
+    },
+    "professora": {
+      "precisao": 0.7058823529411765,
+      "recall": 0.8571428571428571,
+      "f1": 0.7741935483870968,
+      "suporte": 28
+    },
+    "chef": {
+      "precisao": 1.0,
+      "recall": 0.7692307692307693,
+      "f1": 0.8695652173913043,
+      "suporte": 26
+    },
+    "astronauta": {
+      "precisao": 0.7096774193548387,
+      "recall": 0.9565217391304348,
+      "f1": 0.8148148148148148,
+      "suporte": 23
+    }
+  },
+  "matriz_confusao": [
+    [
+      25,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      24,
+      0,
+      0,
+      6
+    ],
+    [
+      1,
+      0,
+      24,
+      0,
+      3
+    ],
+    [
+      4,
+      0,
+      2,
+      20,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      22
+    ]
+  ],
+  "analises": {
+    "intervalo_bootstrap_bonecas": {
+      "n_repeticoes": 2000,
+      "acuracia_ic95": [
+        0.7399971098265896,
+        0.9207985930171965
+      ],
+      "f1_macro_ic95": [
+        0.7370857967698161,
+        0.9238454720566789
+      ]
+    },
+    "subgrupos": [
+      {
+        "grupo": "tem_caixa",
+        "pedaço": "com caixa",
+        "n_imagens": 77,
+        "n_classes": 5,
+        "acuracia": 0.7402597402597403,
+        "f1_macro": 0.7539285714285715
+      },
+      {
+        "grupo": "tem_caixa",
+        "pedaço": "sem caixa",
+        "n_imagens": 63,
+        "n_classes": 5,
+        "acuracia": 0.9206349206349206,
+        "f1_macro": 0.9362082670906201
+      },
+      {
+        "grupo": "fundo",
+        "pedaço": "fundo limpo",
+        "n_imagens": 104,
+        "n_classes": 5,
+        "acuracia": 0.8461538461538461,
+        "f1_macro": 0.8500882366924805
+      },
+      {
+        "grupo": "fundo",
+        "pedaço": "cenário",
+        "n_imagens": 36,
+        "n_classes": 5,
+        "acuracia": 0.75,
+        "f1_macro": 0.7473809523809525
+      },
+      {
+        "grupo": "fonte",
+        "pedaço": "web",
+        "n_imagens": 133,
+        "n_classes": 5,
+        "acuracia": 0.8120300751879699,
+        "f1_macro": 0.816523691362401
+      },
+      {
+        "grupo": "fonte",
+        "pedaço": "recorte do grupo",
+        "n_imagens": 7,
+        "n_classes": 4,
+        "acuracia": 1.0,
+        "f1_macro": 1.0
+      }
+    ],
+    "por_boneca": [
+      {
+        "classe": "astronauta",
+        "boneca_id": "astronauta_e_cientista",
+        "fotos": 8,
+        "acertos": 7,
+        "acuracia": 0.875
+      },
+      {
+        "classe": "astronauta",
+        "boneca_id": "astronauta_miss_1965",
+        "fotos": 15,
+        "acertos": 15,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_ballet_wishes_lilas",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_ballet_wishes_rosa_claro",
+        "fotos": 6,
+        "acertos": 6,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_i_can_be",
+        "fotos": 5,
+        "acertos": 5,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_lago_dos_cisnes_colecao",
+        "fotos": 15,
+        "acertos": 9,
+        "acuracia": 0.6
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_maria_tallchief",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_rosa_verde_fundo",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "bailarina",
+        "boneca_id": "bailarina_suporte_prata",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_bolo_bll70",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_cookie_bdt28",
+        "fotos": 4,
+        "acertos": 2,
+        "acuracia": 0.5
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_cozinha_grande_rosa",
+        "fotos": 2,
+        "acertos": 2,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_cozinha_rosa_pequena",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_padaria_cupcake",
+        "fotos": 15,
+        "acertos": 11,
+        "acuracia": 0.7333333333333333
+      },
+      {
+        "classe": "chef",
+        "boneca_id": "chef_pizza",
+        "fotos": 3,
+        "acertos": 3,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "medica",
+        "boneca_id": "medica_bebes_verde",
+        "fotos": 15,
+        "acertos": 8,
+        "acuracia": 0.5333333333333333
+      },
+      {
+        "classe": "medica",
+        "boneca_id": "medica_careers_2015",
+        "fotos": 2,
+        "acertos": 2,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "medica",
+        "boneca_id": "medica_careers_bebes",
+        "fotos": 1,
+        "acertos": 0,
+        "acuracia": 0.0
+      },
+      {
+        "classe": "medica",
+        "boneca_id": "medica_rosa_lilas",
+        "fotos": 7,
+        "acertos": 7,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "medica",
+        "boneca_id": "medica_vestido_marinho",
+        "fotos": 8,
+        "acertos": 8,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "professora",
+        "boneca_id": "professora_blusa_rosa_saia_floral",
+        "fotos": 13,
+        "acertos": 12,
+        "acuracia": 0.9230769230769231
+      },
+      {
+        "classe": "professora",
+        "boneca_id": "professora_caixa_sjoele",
+        "fotos": 1,
+        "acertos": 1,
+        "acuracia": 1.0
+      },
+      {
+        "classe": "professora",
+        "boneca_id": "professora_teacher_barbie_1995",
+        "fotos": 14,
+        "acertos": 11,
+        "acuracia": 0.7857142857142857
+      }
+    ],
+    "validacao_cruzada": {
+      "f1_macro": 0.8001842029106465,
+      "f1_desvio": 0.0720437274921266,
+      "acuracia": 0.8153153153153154
+    }
+  }
+}

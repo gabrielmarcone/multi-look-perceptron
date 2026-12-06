@@ -12,7 +12,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-ff69b4?style=for-the-badge&logo=pytorch&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-c71585?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-GPU%20T4-db7093?style=for-the-badge&logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-etapa%207%20de%2010-ff1493?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-etapa%208%20de%2010-ff1493?style=for-the-badge)
 
 <br/>
 
@@ -33,6 +33,7 @@
 - [✨ Pré-processamento](#-pré-processamento)
 - [🧠 Abordagens](#-abordagens)
 - [📊 Resultados até agora](#-resultados-até-agora)
+- [🎯 Modelo final e teste](#-modelo-final-e-teste)
 - [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
 - [🛠️ Tecnologias](#️-tecnologias)
 - [🚀 Como rodar](#-como-rodar)
@@ -110,7 +111,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 | 4 | Modelo linear sobre features feitas à mão | `04_modelo_linear_features` | ✅ |
 | 5 | CNN própria | `05_cnn_propria` | ✅ |
 | 6 | Transfer learning com ResNet18 | `06_transfer_learning` | ✅ |
-| 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ⏳ |
+| 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` | ✅ |
 | 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` | ⏳ |
 | 9 | Artigo científico (ABNT) | — | ⏳ |
 | 10 | Apresentação | — | ⏳ |
@@ -279,7 +280,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 ## 📊 Resultados até agora
 
 > [!IMPORTANT]
-> Todos os números abaixo são da **validação cruzada no desenvolvimento** (558 imagens, 5 folds agrupados por boneca). O **teste ainda não foi aberto**: ele só é usado uma vez, na Etapa 7, com o modelo final.
+> Os números desta seção são da **validação cruzada no desenvolvimento** (558 imagens, 5 folds agrupados por boneca), que é onde as escolhas foram feitas. O teste foi aberto uma única vez, na Etapa 7: veja [Modelo final e teste](#-modelo-final-e-teste).
 
 <div align="center">
 <img src="docs/figuras/f1_por_modelo.png" width="80%" alt="F1-macro de cada abordagem na validação cruzada"/>
@@ -342,6 +343,50 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 </div>
 
 </details>
+
+---
+
+## 🎯 Modelo final e teste
+
+> [!NOTE]
+> O teste foi aberto **uma única vez**, em 06/12/2026 às 09:22, com o modelo escolhido e registrado um segundo antes (sha256 dos pesos `f6c13b4a…`). O resultado completo está em [`resultados/teste_final.json`](resultados/teste_final.json). Depois disso, o modelo não muda.
+
+**Modelo final:** ResNet18 pré-treinada no ImageNet, com as fases A + B (só a cabeça por 10 épocas; depois `layer4` + cabeça por 20 épocas, com lr de 1e-4 no `layer4` e de 1e-3 na cabeça) e com augmentation, treinada com todo o desenvolvimento (558 imagens). Os pesos estão no Drive, em `pesos/modelo_final.pt`.
+
+**Por que ela:** pelo critério definido antes dos resultados, fica o maior F1-macro médio, a menos que um modelo mais simples esteja a menos de um desvio entre folds. A ResNet18 ficou 0,190 acima da CNN própria e 0,242 acima da regressão logística, bem mais que o desvio entre folds (0,072 e 0,080).
+
+| | Validação cruzada (558 imagens) | Teste (140 imagens, 23 bonecas) |
+|---|:---:|:---:|
+| **F1-macro** | 0,800 ± 0,072 | **0,826** (IC 95% por bonecas: 0,737 a 0,924) |
+| Acurácia | 0,815 | 0,821 (IC 95%: 0,740 a 0,921) |
+
+| Profissão | Precisão | Recall | F1 no teste | F1 na validação | Bonecas no teste |
+|---|:---:|:---:|:---:|:---:|:---:|
+| 🩺 Médica | 0,806 | 0,758 | 0,781 | 0,762 | 5 |
+| 🩰 Bailarina | 1,000 | 0,800 | 0,889 | 0,914 | 7 |
+| 📚 Professora | 0,706 | 0,857 | 0,774 | 0,837 | 3 |
+| 👩‍🍳 Chef | 1,000 | 0,769 | 0,870 | 0,787 | 6 |
+| 🚀 Astronauta | 0,710 | 0,957 | 0,815 | 0,701 | 2 |
+
+<div align="center">
+
+<img src="docs/figuras/matriz_teste.png" width="85%" alt="matriz de confusão do teste, absoluta e normalizada por linha"/>
+
+<img src="docs/figuras/validacao_vs_teste.png" width="75%" alt="F1 por profissão na validação e no teste"/>
+
+</div>
+
+### 🔍 O que o teste mostrou
+
+- ✅ **A validação não estava otimista.** O F1-macro do teste (0,826) está dentro do que a validação previa, e o intervalo de 95% sorteando bonecas contém a média da validação.
+- 🎯 **Bailarina e chef têm precisão de 1,000:** o modelo nunca chama outra profissão de bailarina ou de chef. Os erros vão para professora e astronauta (precisão de cerca de 0,71), como já acontecia na validação.
+- 🧸 **Os erros se concentram em poucas bonecas.** Dos 25 erros, 17 vêm de três bonecas: uma médica com bebês (7 de 15 fotos, todas previstas como professora), uma bailarina de coleção do Lago dos Cisnes (6 de 15, todas como astronauta) e uma chef de padaria (4 de 15).
+- 📦 **A caixa atrapalha, em vez de ser um atalho:** F1-macro de 0,754 com a boneca na caixa contra 0,936 fora dela. Com cenário, ele cai para 0,747, contra 0,850 com fundo limpo.
+- ⚠️ **Limitação:** com só 2 astronautas e 3 professoras no teste, o F1 de cada profissão depende de poucas bonecas, e o intervalo de confiança é largo.
+
+### 🧪 Ambiente do teste
+
+Google Colab com GPU Tesla T4, Python 3.13, CUDA 13.0, PyTorch 2.14.1, torchvision 0.29.1. As versões das bibliotecas estão no [`requirements.txt`](requirements.txt).
 
 ---
 
@@ -428,6 +473,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 - 🧪 **Sem vazamento.** A normalização usa valores fixos do ImageNet, a segmentação é calculada imagem por imagem, e o z-score do modelo linear e os pesos por classe são ajustados só no treino de cada fold.
 - 🎲 **Reprodutível.** A seed é fixa e fixada dentro do treino, as versões das bibliotecas ficam registradas, e dois treinos iguais dão resultados idênticos (conferido nos notebooks).
 - 📏 **Comparação justa entre abordagens.** Todas usam os mesmos 5 folds, a mesma métrica (F1-macro) e uma regra de escolha definida antes de ver os resultados. Na CNN, a métrica é a da última época, sem escolher a melhor época na validação.
+- 🔐 **Escolha registrada antes do teste.** O notebook 07 grava o modelo escolhido e o sha256 dos pesos antes de abrir o teste, e o teste roda uma única vez: rodar o notebook de novo usa as previsões salvas, sem passar o teste pelo modelo outra vez.
 - 📝 **Mudanças de método registradas.** A troca do early stopping pela taxa de aprendizado em cosseno está documentada no notebook 05, com o motivo.
 
 ---
