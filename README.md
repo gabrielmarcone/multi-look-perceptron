@@ -383,7 +383,7 @@ Usa o mesmo laço de treino, os mesmos folds e as mesmas métricas da CNN própr
 - ✅ **A validação não estava otimista.** O F1-macro do teste (0,826) está dentro do que a validação previa, e o intervalo de 95% sorteando bonecas contém a média da validação.
 - 🎯 **Bailarina e chef têm precisão de 1,000:** o modelo nunca chama outra profissão de bailarina ou de chef. Os erros vão para professora e astronauta (precisão de cerca de 0,71), como já acontecia na validação.
 - 🧸 **Os erros se concentram em poucas bonecas.** Dos 25 erros, 17 vêm de três bonecas: uma médica com bebês (7 de 15 fotos, todas previstas como professora), uma bailarina de coleção do Lago dos Cisnes (6 de 15, todas como astronauta) e uma chef de padaria (4 de 15).
-- 📦 **A caixa atrapalha, em vez de ser um atalho:** F1-macro de 0,754 com a boneca na caixa contra 0,936 fora dela. Com cenário, ele cai para 0,747, contra 0,850 com fundo limpo.
+- 📦 **A caixa não funciona como atalho:** o modelo vai pior com a boneca na caixa (F1-macro de 0,754) do que fora dela (0,936). Parte dessa diferença vem de poucas bonecas difíceis com muitas fotos na caixa, como mostra a análise de erros. Com cenário, o F1-macro cai para 0,747, contra 0,850 com fundo limpo.
 - ⚠️ **Limitação:** com só 2 astronautas e 3 professoras no teste, o F1 de cada profissão depende de poucas bonecas, e o intervalo de confiança é largo.
 
 ### 🧪 Ambiente do teste
@@ -430,8 +430,8 @@ Com todas as profissões juntas, a queda ao cobrir o acessório (0,196) é muito
 <img src="docs/figuras/teste_tons_de_cinza.png" width="85%" alt="F1 por profissão com a imagem colorida e em tons de cinza"/>
 </div>
 
-- **Tons de cinza:** o F1-macro cai de 0,826 para 0,544. Médica, chef e bailarina perdem cerca de 0,1, porque a forma do jaleco, da touca e do tutu ainda funciona. A **professora cai para 0**: sem cor, quase todas viram astronauta.
-- **Caixa:** comparando **a mesma boneca**, a acurácia é de 0,736 com caixa e 0,906 sem. A caixa atrapalha de verdade, e não é um atalho.
+- **Tons de cinza:** o F1-macro cai de 0,826 para 0,544. Médica, chef e bailarina perdem cerca de 0,1, porque a forma do jaleco, da touca e do tutu ainda funciona. A **professora cai para 0**: sem cor, quase todas viram astronauta. Como o modelo nunca viu imagens cinza no treino, parte da queda vem só disso, e o que vale é comparar as profissões entre si.
+- **Caixa:** comparando **a mesma boneca** (13 bonecas com fotos com e sem caixa), a acurácia é de 0,736 com caixa e 0,906 sem. Mas em 5 bonecas o modelo foi melhor sem caixa, em 2 pior e em 6 igual (teste de sinal, p ≈ 0,45), e a diferença vem quase toda de duas bonecas (a médica com bebês e a bailarina do Lago dos Cisnes): sem elas, fica 0,875 com caixa contra 0,894 sem. A caixa **não é um atalho**; há indícios de que ela atrapalha em alguns produtos, mas o efeito geral não é estatisticamente significativo.
 - **Robustez:** o modelo aguenta bem mudanças de brilho entre 0,5 e 1,0, mas é sensível a desfoque (raio 1 já tira 0,09 do F1) e a ruído forte.
 
 <div align="center">
