@@ -12,7 +12,7 @@
   const TAMANHO = 224;          // entrada da rede
   const TAMANHO_BASE = 256;     // quadrado intermediário, igual ao pp.TAM_BASE do treino
   const LIMIAR_CERTEZA = 0.55;  // abaixo disso a página avisa que não tem certeza
-  const INTERVALO_MS = 200;     // tempo mínimo entre duas classificações da câmera
+  const INTERVALO_MS = 250;     // tempo mínimo entre duas classificações da câmera
   const SUAVIZACAO = 0.4;       // peso da previsão nova na média móvel (deixa as barras menos tremidas)
   const MOLDURA = 0.74;         // lado da moldura em fração da altura da tela
 
@@ -43,14 +43,12 @@
   const status = document.getElementById("status");
   const polaroides = document.getElementById("polaroides");
 
-  // tela de trabalho, fora da página: recebe o vídeo sem espelhar, e é dela que sai o recorte para o modelo
-  const quadro = document.createElement("canvas");
-  quadro.width = tela.width;
-  quadro.height = tela.height;
-  const ctxQuadro = quadro.getContext("2d", { willReadFrequently: true });
-
   // estado da demonstração
-  let sessao = null;
+  let sessao = null;              // fica true quando o modelo está pronto (no worker ou aqui mesmo)
+  let worker = null;              // thread separada que roda o modelo, para a tela não travar
+  let sessaoLocal = null;         // plano b: modelo rodando aqui mesmo, se o worker não funcionar
+  const pendentes = new Map();    // classificações esperando resposta do worker
+  let proximoId = 1;
   let classes = Object.keys(ROTULOS);
   let video = null;
   let stream = null;
@@ -150,13 +148,16 @@
     cr.imageSmoothingQuality = "high";
     cr.drawImage(origem, sx, sy, sw, sh, 0, 0, w, h);
 
-    // 2. completa até virar um quadrado 256x256 com a cor do fundo (pp.quadrado)
-    const [r, g, b] = corDaBorda(cr.getImageData(0, 0, w, h).data, w, h);
+    // 2. completa até virar um quadrado 256x256 com a cor do fundo (pp.quadrado);
+    //    o recorte da câmera já é quadrado, então nele esse passo é pulado
     const base = document.createElement("canvas");
     base.width = base.height = TAMANHO_BASE;
     const cb = base.getContext("2d");
-    cb.fillStyle = `rgb(${r},${g},${b})`;
-    cb.fillRect(0, 0, TAMANHO_BASE, TAMANHO_BASE);
+    if (w !== h) {
+      const [r, g, b] = corDaBorda(cr.getImageData(0, 0, w, h).data, w, h);
+      cb.fillStyle = `rgb(${r},${g},${b})`;
+      cb.fillRect(0, 0, TAMANHO_BASE, TAMANHO_BASE);
+    }
     cb.drawImage(reduzida, Math.floor((TAMANHO_BASE - w) / 2), Math.floor((TAMANHO_BASE - h) / 2));
 
     // 3. reduz para 224x224 (transform_avaliacao) e passa para o formato da rede: canais, linhas, colunas, de 0 a 1
@@ -176,13 +177,27 @@
     return { tensor, base };
   }
 
+  function rodarNoWorker(tensor) {
+    // manda a imagem para o worker e espera a resposta (o tensor é transferido, sem cópia)
+    return new Promise((resolver, rejeitar) => {
+      const id = proximoId++;
+      pendentes.set(id, { resolver, rejeitar });
+      worker.postMessage({ tipo: "classificar", id, tensor, tamanho: TAMANHO }, [tensor.buffer]);
+    });
+  }
+
   async function classificar(origem, sx, sy, sw, sh) {
     const { tensor, base } = prepararEntrada(origem, sx, sy, sw, sh);
-    const saida = await sessao.run({ imagem: new ort.Tensor("float32", tensor, [1, 3, TAMANHO, TAMANHO]) });
-    const probs = Array.from(saida.probabilidades.data);
-    const mapas = saida.mapas.data;   // 5 x 7 x 7, em sequência
+    let probs, mapas;
+    if (worker) {
+      ({ probs, mapas } = await rodarNoWorker(tensor));
+    } else {
+      const saida = await sessaoLocal.run({ imagem: new ort.Tensor("float32", tensor, [1, 3, TAMANHO, TAMANHO]) });
+      probs = saida.probabilidades.data;
+      mapas = saida.mapas.data;
+    }
     ultimaEntrada = base;
-    return { probs, mapas };
+    return { probs: Array.from(probs), mapas };   // mapas: 5 x 7 x 7, em sequência
   }
 
   function mapaDaClasse(mapas, indice) {
@@ -263,7 +278,8 @@
   }
 
   function desenharLaser(c, x, y, largura, altura, tempo) {
-    // laser rosa brilhante que sobe e desce pela região, dando o efeito de "analisando"
+    // laser rosa brilhante que sobe e desce pela região, dando o efeito de "analisando".
+    // o brilho é feito só com degradês (sem shadowBlur), que é bem mais leve e não trava
     const PERIODO = 1800;                                   // uma ida e volta em 1,8 s
     const fase = (tempo % PERIODO) / PERIODO;
     const descendo = fase < 0.5;
@@ -274,39 +290,34 @@
 
     c.save();
     c.beginPath();
-    c.roundRect(x, y, largura, altura, 28);
+    c.rect(x, y, largura, altura);
     c.clip();
 
-    // rastro: um degradê rosa que vai sumindo atrás da linha
-    const comprimento = 90;
-    const fim = linha + sentido * comprimento;
+    // rastro: degradê rosa que vai sumindo atrás da linha
+    const fim = linha + sentido * 90;
     const rastro = c.createLinearGradient(0, linha, 0, fim);
     rastro.addColorStop(0, "rgba(255, 95, 176, 0.45)");
     rastro.addColorStop(1, "rgba(255, 95, 176, 0)");
     c.fillStyle = rastro;
-    c.fillRect(x, Math.min(linha, fim), largura, comprimento);
+    c.fillRect(x, Math.min(linha, fim), largura, 90);
 
-    // brilho largo em volta da linha
-    c.shadowColor = "#ff2d95";
-    c.shadowBlur = 28;
-    c.fillStyle = "rgba(255, 120, 190, 0.55)";
-    c.fillRect(x, linha - 7, largura, 14);
+    // brilho em volta da linha: rosa transparente -> rosa -> branco no meio -> rosa -> transparente
+    const brilho = c.createLinearGradient(0, linha - 16, 0, linha + 16);
+    brilho.addColorStop(0, "rgba(255, 60, 160, 0)");
+    brilho.addColorStop(0.35, "rgba(255, 60, 160, 0.55)");
+    brilho.addColorStop(0.47, "#ff8cc8");
+    brilho.addColorStop(0.5, "#ffffff");
+    brilho.addColorStop(0.53, "#ff8cc8");
+    brilho.addColorStop(0.65, "rgba(255, 60, 160, 0.55)");
+    brilho.addColorStop(1, "rgba(255, 60, 160, 0)");
+    c.fillStyle = brilho;
+    c.fillRect(x, linha - 16, largura, 32);
 
-    // a linha do laser, com o miolo branco
-    c.shadowBlur = 18;
-    c.fillStyle = "#ff5fb0";
-    c.fillRect(x, linha - 3, largura, 6);
-    c.shadowBlur = 8;
-    c.shadowColor = "#fff";
+    // faíscas brancas correndo pela linha
     c.fillStyle = "#fff";
-    c.fillRect(x, linha - 1, largura, 2);
-
-    // faíscas de brilho que correm pela linha
-    c.shadowColor = "#ff2d95";
-    c.shadowBlur = 12;
-    for (let k = 0; k < 7; k++) {
-      const px = x + largura * (0.5 + 0.48 * Math.sin(tempo / (380 + k * 97) + k * 1.7));
-      const tam = 6 + 5 * (0.5 + 0.5 * Math.sin(tempo / 120 + k));
+    for (let k = 0; k < 6; k++) {
+      const px = x + largura * (0.5 + 0.47 * Math.sin(tempo / (380 + k * 97) + k * 1.7));
+      const tam = 5 + 4 * (0.5 + 0.5 * Math.sin(tempo / 120 + k));
       c.beginPath();
       c.moveTo(px, linha - tam);
       c.quadraticCurveTo(px, linha, px + tam, linha);
@@ -318,22 +329,23 @@
     c.restore();
   }
 
-  function desenharCamera() {
+  function desenharCamera(comLaser = true) {
     if (!video || video.readyState < 2) return;
 
-    // 1. vídeo sem espelhar na tela de trabalho, preenchendo tudo (corta as sobras, como object-fit: cover)
+    // 1. encaixe do vídeo na tela, preenchendo tudo (corta as sobras, como object-fit: cover)
     const vw = video.videoWidth, vh = video.videoHeight;
-    const escala = Math.max(quadro.width / vw, quadro.height / vh);
-    const dw = vw * escala, dh = vh * escala;
-    ctxQuadro.drawImage(video, (quadro.width - dw) / 2, (quadro.height - dh) / 2, dw, dh);
-
-    // 2. de tempos em tempos, classifica o que está dentro da moldura
+    const escala = Math.max(tela.width / vw, tela.height / vh);
+    const dx = (tela.width - vw * escala) / 2, dy = (tela.height - vh * escala) / 2;
     const m = regiaoMoldura();
+
+    // 2. de tempos em tempos, classifica o que está dentro da moldura, recortando direto do vídeo
+    //    (a moldura é centralizada, então o recorte é o mesmo com ou sem espelho)
     const agora = performance.now();
-    if (sessao && !ocupado && agora - ultimaClassificacao > INTERVALO_MS) {
+    if (sessao && !ocupado && !congelado && agora - ultimaClassificacao > INTERVALO_MS) {
       ocupado = true;
       ultimaClassificacao = agora;
-      classificar(quadro, m.x, m.y, m.lado, m.lado).then(({ probs, mapas }) => {
+      const sx = (m.x - dx) / escala, sy = (m.y - dy) / escala, lado = m.lado / escala;
+      classificar(video, sx, sy, lado, lado).then(({ probs, mapas }) => {
         if (fonte !== "camera" || congelado) return;
         // média móvel: as barras mudam suavemente em vez de tremer a cada quadro
         suavizadas = suavizadas ? suavizadas.map((p, i) => (1 - SUAVIZACAO) * p + SUAVIZACAO * probs[i]) : probs;
@@ -345,18 +357,16 @@
       }).finally(() => { ocupado = false; });
     }
 
-    // 3. mapa de calor por cima da moldura, ainda na tela de trabalho (assim ele espelha junto com o vídeo)
-    desenharMapa(ctxQuadro, m.x, m.y, m.lado, m.lado);
-
-    // 4. copia para a tela visível, espelhando se for a câmera da frente (fica como um espelho)
+    // 3. vídeo e mapa de calor na tela, espelhados juntos se for a câmera da frente
     ctx.save();
     if (frente) { ctx.translate(tela.width, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(quadro, 0, 0);
+    ctx.drawImage(video, dx, dy, vw * escala, vh * escala);
+    desenharMapa(ctx, m.x, m.y, m.lado, m.lado);
     ctx.restore();
-    desenharMoldura();
 
-    // 5. laser de análise passando pela moldura enquanto a câmera classifica
-    if (sessao) desenharLaser(ctx, m.x, m.y, m.lado, m.lado, agora);
+    // 4. moldura e laser por cima (sem espelhar, para o texto ficar legível)
+    desenharMoldura();
+    if (sessao && comLaser) desenharLaser(ctx, m.x, m.y, m.lado, m.lado, agora);
   }
 
   function desenharFoto(tempoLaser) {
@@ -449,12 +459,8 @@
     congelado = !congelado;
     botaoCongelar.textContent = congelado ? "Continuar" : "Congelar";
     if (congelado) {
-      // redesenha a moldura com o aviso de foto congelada e guarda uma polaroide
-      ctx.save();
-      if (frente) { ctx.translate(tela.width, 0); ctx.scale(-1, 1); }
-      ctx.drawImage(quadro, 0, 0);
-      ctx.restore();
-      desenharMoldura();
+      // desenha um último quadro sem o laser, com o aviso de foto congelada, e guarda uma polaroide
+      desenharCamera(false);
       guardarPolaroide();
     }
   });
@@ -554,6 +560,28 @@
     return tudo;
   }
 
+  function iniciarWorker(bytes) {
+    // cria o worker, manda o modelo e espera ele avisar que está pronto
+    return new Promise((resolver, rejeitar) => {
+      let w;
+      try { w = new Worker("site/classificador.js"); } catch (erro) { rejeitar(erro); return; }
+      const tempoLimite = setTimeout(() => { w.terminate(); rejeitar(new Error("o worker demorou demais")); }, 60000);
+      w.onmessage = (evento) => {
+        const msg = evento.data;
+        if (msg.tipo === "pronto") { clearTimeout(tempoLimite); resolver(w); return; }
+        if (msg.tipo === "erro" && msg.id === 0) { clearTimeout(tempoLimite); w.terminate(); rejeitar(new Error(msg.mensagem)); return; }
+        // respostas das classificações
+        const pedido = pendentes.get(msg.id);
+        if (!pedido) return;
+        pendentes.delete(msg.id);
+        if (msg.tipo === "resultado") pedido.resolver({ probs: msg.probs, mapas: msg.mapas });
+        else pedido.rejeitar(new Error(msg.mensagem));
+      };
+      w.onerror = (evento) => { clearTimeout(tempoLimite); w.terminate(); rejeitar(new Error(evento.message || "erro no worker")); };
+      w.postMessage({ tipo: "carregar", id: 0, bytes }, [bytes]);
+    });
+  }
+
   async function carregarModelo() {
     montarBarras();
     try {
@@ -564,10 +592,21 @@
         montarBarras();
       } catch (_) { /* sem o arquivo de informações, usa a ordem padrão do config.py */ }
 
-      if (typeof ort === "undefined") throw new Error("a biblioteca onnxruntime-web não carregou (sem internet?)");
-      ort.env.wasm.numThreads = 1;   // o github pages não libera várias threads; uma só já é rápida
       const bytes = await baixarComProgresso(CAMINHO_MODELO);
-      sessao = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+      status.textContent = "Preparando o modelo…";
+
+      try {
+        // caminho principal: o modelo roda num worker, e a tela continua lisa enquanto ele pensa
+        worker = await iniciarWorker(bytes.slice().buffer);
+      } catch (erroWorker) {
+        // plano b: roda aqui mesmo (funciona igual, só pode dar umas travadinhas na animação)
+        console.warn("worker indisponível, rodando o modelo na página:", erroWorker);
+        worker = null;
+        if (typeof ort === "undefined") throw new Error("a biblioteca onnxruntime-web não carregou (sem internet?)");
+        ort.env.wasm.numThreads = 1;
+        sessaoLocal = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+      }
+      sessao = true;
 
       status.textContent = "Modelo pronto. Ligue a câmera ou envie uma foto.";
       if (fonte === "camera") botaoCongelar.disabled = false;

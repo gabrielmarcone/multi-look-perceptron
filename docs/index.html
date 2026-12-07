@@ -24,56 +24,41 @@
 <div class="pagina">
 
   <!-- ========================================================= topo: logo + menu de ícones -->
-  <header>
-    <div class="topo">
-      <a class="espaco logo" href="#inicio" aria-label="Início">
-        <img class="decor" src="img/decor/logo.png" alt="Logo">
-        <span class="alternativa">Multi-Look<br>Perceptron<small>visão computacional · TASI</small></span>
-      </a>
+  <!-- a barra é uma grade: a 1ª coluna é o logo, e cada uma das outras 6 tem o ícone em cima
+       e o nome embaixo, na faixa rosa. assim ícone e nome ficam sempre na mesma coluna, centralizados -->
+  <header class="topo">
+    <a class="espaco logo" href="#inicio" aria-label="Início">
+      <img class="decor" src="img/decor/logo.png" alt="Multi-Look Perceptron">
+      <span class="alternativa">Multi-Look Perceptron</span>
+    </a>
 
-      <nav class="icones" aria-label="Atalhos com ícones">
-        <a class="icone-menu" href="#ao-vivo">
-          <span class="espaco"><img class="decor" src="img/decor/icone-camera.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="8" fill="#e4378f" stroke="#fff" stroke-width="3"/><rect x="22" y="10" width="20" height="12" rx="4" fill="#c4006e"/><circle cx="32" cy="36" r="11" fill="#fff"/><circle cx="32" cy="36" r="6" fill="#2fb7e6"/></svg></span>
-          </span>
-        </a>
-        <a class="icone-menu" href="#profissoes">
-          <span class="espaco"><img class="decor" src="img/decor/icone-salto.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M6 46c10 0 18-6 24-16 4-7 10-10 16-8l10 4c3 1 3 5 0 6L42 40c-6 3-10 8-12 14H8c-3 0-4-6-2-8z" fill="#e4378f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M52 32l2 22" stroke="#c4006e" stroke-width="5" stroke-linecap="round"/></svg></span>
-          </span>
-        </a>
-        <a class="icone-menu" href="#dataset">
-          <span class="espaco"><img class="decor" src="img/decor/icone-bolsa.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M22 24c0-8 4-14 10-14s10 6 10 14" fill="none" stroke="#c4006e" stroke-width="4"/><path d="M8 24h48l-5 30H13z" fill="#e4378f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 46s-7-4-8-8c-.8-3 1.2-6 4-6 1.8 0 3 1 4 2.2 1-1.2 2.2-2.2 4-2.2 2.8 0 4.8 3 4 6-1 4-8 8-8 8z" fill="#fff"/></svg></span>
-          </span>
-        </a>
-        <a class="icone-menu" href="#modelos">
-          <span class="espaco"><img class="decor" src="img/decor/icone-notebook.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="28" rx="4" fill="#e4378f" stroke="#fff" stroke-width="3"/><rect x="17" y="17" width="30" height="18" rx="2" fill="#fbd3e7"/><path d="M4 44h56l-4 8H8z" fill="#c4006e" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-        <a class="icone-menu" href="#resultados">
-          <span class="espaco"><img class="decor" src="img/decor/icone-coroa.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M8 48L4 18l16 12 12-18 12 18 16-12-4 30z" fill="#ffe14d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="40" r="4" fill="#e4378f"/><circle cx="32" cy="38" r="5" fill="#2fb7e6"/><circle cx="44" cy="40" r="4" fill="#e4378f"/><rect x="8" y="48" width="48" height="6" rx="3" fill="#e4378f"/></svg></span>
-          </span>
-        </a>
-        <a class="icone-menu" href="#conclusao">
-          <span class="espaco"><img class="decor" src="img/decor/icone-espelho.png" alt="">
-            <span class="alternativa"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="26" rx="18" ry="22" fill="#e4378f" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="26" rx="12" ry="16" fill="#bfe9f8"/><path d="M26 18l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="28" y="46" width="8" height="14" rx="4" fill="#c4006e"/></svg></span>
-          </span>
-        </a>
-      </nav>
-    </div>
+    <a class="item-menu" href="#ao-vivo" style="--coluna:2">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-1.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Câmera</span>
+    </a>
+    <a class="item-menu" href="#profissoes" style="--coluna:3">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-2.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Profissões</span>
+    </a>
+    <a class="item-menu" href="#dataset" style="--coluna:4">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-3.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Dataset</span>
+    </a>
+    <a class="item-menu" href="#modelos" style="--coluna:5">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-4.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Modelos</span>
+    </a>
+    <a class="item-menu" href="#resultados" style="--coluna:6">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-5.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Resultados</span>
+    </a>
+    <a class="item-menu" href="#conclusao" style="--coluna:7">
+      <span class="espaco icone"><img class="decor" src="img/decor/icone-6.png" alt=""><span class="alternativa"></span></span>
+      <span class="nome">Conclusão</span>
+    </a>
 
-    <!-- faixa rosa com o nome de cada atalho -->
-    <nav class="faixa-menu" aria-label="Seções">
-      <a href="#ao-vivo">Câmera</a>
-      <a href="#profissoes">Profissões</a>
-      <a href="#dataset">Dataset</a>
-      <a href="#modelos">Modelos</a>
-      <a href="#resultados">Resultados</a>
-      <a href="#conclusao">Conclusão</a>
-    </nav>
+    <!-- faixa rosa atrás dos nomes, ocupando a largura toda -->
+    <div class="faixa" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -85,7 +70,7 @@
       <span class="brilho" style="left:46%;bottom:-12px;animation-delay:-1s"></span>
 
       <div class="destaque-capa">
-        <div class="espaco titulo-imagem"><img class="decor" src="img/decor/titulo.png" alt=""><span class="alternativa"></span></div>
+        <div class="espaco titulo-imagem"><img class="decor" src="img/decor/marca-nome.png" alt=""><span class="alternativa"></span></div>
         <h1>Qual é a profissão<br>dessa boneca?</h1>
         <p class="chamada">Um modelo de visão computacional que adivinha pela foto!</p>
         <p>Mostre uma Barbie para a câmera e o modelo diz se ela é médica, bailarina, professora, chef ou astronauta. E a pergunta do projeto: ele reconhece a profissão pelos <b>acessórios</b> ou só pela <b>cor e forma da roupa</b>?</p>
@@ -384,6 +369,7 @@
   </main>
 
   <footer class="rodape">
+    <div class="espaco marca-rodape"><img class="decor" src="img/decor/marca-perfil.png" alt=""><span class="alternativa"></span></div>
     <div class="links">
       <a href="#inicio">Início</a><a href="#ao-vivo">Câmera</a><a href="#dataset">Dataset</a><a href="#resultados">Resultados</a><a href="https://github.com/gabrielmarcone/multi-look-perceptron">GitHub</a>
     </div>

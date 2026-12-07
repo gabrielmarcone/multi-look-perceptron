@@ -13,7 +13,8 @@
       entrada.target.querySelectorAll("[data-valor]").forEach((barra) => {
         const valor = parseFloat(barra.dataset.valor);
         const maximo = parseFloat(barra.dataset.max || "1");
-        barra.style.width = Math.max(0, Math.min(1, valor / maximo)) * 100 + "%";
+        // scaleX anima só na placa de vídeo, sem recalcular a página (fica liso)
+        barra.style.transform = `scaleX(${Math.max(0, Math.min(1, valor / maximo))})`;
       });
       observador.unobserve(entrada.target);
     }
@@ -23,7 +24,7 @@
 
   // ---------------------------------------------------------------- menu marca a seção que está na tela
 
-  const links = [...document.querySelectorAll(".faixa-menu a")];
+  const links = [...document.querySelectorAll(".item-menu")];
   const secoes = links.map((a) => document.querySelector(a.getAttribute("href")));
 
   function marcarMenu() {
