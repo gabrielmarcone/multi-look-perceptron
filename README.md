@@ -160,7 +160,8 @@ multi-look-perceptron/
 │   └── utils.py            # seed fixa e escolha do dispositivo
 └── docs/
     ├── figuras/            # gráficos usados neste README
-    └── artigo/             # artigo final (PDF)
+    ├── artigo/             # artigo final (PDF)
+    └── slide/              # apresentação final (PPTX)
 ```
 
 As imagens, os pesos dos modelos e os resultados brutos ficam no **Google Drive** compartilhado (`barbie-profissoes/`), não no GitHub.
