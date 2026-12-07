@@ -115,7 +115,7 @@ O projeto classifica a **profissão de uma Barbie** a partir de uma foto, entre 
 | 7 | Escolha do modelo final e teste (aberto uma única vez) | `07_selecao_e_teste_final` |
 | 8 | Análise de erros, Grad-CAM e pergunta de pesquisa | `08_analise_erros` |
 | 9 | Artigo científico (SBC + ABNT) | [`docs/artigo`](docs/artigo/Artigo_Profissoes_Barbie.pdf) |
-| 10 | Apresentação | - |
+| 10 | Apresentação | [`docs/slide`](docs/slide/slide-barbie-profissoes.pptx) |
 
 ---
 
