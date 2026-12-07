@@ -1,0 +1,16 @@
+{
+  "classes": [
+    "medica",
+    "bailarina",
+    "professora",
+    "chef",
+    "astronauta"
+  ],
+  "tamanho": 224,
+  "tamanho_base": 256,
+  "normalizacao_dentro_do_modelo": true,
+  "modelo": "ResNet18",
+  "f1_macro_teste": 0.826,
+  "sha256_pesos_pt": "f6c13b4a9c1d3b55643c225a78b85eb043149c2e903a0d438d89314a5204595e",
+  "sha256_onnx": "93046ebba7db24bf6d9e5e2190601acd8687fa3bfa3afcf2b7fd5bf03ef8c0da"
+}

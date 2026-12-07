@@ -1,0 +1,456 @@
+/* estilo da página do projeto, inspirado nos sites de bonecas dos anos 2000:
+   coluna central clara sobre fundo rosa com padrão, painéis com aba colorida no topo,
+   bordas grossas, cartões com foto e faixa rosa, botões brilhantes e muito rosa */
+
+:root {
+  --rosa: #e4378f;
+  --rosa-forte: #c4006e;
+  --rosa-medio: #f27fbb;
+  --rosa-claro: #fbd3e7;
+  --rosa-bebe: #fff0f7;
+  --roxo: #8e2bb5;
+  --laranja: #ff7a1a;
+  --turquesa: #2fb7e6;
+  --lima: #b9d532;
+  --amarelo: #ffe14d;
+  --vinho: #5a0f3c;
+  --texto: #4a1036;
+
+  --fonte-bolha: "Fredoka", "Nunito", system-ui, sans-serif;
+  --fonte-texto: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  color: var(--texto);
+  line-height: 1.5;
+  background-color: #ec4f9f;
+  /* padrão de fundo: se img/decor/fundo-padrao.png existir, ele aparece por cima;
+     senão fica o padrão de coraçõezinhos desenhado aqui */
+  background-image:
+    url("../img/decor/fundo-padrao.png"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff' fill-opacity='0.16'%3E%3Cpath d='M16 26s-9-5.6-10.5-11.2C4.4 10.6 7 7 10.6 7c2.2 0 4 1.2 5.4 3 1.4-1.8 3.2-3 5.4-3C25 7 27.6 10.6 26.5 14.8 25 20.4 16 26 16 26z'/%3E%3Cpath d='M48 58s-9-5.6-10.5-11.2C36.4 42.6 39 39 42.6 39c2.2 0 4 1.2 5.4 3 1.4-1.8 3.2-3 5.4-3 3.6 0 6.2 3.6 5.1 7.8C57 52.4 48 58 48 58z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 64px 64px;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--rosa-forte); }
+b, strong { font-weight: 800; }
+
+/* coluna central clara, como a "folha" no meio dos sites antigos */
+.pagina {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  background: linear-gradient(180deg, #fff 0, #fff7fb 320px, #fff7fb 100%);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35);
+  min-height: 100vh;
+}
+
+/* ------------------------------------------------------------ espaços de imagem da usuária */
+
+/* toda imagem decorativa fica dentro de .espaco; se o arquivo não existir,
+   o javascript marca .sem-imagem e aparece a alternativa desenhada */
+.espaco { position: relative; }
+.espaco > img.decor { width: 100%; height: 100%; object-fit: contain; }
+.espaco .alternativa { display: none; }
+.espaco.sem-imagem > img.decor { display: none; }
+.espaco.sem-imagem .alternativa { display: grid; }
+
+/* ------------------------------------------------------------ topo: logo, menu de ícones e faixa rosa */
+
+/* grade: coluna 1 = logo; colunas 2 a 7 = itens do menu (ícone em cima, nome embaixo).
+   como ícone e nome ficam na mesma coluna, os dois saem sempre centralizados um sobre o outro */
+.topo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 290px repeat(6, 1fr);
+  grid-template-rows: 1fr 40px;
+  min-height: 150px;
+  padding: 0 20px;
+}
+
+.logo { grid-column: 1; grid-row: 1 / 3; align-self: center; height: 120px; margin: 10px 0; z-index: 2; text-decoration: none; }
+.logo img.decor { object-position: left center; }
+.logo .alternativa { height: 100%; align-content: center; font-family: var(--fonte-bolha); font-weight: 600; color: var(--rosa); font-size: 1.9rem; line-height: 1; }
+
+.item-menu {
+  grid-column: var(--coluna);
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: 1fr 40px;
+  justify-items: center;
+  text-decoration: none;
+  z-index: 2;
+}
+
+/* espaço do ícone: quando ainda não tem imagem, aparece um círculo branco */
+.item-menu .icone { align-self: end; width: 84px; height: 84px; margin-bottom: 6px; transition: transform 0.18s; }
+.item-menu:hover .icone { transform: translateY(-5px); }
+.item-menu .icone .alternativa { width: 100%; height: 100%; border-radius: 50%; background: #fff; border: 3px solid var(--rosa-claro); }
+
+.item-menu .nome { align-self: center; color: #fff; font-weight: 800; font-size: 0.98rem; white-space: nowrap; text-shadow: 0 1px 0 rgba(120, 0, 60, 0.3); }
+.item-menu:hover .nome, .item-menu.ativo .nome { color: var(--amarelo); }
+
+/* faixa rosa atrás dos nomes, na largura toda da página */
+.faixa {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0 -20px;
+  background: linear-gradient(180deg, #f05aa6, var(--rosa) 55%, #d22a80);
+  border-top: 2px solid #ff9fcd;
+  border-bottom: 3px solid #f6a8cf;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------ painéis com aba */
+
+main { padding: 34px 24px 20px; }
+
+.painel {
+  position: relative;
+  border: 5px solid var(--cor, var(--rosa));
+  border-radius: 22px;
+  background: #fff;
+  padding: 40px 28px 28px;
+  margin: 0 0 54px;
+}
+
+/* aba colorida inclinada que sai do canto do painel (como "what's hot" e "games") */
+.aba {
+  position: absolute;
+  top: -26px;
+  left: -10px;
+  padding: 8px 26px 8px 18px;
+  font-family: var(--fonte-bolha);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor, var(--rosa)) 70%, #fff), var(--cor, var(--rosa)) 60%);
+  border-radius: 4px 14px 4px 4px;
+  transform: rotate(-3deg);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+  box-shadow: 3px 3px 0 rgba(90, 15, 60, 0.18);
+}
+
+.painel.rosa { --cor: var(--rosa); }
+.painel.roxo { --cor: var(--roxo); }
+.painel.laranja { --cor: var(--laranja); }
+.painel.turquesa { --cor: var(--turquesa); }
+.painel.lima { --cor: #8fb31e; }
+
+/* painel rosa cheio, brilhante, para o destaque da capa */
+.painel.brilhante {
+  border: 4px solid #fff;
+  outline: 4px solid var(--rosa-medio);
+  background: linear-gradient(180deg, #f572b3 0%, var(--rosa) 45%, #d0247c 100%);
+  color: #fff;
+}
+
+h1, h2, h3 { font-family: var(--fonte-bolha); line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: var(--turquesa); }
+h2 .rosa, h3 .rosa, .rosa { color: var(--rosa); }
+h2 .roxo, .roxo { color: var(--roxo); }
+h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
+.subtitulo { font-family: var(--fonte-bolha); font-size: 1.25rem; font-weight: 500; color: var(--roxo); margin: -6px 0 18px; }
+.texto-suave { color: #7a4a68; }
+.nota { font-size: 0.86rem; color: #9a7a8e; }
+
+.grade { display: grid; gap: 18px; }
+.grade.duas { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grade.tres { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grade.quatro { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.alinha-topo { align-items: start; }
+
+/* ------------------------------------------------------------ botões brilhantes com coração */
+
+.botoes { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--fonte-bolha);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  padding: 10px 24px;
+  border-radius: 999px;
+  color: #fff;
+  border: 3px solid #fff;
+  background: linear-gradient(180deg, #f87fbe 0%, var(--rosa) 50%, var(--rosa-forte) 100%);
+  outline: 3px solid var(--rosa-medio);
+  text-transform: uppercase;
+}
+.botao::before, .botao::after { content: "♥"; color: var(--amarelo); font-size: 0.95em; }
+.botao:hover { filter: brightness(1.08); }
+.botao:disabled { filter: grayscale(0.7) opacity(0.55); cursor: not-allowed; }
+
+.botao.claro { color: var(--rosa-forte); background: linear-gradient(180deg, #fff, #ffe3f1); border-color: #fff; outline-color: var(--rosa-medio); }
+.botao.claro::before, .botao.claro::after { color: var(--rosa); }
+.botao.pequeno { font-size: 0.85rem; padding: 7px 16px; outline-width: 2px; border-width: 2px; }
+.botao.pequeno::before, .botao.pequeno::after { display: none; }
+
+/* ------------------------------------------------------------ capa */
+
+.capa { display: block; padding: 34px 340px 34px 34px; min-height: 520px; }
+
+/* flores de contorno brancas espalhadas no fundo do painel rosa, como no fundo dos jogos */
+.painel.brilhante {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='3'%3E%3Cg transform='translate(50 60)'%3E%3Cpath id='p' d='M0 -4 C-10 -18 -8 -36 0 -38 C8 -36 10 -18 0 -4Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3Ccircle r='6'/%3E%3C/g%3E%3Cg transform='translate(165 160) scale(0.7)'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3Ccircle r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f572b3 0%, var(--rosa) 45%, #d0247c 100%);
+  background-size: 220px 220px, auto;
+}
+
+.destaque-capa { position: relative; z-index: 1; background: #fff; border-radius: 16px; padding: 30px 34px; color: var(--texto); max-width: 640px; }
+.destaque-capa h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); font-weight: 600; color: var(--turquesa); margin-bottom: 6px; }
+.destaque-capa .titulo-imagem { height: 150px; margin: 0 0 10px; }
+.destaque-capa .titulo-imagem img.decor { object-position: left center; }
+.destaque-capa .titulo-imagem .alternativa { display: none; }
+.destaque-capa .titulo-imagem.sem-imagem { display: none; }
+.destaque-capa .chamada { font-family: var(--fonte-bolha); font-size: 1.35rem; font-weight: 500; color: var(--rosa); margin: 0 0 12px; }
+.destaque-capa p { margin: 0 0 20px; color: #7a4a68; }
+
+/* ilustração grande em pé à direita da capa, saindo um pouco pela borda de baixo */
+.personagem { position: absolute; right: 10px; bottom: -36px; width: 310px; height: 560px; pointer-events: none; z-index: 1; }
+.personagem img.decor { object-position: bottom; }
+.personagem .alternativa { display: none; }
+.personagem.sem-imagem { display: none; }
+.capa.sem-personagem { padding-right: 34px; }
+
+/* flores vetoriais soltas pela página */
+.flor-solta { position: absolute; pointer-events: none; z-index: 0; overflow: visible; }
+.flor-solta.gira { animation: gira 18s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* brilhos brancos em volta, desenhados aqui */
+.brilho { position: absolute; width: 22px; height: 22px; pointer-events: none; animation: pisca 2.6s ease-in-out infinite; }
+.brilho::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+@keyframes pisca { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.5); opacity: 0.5; } }
+
+/* ------------------------------------------------------------ cartões com foto e faixa rosa (como os jogos) */
+
+.cartoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.cartao-foto { text-decoration: none; background: #fff; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.cartao-foto .foto { aspect-ratio: 4 / 5; background: #fff; position: relative; }
+.cartao-foto .foto img { width: 100%; height: 100%; object-fit: contain; }
+.cartao-foto .legenda-faixa {
+  background: linear-gradient(180deg, #f066ad, var(--rosa) 60%);
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  padding: 9px 6px;
+  font-size: 0.95rem;
+}
+
+/* foto do dataset que ainda não foi exportada: quadro rosa com o nome */
+.foto.sem-foto img { visibility: hidden; }
+.foto.sem-foto { background: repeating-linear-gradient(45deg, #fff0f7, #fff0f7 10px, #ffe3f1 10px, #ffe3f1 20px); }
+.foto.sem-foto::after { content: attr(data-nome); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--fonte-bolha); color: var(--rosa-medio); font-size: 1.05rem; }
+
+/* ------------------------------------------------------------ balões e caixinhas coloridas */
+
+.balao {
+  position: relative;
+  background: var(--amarelo);
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 4px solid #fff;
+  outline: 3px solid #f5c400;
+}
+.balao h3 { color: var(--rosa-forte); }
+.balao p { margin: 0; color: var(--vinho); }
+
+.caixa { border-radius: 16px; padding: 16px 18px; background: var(--rosa-bebe); border: 3px dashed var(--rosa-medio); }
+.caixa.turquesa { background: #eaf8fd; border-color: var(--turquesa); }
+.caixa.roxo { background: #f6ebfb; border-color: #c88be0; }
+.caixa.laranja { background: #fff2e8; border-color: #ffb27a; }
+.caixa h3 { margin-bottom: 6px; }
+.caixa p { margin: 0; font-size: 0.95rem; color: #7a4a68; }
+
+.etiqueta { display: inline-block; font-family: var(--fonte-bolha); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--rosa); padding: 2px 12px; border-radius: 999px; margin-bottom: 8px; }
+.etiqueta.turquesa { background: var(--turquesa); }
+.etiqueta.roxo { background: var(--roxo); }
+.etiqueta.laranja { background: var(--laranja); }
+
+/* ícones pequenos nos cantos dos painéis (espaços de imagem opcionais) */
+.icone-canto { position: absolute; top: -60px; right: 16px; width: 150px; height: 130px; pointer-events: none; }
+.icone-canto .alternativa svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ------------------------------------------------------------ demonstração ao vivo */
+
+.demo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+.palco {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, #fff0f7, #fff0f7 14px, #ffe3f1 14px, #ffe3f1 28px);
+  border: 5px solid #fff;
+  outline: 4px solid var(--roxo);
+}
+.palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aviso-palco { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; padding: 24px; color: var(--roxo); }
+.aviso-palco[hidden] { display: none; }
+.aviso-palco .titulo-aviso { font-family: var(--fonte-bolha); font-weight: 600; font-size: 1.6rem; color: var(--rosa); }
+
+.controles { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+
+.chave { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--roxo); user-select: none; font-weight: 800; }
+.chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chave .trilho { width: 48px; height: 26px; border-radius: 999px; background: #e7d2de; position: relative; transition: background 0.2s; flex: none; border: 2px solid #fff; outline: 2px solid var(--rosa-medio); }
+.chave .trilho::after { content: "♥"; position: absolute; top: 1px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--rosa); font-size: 12px; display: grid; place-items: center; transition: transform 0.2s; }
+.chave input:checked + .trilho { background: var(--rosa); }
+.chave input:checked + .trilho::after { transform: translateX(21px); }
+.chave input:focus-visible + .trilho { outline-color: var(--turquesa); }
+
+.resultado { border-radius: 18px; padding: 18px; background: linear-gradient(180deg, #fff, var(--rosa-bebe)); border: 4px solid var(--rosa-medio); }
+.resultado .topo-resultado { font-family: var(--fonte-bolha); font-weight: 600; color: #fff; background: var(--rosa); border-radius: 999px; padding: 3px 14px; display: inline-block; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+
+.vencedora { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; min-height: 112px; }
+.vencedora .foto { width: 92px; height: 112px; border-radius: 10px; background: #fff; border: 3px solid var(--rosa-claro); overflow: hidden; }
+.vencedora .foto img { width: 100%; height: 100%; object-fit: contain; }
+.vencedora .foto.vazia { display: grid; place-items: center; }
+.vencedora .foto.vazia img { display: none; }
+.vencedora .foto.vazia::after { content: "?"; font-family: var(--fonte-bolha); font-size: 2.6rem; font-weight: 600; color: var(--rosa-medio); }
+.vencedora .nome { font-family: var(--fonte-bolha); font-weight: 600; font-size: 2rem; color: var(--rosa); line-height: 1.05; }
+.vencedora .confianca { color: var(--roxo); font-size: 0.95rem; margin-top: 4px; font-weight: 600; }
+.resultado.incerto .vencedora .nome { color: var(--roxo); }
+
+.barras { display: grid; gap: 8px; margin-top: 16px; }
+.barra-prob { display: grid; grid-template-columns: 96px 1fr 42px; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 700; }
+.barra-prob .trilho { height: 14px; border-radius: 999px; background: #fff; border: 2px solid var(--rosa-claro); overflow: hidden; }
+.barra-prob .preenchimento { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(180deg, #f9a6cf, var(--rosa-medio)); transform: scaleX(0); transform-origin: left center; transition: transform 0.3s ease-out; will-change: transform; }
+.barra-prob.vence .preenchimento { background: linear-gradient(180deg, #f772b5, var(--rosa-forte)); }
+.barra-prob.vence span:first-child { color: var(--rosa); }
+.barra-prob .valor { text-align: right; font-variant-numeric: tabular-nums; color: var(--roxo); }
+
+.status { margin-top: 12px; font-size: 0.9rem; color: #7a4a68; min-height: 1.4em; }
+
+.polaroides { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.polaroide { background: #fff; padding: 6px 6px 8px; border: 1px solid var(--rosa-claro); border-radius: 3px; width: 108px; text-align: center; font-size: 0.8rem; color: var(--rosa); font-weight: 800; transform: rotate(-3deg); box-shadow: 2px 3px 0 rgba(90, 15, 60, 0.12); }
+.polaroide:nth-child(even) { transform: rotate(3deg); }
+.polaroide img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 4px; }
+
+/* ------------------------------------------------------------ números, tabelas e gráficos */
+
+.bolhas-numero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+.bolha-numero { text-align: center; border-radius: 18px; padding: 16px 10px; color: #fff; border: 4px solid #fff; outline: 3px solid var(--cor); background: linear-gradient(180deg, color-mix(in srgb, var(--cor) 65%, #fff), var(--cor) 60%); }
+.bolha-numero .valor { font-family: var(--fonte-bolha); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; text-shadow: 0 2px 3px rgba(80, 0, 50, 0.25); }
+.bolha-numero .texto-bolha { color: #fff; font-weight: 800; font-size: 0.95rem; margin-top: 4px; text-shadow: 0 1px 2px rgba(80, 0, 50, 0.35); }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; border: 3px solid var(--rosa-claro); border-radius: 14px; overflow: hidden; }
+th { background: var(--rosa); color: #fff; font-weight: 800; text-align: left; padding: 8px 12px; }
+td { padding: 7px 12px; background: #fff; border-top: 1px solid var(--rosa-claro); }
+tr:nth-child(even) td { background: var(--rosa-bebe); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 800; background: var(--rosa-claro); }
+
+.grafico-barras { display: grid; gap: 10px; }
+.linha-barra { display: grid; grid-template-columns: 172px 1fr 52px; gap: 12px; align-items: center; font-size: 0.92rem; }
+.linha-barra .rotulo { text-align: right; color: #7a4a68; font-weight: 700; }
+.linha-barra .trilho { height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--rosa-claro); overflow: hidden; }
+.linha-barra .preenchimento { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(180deg, #f9a6cf, var(--rosa-medio)); transform: scaleX(0); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+.linha-barra.forte .rotulo { color: var(--rosa-forte); font-weight: 800; }
+.linha-barra.forte .preenchimento { background: linear-gradient(180deg, #f772b5, var(--rosa-forte)); }
+.linha-barra.cinza .preenchimento { background: linear-gradient(180deg, #c7b8c1, #8f7f89); }
+.linha-barra.controle .preenchimento { background: linear-gradient(180deg, #8edcf5, var(--turquesa)); }
+.linha-barra .valor { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--roxo); }
+.par-barras { display: grid; gap: 3px; }
+
+.legenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; color: #7a4a68; margin-top: 10px; font-weight: 700; }
+.legenda span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--rosa-medio); }
+.legenda span.forte::before { background: var(--rosa-forte); }
+.legenda span.cinza::before { background: #8f7f89; }
+.legenda span.controle::before { background: var(--turquesa); }
+
+/* divisão por boneca */
+.divisao { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.bloco-divisao { border-radius: 16px; padding: 16px; }
+.bloco-divisao.teste { background: var(--roxo); color: #fff; border: 4px solid #fff; outline: 3px solid #c88be0; }
+.bloco-divisao.dev { background: #fff; border: 3px dashed var(--rosa-medio); }
+.bloco-divisao .grande { font-family: var(--fonte-bolha); font-weight: 600; font-size: 1.3rem; }
+.folds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0 4px; }
+.folds span { background: var(--rosa-claro); border-radius: 8px; padding: 5px 2px; text-align: center; font-size: 0.8rem; color: var(--rosa-forte); font-weight: 800; }
+.checagens { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.checagens li::before { content: "♥"; color: var(--rosa); margin-right: 8px; }
+
+/* matriz de confusão */
+.matriz { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 3px; font-size: 0.82rem; max-width: 470px; }
+.matriz .cabeca { text-align: center; color: var(--roxo); padding: 2px 0 4px; font-weight: 800; }
+.matriz .lado { text-align: right; padding-right: 8px; color: var(--roxo); align-self: center; font-weight: 800; }
+.matriz .celula { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; cursor: default; border: 2px solid #fff; transition: transform 0.15s; }
+.matriz .celula:hover { transform: scale(1.1); z-index: 2; }
+.eixos { display: flex; justify-content: space-between; max-width: 470px; font-size: 0.82rem; color: var(--turquesa); font-weight: 800; margin-top: 6px; }
+.dica-matriz { min-height: 2.8em; margin-top: 10px; color: #7a4a68; font-size: 0.93rem; }
+
+.resultado-final { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin: 0 0 22px; }
+.resultado-final .valor { font-family: var(--fonte-bolha); font-weight: 600; font-size: clamp(3rem, 7vw, 4.4rem); color: var(--rosa); line-height: 1; text-shadow: 3px 3px 0 var(--rosa-claro); }
+
+/* figura do repositório */
+.figura { margin: 0; border: 3px solid var(--rosa-claro); border-radius: 14px; background: #fff; padding: 10px; }
+.figura figcaption { font-size: 0.85rem; color: #7a4a68; margin-top: 6px; }
+
+/* exemplos com foto (erros e mapas de calor) no formato dos cartões */
+.cartao-foto.largo .foto { aspect-ratio: 2 / 1; }
+.cartao-foto.quadrado .foto { aspect-ratio: 1; }
+.cartao-foto .descricao { padding: 10px 12px 12px; background: #fff; color: #7a4a68; font-size: 0.9rem; }
+.cartao-foto .descricao b { color: var(--rosa-forte); }
+.borda-cartoes .cartao-foto { border: 3px solid var(--rosa-claro); }
+
+/* equipe */
+.integrante { text-align: center; text-decoration: none; color: var(--rosa-forte); font-weight: 800; }
+.integrante img { width: 112px; height: 112px; margin: 0 auto 8px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; outline: 4px solid var(--rosa-medio); background: var(--rosa-bebe); }
+
+/* rodapé no estilo dos sites antigos: links pequenos rosa separados por barra */
+.marca-rodape { width: 70px; height: 70px; margin: 0 auto 8px; }
+.marca-rodape .alternativa { display: none; }
+.marca-rodape.sem-imagem { display: none; }
+.rodape { text-align: center; padding: 10px 20px 34px; font-size: 0.82rem; color: #9a7a8e; }
+.rodape .links a { color: var(--rosa); text-decoration: none; padding: 0 8px; border-left: 1px solid var(--rosa-medio); }
+.rodape .links a:first-child { border-left: 0; }
+.rodape p { margin: 6px 0; }
+.rodape details { margin-top: 8px; }
+.rodape summary { cursor: pointer; color: var(--rosa); }
+.rodape ul { list-style: none; padding: 0; margin: 8px auto; max-width: 760px; text-align: left; columns: 2; }
+
+/* seções aparecem ao rolar */
+.aparece { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.aparece.visivel { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------ telas pequenas */
+
+@media (max-width: 900px) {
+  .topo { grid-template-columns: repeat(6, auto); grid-template-rows: auto 40px; overflow-x: auto; padding: 0 10px; gap: 0 16px; }
+  .logo { grid-column: 1 / -1; grid-row: 1; height: 90px; justify-self: center; }
+  .logo img.decor { object-position: center; }
+  .item-menu { grid-column: auto; grid-row: 2; grid-template-rows: 40px; }
+  .item-menu .icone { display: none; }
+  .faixa { grid-row: 2; margin: 0 -10px; }
+  .demo { grid-template-columns: 1fr; }
+  .capa { padding: 30px 16px; min-height: 0; }
+  .flor-solta { display: none; }
+  .personagem { display: none; }
+  .cartoes { grid-template-columns: repeat(2, 1fr); }
+  .bolhas-numero { grid-template-columns: 1fr; }
+  .divisao { grid-template-columns: 1fr; }
+  .linha-barra { grid-template-columns: 110px 1fr 46px; }
+  main { padding: 34px 12px 20px; }
+  .painel { padding: 36px 16px 20px; }
+  .rodape ul { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .aparece { opacity: 1; transform: none; }
+}
