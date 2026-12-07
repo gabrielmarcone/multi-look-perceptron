@@ -85,7 +85,8 @@
     const certeza = probs[melhor];
 
     areaBarras.querySelectorAll(".barra-prob").forEach((linha, i) => {
-      linha.querySelector(".preenchimento").style.width = (probs[i] * 100).toFixed(1) + "%";
+      // o css desenha a barra cheia e encolhe com scaleX (anima sem recalcular a página)
+      linha.querySelector(".preenchimento").style.transform = `scaleX(${Math.max(0, Math.min(1, probs[i]))})`;
       linha.querySelector(".valor").textContent = Math.round(probs[i] * 100) + "%";
       linha.classList.toggle("vence", i === melhor && certeza >= LIMIAR_CERTEZA);
     });
@@ -504,7 +505,7 @@
       areaBarras.querySelectorAll(".barra-prob").forEach((linha) => {
         // zera as barras para não mostrar o resultado anterior durante a análise
         linha.classList.remove("vence");
-        linha.querySelector(".preenchimento").style.width = "0%";
+        linha.querySelector(".preenchimento").style.transform = "scaleX(0)";
         linha.querySelector(".valor").textContent = "…";
       });
       const inicio = performance.now();
