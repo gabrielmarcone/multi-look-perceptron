@@ -471,20 +471,20 @@ O artigo final está em [`docs/artigo/Artigo_Profissoes_Barbie.pdf`](docs/artigo
 
 ## 📚 Conteúdos de TASI no projeto
 
-| Unidade | Conteúdo | Onde aparece |
+| Tema | Conteúdo | Onde aparece |
 |---|---|---|
-| **I: Processamento de imagens** | espaços de cor (RGB → HSV, cinza) | padronização, segmentação, features |
+| **Processamento de imagens** | espaços de cor (RGB → HSV, cinza) | padronização, segmentação, features |
 | | histogramas | histograma HSV, LBP, limiar de Otsu |
 | | limiarização (Otsu) | segmentação boneca/fundo |
 | | morfologia matemática (abertura, fechamento, preenchimento) | limpeza da máscara |
 | | componentes conectados | escolha das partes da boneca |
 | | filtragem e reamostragem (gaussiano, LANCZOS) | redução de tamanho, augmentation |
 | | transformações geométricas (rotação, recorte, espelhamento) | augmentation |
-| **II: Features e classificação** | descritores clássicos: HOG, LBP, histograma de cor | Etapa 4 |
+| **Features e classificação** | descritores clássicos: HOG, LBP, histograma de cor | Etapa 4 |
 | | padronização z-score | pipeline do modelo linear |
 | | regressão logística, SVM linear, k-NN | Etapa 4 |
 | | validação cruzada, F1-macro, matriz de confusão | Etapas 2 a 5 |
-| **III: Redes neurais** | MLP, forward, backpropagation, entropia cruzada | Etapa 5 |
+| **Redes neurais** | MLP, forward, backpropagation, entropia cruzada | Etapa 5 |
 | | convolução, pooling, BatchNorm, Dropout, GlobalAvgPool | CNN própria |
 | | otimizadores (AdamW), taxa de aprendizado, regularização | treino das redes |
 | | overfitting, curvas de treino × validação | análise da CNN |
