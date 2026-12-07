@@ -201,48 +201,36 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 
 /* ------------------------------------------------------------ capa */
 
-.capa { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; padding-right: 250px; }
+.capa { display: block; padding: 34px 340px 34px 34px; min-height: 520px; }
 
-.destaque-capa { background: #fff; border-radius: 14px; padding: 26px; color: var(--texto); }
-.destaque-capa h1 {
-  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
-  font-weight: 600;
-  color: var(--turquesa);
-  margin-bottom: 4px;
+/* flores de contorno brancas espalhadas no fundo do painel rosa, como no fundo dos jogos */
+.painel.brilhante {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='3'%3E%3Cg transform='translate(50 60)'%3E%3Cpath id='p' d='M0 -4 C-10 -18 -8 -36 0 -38 C8 -36 10 -18 0 -4Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3Ccircle r='6'/%3E%3C/g%3E%3Cg transform='translate(165 160) scale(0.7)'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3Ccircle r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f572b3 0%, var(--rosa) 45%, #d0247c 100%);
+  background-size: 220px 220px, auto;
 }
-.destaque-capa .titulo-imagem { height: 90px; margin-bottom: 6px; }
+
+.destaque-capa { position: relative; z-index: 1; background: #fff; border-radius: 16px; padding: 30px 34px; color: var(--texto); max-width: 640px; }
+.destaque-capa h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); font-weight: 600; color: var(--turquesa); margin-bottom: 6px; }
+.destaque-capa .titulo-imagem { height: 150px; margin: 0 0 10px; }
+.destaque-capa .titulo-imagem img.decor { object-position: left center; }
 .destaque-capa .titulo-imagem .alternativa { display: none; }
 .destaque-capa .titulo-imagem.sem-imagem { display: none; }
 .destaque-capa .chamada { font-family: var(--fonte-bolha); font-size: 1.35rem; font-weight: 500; color: var(--rosa); margin: 0 0 12px; }
 .destaque-capa p { margin: 0 0 20px; color: #7a4a68; }
 
-/* lista de atalhos à direita do destaque, como os cartões empilhados */
-.atalhos { display: grid; gap: 4px; align-content: start; }
-.atalho {
-  display: grid;
-  grid-template-columns: 58px 1fr;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--rosa-forte);
-  font-weight: 800;
-  background: linear-gradient(180deg, #fff, #ffe1ef);
-  border-radius: 6px;
-  padding: 4px 12px 4px 4px;
-  transition: transform 0.15s;
-}
-.atalho:first-child { background: linear-gradient(180deg, #7fd6f5, var(--turquesa)); color: #fff; }
-.atalho:hover { transform: translateX(-6px); }
-.atalho .espaco { width: 58px; height: 52px; border-radius: 4px; overflow: hidden; background: #fff; }
-.atalho .alternativa { place-items: center; width: 100%; height: 100%; font-family: var(--fonte-bolha); font-size: 1.5rem; color: var(--rosa-medio); }
-.atalho small { display: block; font-weight: 600; font-size: 0.78rem; opacity: 0.85; }
-
-/* personagem grande em pé à direita da capa, por cima da borda do painel */
-.personagem { position: absolute; right: -14px; bottom: -40px; width: 270px; height: 470px; pointer-events: none; }
+/* ilustração grande em pé à direita da capa, saindo um pouco pela borda de baixo */
+.personagem { position: absolute; right: 10px; bottom: -36px; width: 310px; height: 560px; pointer-events: none; z-index: 1; }
 .personagem img.decor { object-position: bottom; }
 .personagem .alternativa { display: none; }
 .personagem.sem-imagem { display: none; }
-.capa.sem-personagem { padding-right: 28px; }
+.capa.sem-personagem { padding-right: 34px; }
+
+/* flores vetoriais soltas pela página */
+.flor-solta { position: absolute; pointer-events: none; z-index: 0; overflow: visible; }
+.flor-solta.gira { animation: gira 18s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
 
 /* brilhos brancos em volta, desenhados aqui */
 .brilho { position: absolute; width: 22px; height: 22px; pointer-events: none; animation: pisca 2.6s ease-in-out infinite; }
@@ -295,9 +283,8 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 .etiqueta.laranja { background: var(--laranja); }
 
 /* ícones pequenos nos cantos dos painéis (espaços de imagem opcionais) */
-.icone-canto { position: absolute; top: -40px; right: 20px; width: 84px; height: 84px; pointer-events: none; }
-.icone-canto .alternativa { display: none; }
-.icone-canto.sem-imagem { display: none; }
+.icone-canto { position: absolute; top: -60px; right: 16px; width: 150px; height: 130px; pointer-events: none; }
+.icone-canto .alternativa svg { width: 100%; height: 100%; overflow: visible; }
 
 /* ------------------------------------------------------------ demonstração ao vivo */
 
@@ -359,8 +346,8 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 
 .bolhas-numero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
 .bolha-numero { text-align: center; border-radius: 18px; padding: 16px 10px; color: #fff; border: 4px solid #fff; outline: 3px solid var(--cor); background: linear-gradient(180deg, color-mix(in srgb, var(--cor) 65%, #fff), var(--cor) 60%); }
-.bolha-numero .valor { font-family: var(--fonte-bolha); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; }
-.bolha-numero .legenda { font-weight: 700; font-size: 0.9rem; }
+.bolha-numero .valor { font-family: var(--fonte-bolha); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; text-shadow: 0 2px 3px rgba(80, 0, 50, 0.25); }
+.bolha-numero .texto-bolha { color: #fff; font-weight: 800; font-size: 0.95rem; margin-top: 4px; text-shadow: 0 1px 2px rgba(80, 0, 50, 0.35); }
 
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.93rem; border: 3px solid var(--rosa-claro); border-radius: 14px; overflow: hidden; }
 th { background: var(--rosa); color: #fff; font-weight: 800; text-align: left; padding: 8px 12px; }
@@ -450,7 +437,9 @@ tr.total td { font-weight: 800; background: var(--rosa-claro); }
   .item-menu { grid-column: auto; grid-row: 2; grid-template-rows: 40px; }
   .item-menu .icone { display: none; }
   .faixa { grid-row: 2; margin: 0 -10px; }
-  .capa, .demo { grid-template-columns: 1fr; padding-right: 28px; }
+  .demo { grid-template-columns: 1fr; }
+  .capa { padding: 30px 16px; min-height: 0; }
+  .flor-solta { display: none; }
   .personagem { display: none; }
   .cartoes { grid-template-columns: repeat(2, 1fr); }
   .bolhas-numero { grid-template-columns: 1fr; }
