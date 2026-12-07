@@ -464,3 +464,4 @@ tr.total td { font-weight: 800; background: var(--rosa-claro); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .aparece { opacity: 1; transform: none; }
 }
+h2 .espaco.palavra { height: 2.5em; vertical-align: -0.9em; }
