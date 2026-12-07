@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Look Perceptron · Qual é a profissão dessa Barbie?</title>
   <meta name="description" content="Projeto final de Visão Computacional (TASI · UESB): classificação da profissão de bonecas Barbie a partir de fotos, com demonstração ao vivo pela câmera.">
-  <link rel="icon" type="image/png" href="img/decor/icone-aba.png?v=5">
+  <link rel="icon" type="image/png" href="img/decor/icone-aba.png?v=9">
 
   <!-- fontes: fredoka (títulos arredondados) e nunito (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="site/estilo.css?v=7">
+  <link rel="stylesheet" href="site/estilo.css?v=9">
 </head>
 <body>
 <!--
@@ -201,7 +201,6 @@
       <svg class="flor-solta" style="width:18px;height:18px;left:60%;top:60px;color:#ffe14d"><use href="#brilho4"/></svg>
 
       <div class="destaque-capa">
-        <div class="espaco titulo-imagem"><img class="decor" src="img/decor/marca-nome.png" alt=""><span class="alternativa"></span></div>
         <h1>Qual é a profissão<br>dessa boneca?</h1>
         <p class="chamada">Um modelo de visão computacional que adivinha pela foto!</p>
         <p>Mostre uma Barbie para a câmera e o modelo diz se ela é médica, bailarina, professora, chef ou astronauta. E a pergunta do projeto: ele reconhece a profissão pelos <b>acessórios</b> ou só pela <b>cor e forma da roupa</b>?</p>
@@ -220,7 +219,7 @@
       <span class="aba">Câmera ao vivo</span>
       <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-camera.png" alt=""><span class="alternativa"><svg viewBox="0 0 140 120"><use href="#enfeite-camera"/></svg></span></div>
 
-      <h2>Mostre uma Barbie para a <span class="rosa">câmera</span></h2>
+      <h2>Mostre uma <span class="espaco palavra"><img class="decor" src="img/decor/palavra-titulo.png" alt="Barbie"><span class="alternativa">Barbie</span></span> para a <span class="rosa">câmera</span></h2>
       <p class="subtitulo">Coloque a boneca na moldura, ou envie uma foto. Tudo roda no seu navegador.</p>
 
       <div class="demo">
@@ -397,9 +396,9 @@
 
       <h3 style="margin-top:30px">17 dos 25 erros vêm de <span class="rosa">3 bonecas</span></h3>
       <div class="grade tres borda-cartoes">
-        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_medica_professora.jpg" alt="Kit de médica confundido com professora" loading="lazy"></div><div class="legenda-faixa">Médica → Professora · 8</div><div class="descricao">Kit com bebês na caixa: as crianças e o berço lembram os <b>alunos</b>.</div></div>
-        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_bailarina_astronauta.jpg" alt="Bailarina confundida com astronauta" loading="lazy"></div><div class="legenda-faixa">Bailarina → Astronauta · 6</div><div class="descricao">Caixa azul-escura com lua e estrelas, parecida com o <b>espaço</b>.</div></div>
-        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_chef_medica.jpg" alt="Chef confundida com médica" loading="lazy"></div><div class="legenda-faixa">Chef → Médica · 4</div><div class="descricao">Blusa rosa parecida com o <b>pijama cirúrgico</b>, touca pequena.</div></div>
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_medica_professora.jpg" alt="Kit de médica confundido com professora" loading="lazy"></div><div class="legenda-faixa">Médica → Professora · 8</div><div class="descricao">Um dos erros. Nesse grupo, os bebês e o berço do kit lembram os <b>alunos</b> da professora.</div></div>
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_bailarina_astronauta.jpg" alt="Bailarina confundida com astronauta" loading="lazy"></div><div class="legenda-faixa">Bailarina → Astronauta · 6</div><div class="descricao">Um dos erros. Nesse grupo, a caixa escura com lua e estrelas lembra o <b>espaço</b>.</div></div>
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_chef_medica.jpg" alt="Chef confundida com médica" loading="lazy"></div><div class="legenda-faixa">Chef → Médica · 4</div><div class="descricao">Um dos erros. Nesse grupo, a roupa parecia o <b>pijama cirúrgico</b> e a touca era pequena ou não aparecia.</div></div>
       </div>
     </section>
 
@@ -506,7 +505,7 @@
 
   <!-- onnx runtime: roda o modelo exportado direto no navegador -->
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
-  <script src="site/pagina.js?v=7"></script>
-  <script src="site/demo.js?v=7"></script>
+  <script src="site/pagina.js?v=9"></script>
+  <script src="site/demo.js?v=9"></script>
 </body>
 </html>

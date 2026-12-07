@@ -199,6 +199,12 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 .botao.pequeno { font-size: 0.85rem; padding: 7px 16px; outline-width: 2px; border-width: 2px; }
 .botao.pequeno::before, .botao.pequeno::after { display: none; }
 
+/* imagem no lugar de uma palavra do título, com a altura do texto */
+.espaco.palavra { display: inline-block; height: 1.15em; vertical-align: -0.22em; }
+.espaco.palavra > img.decor { width: auto; height: 100%; }
+.espaco.palavra .alternativa { display: none; }
+.espaco.palavra.sem-imagem .alternativa { display: inline; }
+
 /* ------------------------------------------------------------ capa */
 
 .capa { display: block; padding: 34px 340px 34px 34px; min-height: 520px; }
@@ -239,10 +245,12 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 
 /* ------------------------------------------------------------ cartões com foto e faixa rosa (como os jogos) */
 
-.cartoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.cartoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: start; }
 .cartao-foto { text-decoration: none; background: #fff; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
-.cartao-foto .foto { aspect-ratio: 4 / 5; background: #fff; position: relative; }
-.cartao-foto .foto img { width: 100%; height: 100%; object-fit: contain; }
+/* a foto ocupa sempre a mesma área, qualquer que seja o tamanho da imagem:
+   a imagem fica "solta" dentro do quadro (absolute) e se encaixa nele sem esticar */
+.cartao-foto .foto { aspect-ratio: 4 / 5; background: #fff; position: relative; overflow: hidden; min-height: 0; }
+.cartao-foto .foto img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
 .cartao-foto .legenda-faixa {
   background: linear-gradient(180deg, #f066ad, var(--rosa) 60%);
   color: #fff;
