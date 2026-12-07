@@ -15,6 +15,10 @@
 
 <br/>
 
+<a href="https://gabrielmarcone.github.io/multi-look-perceptron/"><img src="https://img.shields.io/badge/Experimente%20ao%20vivo-Qual%20a%20profiss%C3%A3o%20da%20sua%20Barbie%3F-ff1493?style=for-the-badge" alt="Experimente o site ao vivo"/></a>
+
+<br/><br/>
+
 | 🩺 **Médica** | 🩰 **Bailarina** | 📚 **Professora** | 👩‍🍳 **Chef** | 🚀 **Astronauta** |
 |:---:|:---:|:---:|:---:|:---:|
 
@@ -35,6 +39,7 @@
 - [🎯 Modelo final e teste](#-modelo-final-e-teste)
 - [🔬 Análise de erros e pergunta de pesquisa](#-análise-de-erros-e-pergunta-de-pesquisa)
 - [📄 Artigo](#-artigo)
+- [📷 Site e câmera ao vivo](#-site-e-câmera-ao-vivo)
 - [📚 Conteúdos de TASI no projeto](#-conteúdos-de-tasi-no-projeto)
 - [🛠️ Tecnologias](#️-tecnologias)
 - [🚀 Como rodar](#-como-rodar)
@@ -161,7 +166,11 @@ multi-look-perceptron/
 └── docs/
     ├── figuras/            # gráficos usados neste README
     ├── artigo/             # artigo final (PDF)
-    └── slide/              # apresentação final (PPTX)
+    ├── slide/              # apresentação final (PPTX)
+    ├── index.html          # site do projeto (GitHub Pages)
+    ├── site/               # estilo e scripts do site e da câmera ao vivo
+    ├── modelo/             # modelo final exportado em ONNX para o site
+    └── img/                # fotos e enfeites do site
 ```
 
 As imagens, os pesos dos modelos e os resultados brutos ficam no **Google Drive** compartilhado (`barbie-profissoes/`), não no GitHub.
@@ -466,6 +475,32 @@ O artigo final está em [`docs/artigo/Artigo_Profissoes_Barbie.pdf`](docs/artigo
 | 2 Métodos | dataset, divisão por boneca, pré-processamento, os três modelos, métricas e a escolha do modelo final |
 | 3 Resultados | desempenho no teste, matriz de confusão, curvas de treino e galeria de erros com Grad-CAM |
 | 4 Discussão e conclusão | resposta à pergunta de pesquisa, efeito da caixa, limitações e trabalhos futuros |
+
+---
+
+## 📷 Site e câmera ao vivo
+
+🌐 **[gabrielmarcone.github.io/multi-look-perceptron](https://gabrielmarcone.github.io/multi-look-perceptron/)**
+
+O site resume o projeto e traz uma demonstração ao vivo. O modelo final, a mesma ResNet18 que foi para o teste, roda **dentro do navegador**, sem servidor, e a foto não sai do computador ou do celular.
+
+| Botão | O que faz |
+|---|---|
+| **Ligar câmera** | liga a câmera; a boneca deve ficar dentro da moldura |
+| **Congelar** | para a imagem, para ler o resultado com calma |
+| **Trocar câmera** | alterna entre a câmera da frente e a de trás (no celular) |
+| **Enviar foto** | classifica uma foto salva no aparelho |
+| **Mostrar onde o modelo olha** | pinta por cima da imagem o mapa de onde a rede olhou para a profissão vencedora |
+
+**Como funciona**
+
+- O notebook `09_exportar_modelo` confere pelo sha256 que os pesos são os mesmos avaliados no teste e exporta o modelo para ONNX (`docs/modelo/modelo_final.onnx`). No navegador, quem roda o modelo é o ONNX Runtime Web.
+- A imagem passa pelo mesmo preparo da avaliação: o maior lado vai para 256 pixels, a foto é completada até um quadrado com a cor da borda e depois reduzida para 224×224.
+- Com a câmera ligada, a página classifica a imagem até quatro vezes por segundo e suaviza as barras com uma média móvel, para elas não tremerem.
+- Abaixo de 55% de confiança, a página mostra **"Não tenho certeza"** em vez de chutar uma profissão.
+- O mapa de onde o modelo olha é um mapa de ativação (CAM) de 7×7. Como a ResNet18 termina em média global e camada linear, ele sai direto dos pesos da camada final, sem calcular gradientes.
+
+> ⚠️ O modelo aprendeu com fotos de lojas e de colecionadores. Uma boneca na mão, com a luz de casa, é um tipo de foto que ele nunca viu, então pode errar mais ou ficar sem certeza. Para ajudar, enquadre a boneca inteira, de frente, com os acessórios à mostra e, se der, num fundo liso.
 
 ---
 
