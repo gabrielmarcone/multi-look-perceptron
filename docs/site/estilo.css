@@ -200,9 +200,11 @@ h3 { font-size: 1.2rem; font-weight: 600; color: var(--rosa-forte); }
 .botao.pequeno::before, .botao.pequeno::after { display: none; }
 
 /* imagem no lugar de uma palavra do título, com a altura do texto */
-.espaco.palavra { display: inline-block; height: 1.15em; vertical-align: -0.22em; }
+.espaco.palavra { display: inline-block; height: 1.5em; vertical-align: -0.45em; margin: 0 0.1em; }
 .espaco.palavra > img.decor { width: auto; height: 100%; }
 .espaco.palavra .alternativa { display: none; }
+/* sem a imagem, a palavra volta a ser texto normal, alinhado com o resto da frase */
+.espaco.palavra.sem-imagem { display: inline; height: auto; vertical-align: baseline; margin: 0; }
 .espaco.palavra.sem-imagem .alternativa { display: inline; }
 
 /* ------------------------------------------------------------ capa */
