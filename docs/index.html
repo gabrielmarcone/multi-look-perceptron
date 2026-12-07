@@ -5,124 +5,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-Look Perceptron · Qual é a profissão dessa Barbie?</title>
   <meta name="description" content="Projeto final de Visão Computacional (TASI · UESB): classificação da profissão de bonecas Barbie a partir de fotos, com demonstração ao vivo pela câmera.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="img/decor/icone-aba.png">
 
-  <!-- fontes dos slides: fredoka (títulos), nunito (texto) e caveat brush (anotações à mão) -->
+  <!-- fontes: fredoka (títulos arredondados) e nunito (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site/estilo.css">
 </head>
 <body>
+<!--
+  espaços de imagem: todas as imagens decorativas ficam em docs/img/decor/ (lista completa em
+  docs/img/decor/LEIA-ME.md). se um arquivo não existir, a página mostra a alternativa desenhada
+  no lugar, então dá para ir colocando as imagens aos poucos.
+-->
 
-  <!-- desenhos reaproveitados pelos enfeites: estrela de brilho, coração e laço -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="glitter" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffd1ea"/>
-        <stop offset="0.45" stop-color="#ff5fb0"/>
-        <stop offset="1" stop-color="#c3006f"/>
-      </linearGradient>
-      <symbol id="estrela" viewBox="0 0 100 100">
-        <path d="M50 2 L61 38 L98 38 L68 60 L79 96 L50 74 L21 96 L32 60 L2 38 L39 38 Z" fill="url(#glitter)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="40" cy="40" r="4" fill="#fff" opacity="0.8"/>
-        <circle cx="58" cy="58" r="3" fill="#fff" opacity="0.6"/>
-      </symbol>
-      <symbol id="brilho" viewBox="0 0 100 100">
-        <path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0 Z" fill="#fff"/>
-      </symbol>
-      <symbol id="coracao" viewBox="0 0 24 24">
-        <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3.3 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4c3.9 0 6.3 4.1 4.8 7.7C19.5 16.4 12 21 12 21z" fill="url(#glitter)" stroke="#fff" stroke-width="1"/>
-      </symbol>
-      <symbol id="laco" viewBox="0 0 120 70">
-        <path d="M60 35 C40 5 8 0 6 20 C4 40 30 55 60 35 Z" fill="url(#glitter)" stroke="#fff" stroke-width="3"/>
-        <path d="M60 35 C80 5 112 0 114 20 C116 40 90 55 60 35 Z" fill="url(#glitter)" stroke="#fff" stroke-width="3"/>
-        <path d="M56 38 L44 68 L54 64 L60 70 L62 40 Z" fill="#e0218a" stroke="#fff" stroke-width="2"/>
-        <path d="M64 38 L76 68 L66 64 L60 70 L58 40 Z" fill="#cc007c" stroke="#fff" stroke-width="2"/>
-        <circle cx="60" cy="35" r="9" fill="#ff8fc6" stroke="#fff" stroke-width="3"/>
-      </symbol>
-    </defs>
-  </svg>
+<div class="pagina">
 
-  <!-- barra de cima, igual à "janela do navegador" dos slides -->
-  <header class="barra">
-    <div class="bolinhas" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="endereco">www.multi-lookperceptron/blog.com</div>
-    <nav aria-label="Seções">
-      <a href="#inicio" class="ativo">Início</a>
-      <a href="#ao-vivo">Ao vivo</a>
+  <!-- ========================================================= topo: logo + menu de ícones -->
+  <header>
+    <div class="topo">
+      <a class="espaco logo" href="#inicio" aria-label="Início">
+        <img class="decor" src="img/decor/logo.png" alt="Logo">
+        <span class="alternativa">Multi-Look<br>Perceptron<small>visão computacional · TASI</small></span>
+      </a>
+
+      <nav class="icones" aria-label="Atalhos com ícones">
+        <a class="icone-menu" href="#ao-vivo">
+          <span class="espaco"><img class="decor" src="img/decor/icone-camera.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="8" fill="#e4378f" stroke="#fff" stroke-width="3"/><rect x="22" y="10" width="20" height="12" rx="4" fill="#c4006e"/><circle cx="32" cy="36" r="11" fill="#fff"/><circle cx="32" cy="36" r="6" fill="#2fb7e6"/></svg></span>
+          </span>
+        </a>
+        <a class="icone-menu" href="#profissoes">
+          <span class="espaco"><img class="decor" src="img/decor/icone-salto.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M6 46c10 0 18-6 24-16 4-7 10-10 16-8l10 4c3 1 3 5 0 6L42 40c-6 3-10 8-12 14H8c-3 0-4-6-2-8z" fill="#e4378f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M52 32l2 22" stroke="#c4006e" stroke-width="5" stroke-linecap="round"/></svg></span>
+          </span>
+        </a>
+        <a class="icone-menu" href="#dataset">
+          <span class="espaco"><img class="decor" src="img/decor/icone-bolsa.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M22 24c0-8 4-14 10-14s10 6 10 14" fill="none" stroke="#c4006e" stroke-width="4"/><path d="M8 24h48l-5 30H13z" fill="#e4378f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 46s-7-4-8-8c-.8-3 1.2-6 4-6 1.8 0 3 1 4 2.2 1-1.2 2.2-2.2 4-2.2 2.8 0 4.8 3 4 6-1 4-8 8-8 8z" fill="#fff"/></svg></span>
+          </span>
+        </a>
+        <a class="icone-menu" href="#modelos">
+          <span class="espaco"><img class="decor" src="img/decor/icone-notebook.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="28" rx="4" fill="#e4378f" stroke="#fff" stroke-width="3"/><rect x="17" y="17" width="30" height="18" rx="2" fill="#fbd3e7"/><path d="M4 44h56l-4 8H8z" fill="#c4006e" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
+        <a class="icone-menu" href="#resultados">
+          <span class="espaco"><img class="decor" src="img/decor/icone-coroa.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><path d="M8 48L4 18l16 12 12-18 12 18 16-12-4 30z" fill="#ffe14d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="40" r="4" fill="#e4378f"/><circle cx="32" cy="38" r="5" fill="#2fb7e6"/><circle cx="44" cy="40" r="4" fill="#e4378f"/><rect x="8" y="48" width="48" height="6" rx="3" fill="#e4378f"/></svg></span>
+          </span>
+        </a>
+        <a class="icone-menu" href="#conclusao">
+          <span class="espaco"><img class="decor" src="img/decor/icone-espelho.png" alt="">
+            <span class="alternativa"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="26" rx="18" ry="22" fill="#e4378f" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="26" rx="12" ry="16" fill="#bfe9f8"/><path d="M26 18l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="28" y="46" width="8" height="14" rx="4" fill="#c4006e"/></svg></span>
+          </span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- faixa rosa com o nome de cada atalho -->
+    <nav class="faixa-menu" aria-label="Seções">
+      <a href="#ao-vivo">Câmera</a>
+      <a href="#profissoes">Profissões</a>
       <a href="#dataset">Dataset</a>
       <a href="#modelos">Modelos</a>
       <a href="#resultados">Resultados</a>
-      <a href="#acessorio">Acessório ou cor?</a>
-      <a href="#equipe">Equipe</a>
+      <a href="#conclusao">Conclusão</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ======================================================= capa -->
-    <section class="cartao capa" id="inicio">
-      <span class="enfeite" style="width:70px;height:70px;left:5%;top:12%"><svg><use href="#estrela"/></svg></span>
-      <span class="enfeite" style="width:44px;height:44px;left:12%;top:58%;animation-delay:-1s"><svg><use href="#coracao"/></svg></span>
-      <span class="enfeite" style="width:120px;height:70px;right:6%;top:9%;animation-delay:-2s"><svg><use href="#laco"/></svg></span>
-      <span class="enfeite" style="width:52px;height:52px;right:10%;top:62%;animation-delay:-0.5s"><svg><use href="#estrela"/></svg></span>
-      <span class="enfeite" style="width:34px;height:34px;left:24%;top:6%;animation-delay:-1.5s"><svg><use href="#coracao"/></svg></span>
-      <span class="enfeite" style="width:30px;height:30px;right:26%;top:80%;animation-delay:-2.5s"><svg><use href="#coracao"/></svg></span>
+    <!-- ======================================================= capa: destaque + atalhos + personagem -->
+    <section class="painel brilhante capa" id="inicio">
+      <span class="aba" style="--cor:var(--turquesa)">Em destaque</span>
+      <span class="brilho" style="right:300px;top:-10px"></span>
+      <span class="brilho" style="left:46%;bottom:-12px;animation-delay:-1s"></span>
 
-      <span class="etiqueta">Projeto final · Visão Computacional · TASI 2026.2</span>
-      <h1 class="titulo">Multi-Look<br>Perceptron</h1>
-      <p class="subtitulo">Qual é a profissão dessa Barbie?</p>
-      <p class="pergunta">💭 O modelo reconhece a profissão pelos <b>acessórios</b> ou só pela <b>cor e forma da roupa</b>?</p>
-
-      <div class="botoes">
-        <a class="botao" href="#ao-vivo">✨ Experimente ao vivo</a>
-        <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/blob/main/docs/artigo/Artigo_Profissoes_Barbie.pdf">📄 Ler o artigo</a>
+      <div class="destaque-capa">
+        <div class="espaco titulo-imagem"><img class="decor" src="img/decor/titulo.png" alt=""><span class="alternativa"></span></div>
+        <h1>Qual é a profissão<br>dessa boneca?</h1>
+        <p class="chamada">Um modelo de visão computacional que adivinha pela foto!</p>
+        <p>Mostre uma Barbie para a câmera e o modelo diz se ela é médica, bailarina, professora, chef ou astronauta. E a pergunta do projeto: ele reconhece a profissão pelos <b>acessórios</b> ou só pela <b>cor e forma da roupa</b>?</p>
+        <div class="botoes">
+          <a class="botao" href="#ao-vivo">Experimente aqui</a>
+          <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/blob/main/docs/artigo/Artigo_Profissoes_Barbie.pdf">Artigo</a>
+        </div>
       </div>
 
-      <div class="profissoes-capa" aria-label="As cinco profissões">
-        <div class="profissao-bolha"><span class="emoji">🩺</span><span class="nome">Médica</span></div>
-        <div class="profissao-bolha"><span class="emoji">🩰</span><span class="nome">Bailarina</span></div>
-        <div class="profissao-bolha"><span class="emoji">📚</span><span class="nome">Professora</span></div>
-        <div class="profissao-bolha"><span class="emoji">👩‍🍳</span><span class="nome">Chef</span></div>
-        <div class="profissao-bolha"><span class="emoji">🚀</span><span class="nome">Astronauta</span></div>
+      <div class="atalhos">
+        <a class="atalho" href="#ao-vivo"><span class="espaco"><img class="decor" src="img/decor/atalho-camera.png" alt=""><span class="alternativa">1</span></span><span>Câmera ao vivo<small>teste com a sua boneca</small></span></a>
+        <a class="atalho" href="#profissoes"><span class="espaco"><img class="decor" src="img/decor/atalho-profissoes.png" alt=""><span class="alternativa">2</span></span><span>As 5 profissões<small>uma foto entra, uma sai</small></span></a>
+        <a class="atalho" href="#dataset"><span class="espaco"><img class="decor" src="img/decor/atalho-dataset.png" alt=""><span class="alternativa">3</span></span><span>939 fotos<small>como o dataset foi feito</small></span></a>
+        <a class="atalho" href="#modelos"><span class="espaco"><img class="decor" src="img/decor/atalho-modelos.png" alt=""><span class="alternativa">4</span></span><span>3 modelos<small>quem aprende melhor</small></span></a>
+        <a class="atalho" href="#resultados"><span class="espaco"><img class="decor" src="img/decor/atalho-resultados.png" alt=""><span class="alternativa">5</span></span><span>F1 de 0,826<small>o resultado no teste</small></span></a>
       </div>
+
+      <div class="espaco personagem" id="personagemCapa"><img class="decor" src="img/decor/personagem-capa.png" alt=""><span class="alternativa"></span></div>
     </section>
 
     <!-- ======================================================= demonstração ao vivo -->
-    <section class="cartao aparece" id="ao-vivo">
-      <span class="enfeite" style="width:50px;height:50px;right:3%;top:-22px"><svg><use href="#estrela"/></svg></span>
+    <section class="painel roxo aparece" id="ao-vivo">
+      <span class="aba">Câmera ao vivo</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-camera.png" alt=""><span class="alternativa"></span></div>
 
-      <span class="etiqueta">Demonstração</span>
-      <h2>Mostre uma Barbie para a <span class="destaque">câmera</span></h2>
-      <p class="intro">Coloque a boneca dentro da moldura e veja a profissão aparecer ao vivo. Sem câmera ou sem boneca por perto? Envie uma foto. Tudo roda aqui no seu navegador: nenhuma imagem sai do seu computador.</p>
+      <h2>Mostre uma Barbie para a <span class="rosa">câmera</span></h2>
+      <p class="subtitulo">Coloque a boneca na moldura, ou envie uma foto. Tudo roda no seu navegador.</p>
 
       <div class="demo">
         <div>
-          <div class="palco" id="palco">
+          <div class="palco">
             <canvas id="tela" width="960" height="720" aria-label="Imagem da câmera com a moldura de enquadramento"></canvas>
             <div class="aviso-palco" id="avisoPalco">
-              <div class="grande">📸</div>
-              <div><b>Clique em “Ligar câmera”</b><br>ou envie uma foto de uma Barbie</div>
+              <div class="titulo-aviso">Ligue a câmera</div>
+              <div>ou envie a foto de uma Barbie</div>
             </div>
           </div>
-
           <div class="controles">
-            <button class="botao pequeno" id="botaoCamera">🎥 Ligar câmera</button>
-            <button class="botao pequeno claro" id="botaoCongelar" disabled>📸 Congelar</button>
-            <button class="botao pequeno claro" id="botaoTrocar" disabled title="Trocar entre a câmera da frente e a de trás">🔄 Trocar câmera</button>
-            <label class="botao pequeno claro" for="arquivoFoto" style="cursor:pointer">🖼️ Enviar foto</label>
+            <button class="botao pequeno" id="botaoCamera">Ligar câmera</button>
+            <button class="botao pequeno claro" id="botaoCongelar" disabled>Congelar</button>
+            <button class="botao pequeno claro" id="botaoTrocar" disabled title="Trocar entre a câmera da frente e a de trás">Trocar câmera</button>
+            <label class="botao pequeno claro" for="arquivoFoto">Enviar foto</label>
             <input type="file" id="arquivoFoto" accept="image/*" hidden>
           </div>
           <div class="controles">
-            <label class="chave"><input type="checkbox" id="chaveMapa"><span class="trilho"></span> 🔍 Onde o modelo olha?</label>
+            <label class="chave"><input type="checkbox" id="chaveMapa"><span class="trilho"></span>Mostrar onde o modelo olha</label>
           </div>
         </div>
 
         <div class="resultado" id="painelResultado" aria-live="polite">
+          <span class="topo-resultado">Resultado</span>
           <div class="vencedora">
-            <span class="emoji" id="emojiVencedora">💖</span>
+            <div class="foto vazia" id="fotoVencedora"><img alt=""></div>
             <div>
               <div class="nome" id="nomeVencedora">Esperando…</div>
               <div class="confianca" id="confiancaVencedora">a profissão aparece aqui</div>
@@ -134,312 +150,248 @@
         </div>
       </div>
 
-      <div class="grade tres" style="margin-top:26px">
-        <div class="tracejado"><span class="etiqueta">Dica</span><br>Enquadre a boneca inteira, de frente, com os acessórios à mostra. Um fundo liso ajuda bastante.</div>
-        <div class="tracejado"><span class="etiqueta">Quando ele não tem certeza</span><br>O modelo sempre escolhe uma das cinco profissões. Se a confiança fica abaixo de 55%, a página avisa em vez de chutar.</div>
-        <div class="tracejado"><span class="etiqueta">Por que pode errar mais aqui</span><br>O modelo aprendeu com fotos de lojas (fundo branco, muitas na caixa). Uma boneca na mão, com a luz do quarto, é um tipo de foto que ele nunca viu.</div>
+      <div class="grade tres" style="margin-top:24px">
+        <div class="caixa roxo"><h3>Dica</h3><p>Enquadre a boneca inteira, de frente, com os acessórios à mostra. Um fundo liso ajuda bastante.</p></div>
+        <div class="caixa"><h3>Quando ele não tem certeza</h3><p>Abaixo de 55% de confiança, a página avisa em vez de chutar uma profissão.</p></div>
+        <div class="caixa turquesa"><h3>Por que pode errar aqui</h3><p>O modelo aprendeu com fotos de lojas. Boneca na mão, com a luz do quarto, é um tipo de foto que ele nunca viu.</p></div>
       </div>
     </section>
 
-    <!-- ======================================================= o problema -->
-    <section class="cartao aparece" id="problema">
-      <span class="etiqueta">O problema</span>
-      <h2>Uma foto entra, uma <span class="destaque">profissão</span> sai</h2>
+    <!-- ======================================================= as profissões -->
+    <section class="painel laranja aparece" id="profissoes">
+      <span class="aba">As profissões</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-profissoes.png" alt=""><span class="alternativa"></span></div>
 
-      <div class="grade tres">
-        <div class="cartinha">
-          <div class="emoji">🖼️</div>
-          <span class="etiqueta">Entrada</span>
-          <p>Foto colorida de uma boneca, padronizada em 224×224 pixels.</p>
-        </div>
-        <div class="cartinha">
-          <div class="emoji">🏷️</div>
-          <span class="etiqueta">Saída</span>
-          <p>Uma das 5 profissões: classificação multiclasse, um rótulo por foto.</p>
-        </div>
-        <div class="cartinha">
-          <div class="emoji">⚖️</div>
-          <span class="etiqueta">Métrica principal</span>
-          <p><b>F1-macro</b>: cada profissão pesa igual, e a mais difícil não se esconde na média.</p>
-        </div>
+      <h2>Uma foto entra, uma <span class="rosa">profissão</span> sai</h2>
+      <div class="cartoes borda-cartoes">
+        <div class="cartao-foto"><div class="foto" data-nome="Médica"><img data-foto src="img/medica.jpg" alt="Boneca médica"></div><div class="legenda-faixa">Médica</div></div>
+        <div class="cartao-foto"><div class="foto" data-nome="Bailarina"><img data-foto src="img/bailarina.jpg" alt="Boneca bailarina"></div><div class="legenda-faixa">Bailarina</div></div>
+        <div class="cartao-foto"><div class="foto" data-nome="Professora"><img data-foto src="img/professora.jpg" alt="Boneca professora"></div><div class="legenda-faixa">Professora</div></div>
+        <div class="cartao-foto"><div class="foto" data-nome="Chef"><img data-foto src="img/chef.jpg" alt="Boneca chef"></div><div class="legenda-faixa">Chef</div></div>
+        <div class="cartao-foto"><div class="foto" data-nome="Astronauta"><img data-foto src="img/astronauta.jpg" alt="Boneca astronauta"></div><div class="legenda-faixa">Astronauta</div></div>
       </div>
 
-      <h3 style="margin-top:34px">Três hipóteses antes de começar</h3>
+      <div class="grade tres" style="margin-top:22px">
+        <div class="caixa laranja"><span class="etiqueta laranja">Entrada</span><p>Foto colorida de uma boneca, padronizada em 224×224 pixels.</p></div>
+        <div class="caixa laranja"><span class="etiqueta laranja">Saída</span><p>Uma das 5 profissões: classificação multiclasse, um rótulo por foto.</p></div>
+        <div class="caixa laranja"><span class="etiqueta laranja">Métrica</span><p><b>F1-macro</b>: cada profissão pesa igual, e a mais difícil não se esconde na média.</p></div>
+      </div>
+
+      <h3 style="margin-top:30px">A pergunta: <span class="rosa">acessório</span> ou roupa?</h3>
       <div class="grade tres">
-        <div class="tracejado"><span class="selo rosa">Hipótese 1</span><h3 style="margin-top:10px">🩰 Bailarina</h3>O tutu já define a classe: a roupa deve bastar.</div>
-        <div class="tracejado"><span class="selo rosa">Hipótese 2</span><h3 style="margin-top:10px">🩺👩‍🍳🚀 O trio de branco</h3>Médica, chef e astronauta usam roupa branca: só o estetoscópio, a touca e o capacete separam.</div>
-        <div class="tracejado"><span class="selo rosa">Hipótese 3</span><h3 style="margin-top:10px">📚 Professora</h3>Roupa comum e variada: deve depender do cenário, como lousa, livros e alunos.</div>
+        <div class="balao"><h3>Hipótese 1 · Bailarina</h3><p>O tutu já define a classe: a roupa deve bastar.</p></div>
+        <div class="balao"><h3>Hipótese 2 · O trio de branco</h3><p>Médica, chef e astronauta usam branco: só o estetoscópio, a touca e o capacete separam.</p></div>
+        <div class="balao"><h3>Hipótese 3 · Professora</h3><p>Roupa comum e variada: deve depender do cenário, como lousa, livros e alunos.</p></div>
       </div>
     </section>
 
     <!-- ======================================================= dataset -->
-    <section class="cartao aparece" id="dataset">
-      <span class="enfeite" style="width:110px;height:64px;right:4%;top:-30px"><svg><use href="#laco"/></svg></span>
-      <span class="etiqueta">Dataset</span>
-      <h2>939 fotos da web, <span class="destaque">122 bonecas</span> diferentes</h2>
-      <p class="intro">Coleta automática com 10 termos de busca por profissão, limpeza de repetidas e revisão manual. O ponto mais importante: cada foto foi anotada com o <b>produto</b> que mostra, para a mesma boneca nunca cair no treino e no teste ao mesmo tempo.</p>
+    <section class="painel turquesa aparece" id="dataset">
+      <span class="aba">Dataset</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-dataset.png" alt=""><span class="alternativa"></span></div>
 
-      <div class="grade duas" style="align-items:start">
-        <div class="numeros">
-          <div><span class="numero-grande">939</span><span class="numero-legenda">fotos coletadas</span></div>
-          <div><span class="numero-grande">122</span><span class="numero-legenda">bonecas (produtos) diferentes</span></div>
-          <div><span class="numero-grande">698</span><span class="numero-legenda">fotos usadas (no máximo 15 por boneca)</span></div>
-          <p class="mao">astronauta: só 12 produtos distintos, a classe mais frágil</p>
-        </div>
+      <h2>939 fotos da web, <span class="rosa">122 bonecas</span> diferentes</h2>
+      <p class="subtitulo">Cada foto foi anotada com o produto que mostra, para a mesma boneca nunca cair no treino e no teste.</p>
+
+      <div class="bolhas-numero">
+        <div class="bolha-numero" style="--cor:var(--rosa)"><div class="valor">939</div><div class="legenda">fotos coletadas</div></div>
+        <div class="bolha-numero" style="--cor:var(--turquesa)"><div class="valor">122</div><div class="legenda">bonecas diferentes</div></div>
+        <div class="bolha-numero" style="--cor:var(--roxo)"><div class="valor">698</div><div class="legenda">fotos usadas (até 15 por boneca)</div></div>
+      </div>
+
+      <div class="grade duas alinha-topo">
         <table>
-          <thead><tr><th>Profissão</th><th class="num">Fotos</th><th class="num">Bonecas</th><th class="num">Usadas</th></tr></thead>
+          <thead><tr><th>Profissão</th><th class="num">Imagens usadas</th><th class="num">Bonecas</th></tr></thead>
           <tbody>
-            <tr><td>🩺 Médica</td><td class="num">192</td><td class="num">28</td><td class="num">169</td></tr>
-            <tr><td>🩰 Bailarina</td><td class="num">226</td><td class="num">33</td><td class="num">150</td></tr>
-            <tr><td>📚 Professora</td><td class="num">174</td><td class="num">23</td><td class="num">139</td></tr>
-            <tr><td>👩‍🍳 Chef</td><td class="num">172</td><td class="num">26</td><td class="num">130</td></tr>
-            <tr><td>🚀 Astronauta</td><td class="num">175</td><td class="num">12</td><td class="num">110</td></tr>
-            <tr class="total"><td>Total</td><td class="num">939</td><td class="num">122</td><td class="num">698</td></tr>
+            <tr><td>Médica</td><td class="num">169</td><td class="num">28</td></tr>
+            <tr><td>Bailarina</td><td class="num">150</td><td class="num">33</td></tr>
+            <tr><td>Professora</td><td class="num">139</td><td class="num">23</td></tr>
+            <tr><td>Chef</td><td class="num">130</td><td class="num">26</td></tr>
+            <tr><td>Astronauta</td><td class="num">110</td><td class="num">12</td></tr>
+            <tr class="total"><td>Total</td><td class="num">698</td><td class="num">122</td></tr>
           </tbody>
         </table>
-      </div>
-
-      <h3 style="margin-top:36px">Dividir por <span class="destaque">boneca</span>, e não por foto</h3>
-      <p>Se fotos da mesma boneca caíssem no treino e no teste, o modelo seria avaliado em algo que já viu, e a nota sairia inflada. Por isso a divisão separa bonecas inteiras, e foi congelada antes de qualquer treino.</p>
-      <div class="divisao">
-        <div class="bloco-divisao teste">
-          <span class="etiqueta" style="color:#ff8fc6">Teste · 20%</span>
-          <div style="font-family:var(--fonte-titulo);font-size:1.3rem">23 bonecas<br>140 fotos</div>
-          <small>usado uma única vez, no fim</small>
+        <div>
+          <h3>Dividir por <span class="rosa">boneca</span>, e não por foto</h3>
+          <div class="divisao">
+            <div class="bloco-divisao teste"><div class="grande">Teste · 20%</div>23 bonecas<br>140 fotos<br><small>usado uma única vez</small></div>
+            <div class="bloco-divisao dev"><div class="grande rosa">Desenvolvimento · 80%</div>99 bonecas, 558 fotos<div class="folds"><span>fold 0</span><span>fold 1</span><span>fold 2</span><span>fold 3</span><span>fold 4</span></div></div>
+          </div>
+          <ul class="checagens">
+            <li>nenhuma boneca nos dois lados</li>
+            <li>nenhum código de produto da Mattel nos dois lados</li>
+            <li>nenhuma foto quase idêntica nos dois lados</li>
+          </ul>
         </div>
-        <div class="bloco-divisao dev">
-          <span class="etiqueta">Desenvolvimento · 80%</span>
-          <div style="font-family:var(--fonte-titulo);font-size:1.3rem">99 bonecas · 558 fotos</div>
-          <div class="folds"><span>fold 1</span><span>fold 2</span><span>fold 3</span><span>fold 4</span><span>fold 5</span></div>
-          <small>validação cruzada: cada modelo treina 5 vezes, e a nota é a média</small>
-        </div>
-      </div>
-      <div class="grade tres" style="margin-top:18px">
-        <div class="tracejado">⭐ Nenhuma boneca nos dois lados</div>
-        <div class="tracejado">⭐ Nenhum código de produto da Mattel nos dois lados</div>
-        <div class="tracejado">⭐ Nenhuma foto quase idêntica (pHash) nos dois lados</div>
       </div>
     </section>
 
     <!-- ======================================================= modelos -->
-    <section class="cartao aparece" id="modelos">
-      <span class="etiqueta">Modelos</span>
-      <h2>Três jeitos de ensinar a <span class="destaque">ver</span></h2>
-      <p class="intro">Os três modelos recebem a mesma entrada e são comparados nos mesmos cinco folds. O critério de escolha foi definido antes de treinar: fica o maior F1-macro médio.</p>
+    <section class="painel lima aparece" id="modelos">
+      <span class="aba">Modelos</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-modelos.png" alt=""><span class="alternativa"></span></div>
 
+      <h2>Três jeitos de ensinar a <span class="rosa">ver</span></h2>
       <div class="grade tres">
-        <div class="cartinha">
-          <div class="emoji">✂️</div>
-          <span class="etiqueta">Unidade II</span>
-          <h3>Features feitas à mão</h3>
-          <p>Cor (histograma HSV), forma (HOG) e textura (LBP), com a boneca recortada do fundo por Otsu e morfologia. Depois, uma regressão logística.</p>
-          <div class="destaque-numero"><span class="numero-grande" style="font-size:2.4rem">0,558</span><span class="numero-legenda">F1-macro</span></div>
-        </div>
-        <div class="cartinha">
-          <div class="emoji">🧱</div>
-          <span class="etiqueta">Unidade III</span>
-          <h3>Uma rede do zero</h3>
-          <p>CNN própria com 4 blocos convolucionais e 390 mil parâmetros, 16 configurações testadas. No treino chegava a 0,9; na validação, 0,6: a rede decorava.</p>
-          <div class="destaque-numero"><span class="numero-grande" style="font-size:2.4rem">0,610</span><span class="numero-legenda">F1-macro</span></div>
-        </div>
-        <div class="cartinha" style="border-color:var(--rosa-medio)">
-          <div class="emoji">👑</div>
-          <span class="etiqueta">Transfer learning</span>
-          <h3>ResNet18: quem já aprendeu a ver</h3>
-          <p>Pré-treinada em 1,2 milhão de fotos do ImageNet. Primeiro só a camada nova aprende; depois, o último bloco também.</p>
-          <div class="destaque-numero"><span class="numero-grande" style="font-size:2.4rem">0,800</span><span class="numero-legenda">F1-macro</span></div>
-        </div>
+        <div class="caixa"><span class="etiqueta">Unidade II</span><h3>Features feitas à mão</h3><p>Cor (HSV), forma (HOG) e textura (LBP), com a boneca recortada do fundo, e uma regressão logística.</p><div class="resultado-final" style="margin:12px 0 0"><span class="valor" style="font-size:2.4rem">0,558</span></div></div>
+        <div class="caixa roxo"><span class="etiqueta roxo">Unidade III</span><h3>CNN própria</h3><p>4 blocos convolucionais, 390 mil parâmetros. No treino chegava a 0,9; na validação, 0,6: decorava.</p><div class="resultado-final" style="margin:12px 0 0"><span class="valor" style="font-size:2.4rem">0,610</span></div></div>
+        <div class="caixa turquesa"><span class="etiqueta turquesa">Transfer learning</span><h3>ResNet18</h3><p>Pré-treinada em 1,2 milhão de fotos. Primeiro só a camada nova aprende; depois, o último bloco também.</p><div class="resultado-final" style="margin:12px 0 0"><span class="valor" style="font-size:2.4rem">0,800</span></div></div>
       </div>
 
-      <h3 style="margin-top:34px">Cinco candidatos, os mesmos cinco folds</h3>
-      <div class="grafico-barras" data-barras>
-        <div class="linha-barra"><span class="rotulo">k-NN</span><div class="trilho"><div class="preenchimento" data-valor="0.389"></div></div><span class="valor">0,389</span></div>
-        <div class="linha-barra"><span class="rotulo">SVM linear</span><div class="trilho"><div class="preenchimento" data-valor="0.522"></div></div><span class="valor">0,522</span></div>
-        <div class="linha-barra"><span class="rotulo">Regressão logística</span><div class="trilho"><div class="preenchimento" data-valor="0.558"></div></div><span class="valor">0,558</span></div>
-        <div class="linha-barra"><span class="rotulo">CNN própria</span><div class="trilho"><div class="preenchimento" data-valor="0.610"></div></div><span class="valor">0,610</span></div>
-        <div class="linha-barra forte"><span class="rotulo">ResNet18 👑</span><div class="trilho"><div class="preenchimento" data-valor="0.800"></div></div><span class="valor">0,800</span></div>
+      <div class="grade duas alinha-topo" style="margin-top:28px">
+        <div>
+          <h3>Cinco candidatos, os <span class="rosa">mesmos</span> cinco folds</h3>
+          <div class="grafico-barras">
+            <div class="linha-barra"><span class="rotulo">k-NN</span><div class="trilho"><div class="preenchimento" data-valor="0.389"></div></div><span class="valor">0,389</span></div>
+            <div class="linha-barra"><span class="rotulo">SVM linear</span><div class="trilho"><div class="preenchimento" data-valor="0.522"></div></div><span class="valor">0,522</span></div>
+            <div class="linha-barra"><span class="rotulo">Regressão logística</span><div class="trilho"><div class="preenchimento" data-valor="0.558"></div></div><span class="valor">0,558</span></div>
+            <div class="linha-barra"><span class="rotulo">CNN própria</span><div class="trilho"><div class="preenchimento" data-valor="0.610"></div></div><span class="valor">0,610</span></div>
+            <div class="linha-barra forte"><span class="rotulo">ResNet18</span><div class="trilho"><div class="preenchimento" data-valor="0.800"></div></div><span class="valor">0,800</span></div>
+          </div>
+          <p class="nota">F1-macro médio na validação cruzada. A ResNet18 venceu nos 5 folds.</p>
+        </div>
+        <figure class="figura">
+          <img src="figuras/resnet18_cv_e_comparacao.png" alt="Curvas de treino da ResNet18 nos cinco folds e comparação dos três modelos" loading="lazy">
+          <figcaption>Curvas da ResNet18 nos 5 folds e a média de cada modelo.</figcaption>
+        </figure>
       </div>
-      <p class="mao" style="margin-top:14px">ResNet18 venceu nos 5 folds</p>
     </section>
 
     <!-- ======================================================= resultados -->
-    <section class="cartao aparece" id="resultados">
-      <span class="enfeite" style="width:56px;height:56px;right:6%;top:-26px"><svg><use href="#estrela"/></svg></span>
-      <span class="etiqueta">Resultado no teste</span>
-      <h2>O teste aberto <span class="destaque">uma única vez</span></h2>
-      <p class="intro">A ResNet18 foi treinada com todo o desenvolvimento e avaliada nas 140 fotos do teste, em 06/12/2026. Depois disso, o modelo não mudou: é exatamente ele que roda na demonstração ao vivo.</p>
+    <section class="painel rosa aparece" id="resultados">
+      <span class="aba">Resultado no teste</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-resultados.png" alt=""><span class="alternativa"></span></div>
 
-      <div class="destaque-numero">
-        <span class="numero-grande">0,826</span>
-        <span class="numero-legenda">F1-macro no teste<br>IC 95% por bonecas: 0,737 a 0,924 · validação cruzada: 0,800 ± 0,072</span>
+      <h2>Ninguém vira <span class="rosa">bailarina</span> ou <span class="rosa">chef</span> por engano</h2>
+      <div class="resultado-final">
+        <span class="valor">0,826</span>
+        <span class="texto-suave"><b>F1-macro no teste</b>, aberto uma única vez<br><span class="nota">IC 95% por bonecas: 0,737 a 0,924 · validação cruzada: 0,800 ± 0,072</span></span>
       </div>
 
-      <div class="grade duas" style="align-items:start">
+      <div class="grade duas alinha-topo">
         <div>
-          <h3>Matriz de confusão</h3>
-          <div class="matriz-area">
-            <div class="eixo-y">profissão real</div>
-            <div>
-              <div class="matriz" id="matriz"></div>
-              <div class="eixo-x">profissão prevista</div>
-            </div>
-          </div>
-          <div class="dica-matriz" id="dicaMatriz">Passe o mouse em um quadradinho para ver o que ele quer dizer.</div>
+          <div class="matriz" id="matriz"></div>
+          <div class="eixos"><span>linhas: profissão real</span><span>colunas: prevista</span></div>
+          <div class="dica-matriz" id="dicaMatriz">Passe o mouse em um quadrado para ver o que ele quer dizer.</div>
         </div>
-        <div>
-          <h3>Por profissão</h3>
-          <table>
-            <thead><tr><th>Profissão</th><th class="num">Precisão</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Bonecas</th></tr></thead>
-            <tbody>
-              <tr><td>🩺 Médica</td><td class="num">0,81</td><td class="num">0,76</td><td class="num">0,78</td><td class="num">5</td></tr>
-              <tr><td>🩰 Bailarina</td><td class="num">1,00</td><td class="num">0,80</td><td class="num">0,89</td><td class="num">7</td></tr>
-              <tr><td>📚 Professora</td><td class="num">0,71</td><td class="num">0,86</td><td class="num">0,77</td><td class="num">3</td></tr>
-              <tr><td>👩‍🍳 Chef</td><td class="num">1,00</td><td class="num">0,77</td><td class="num">0,87</td><td class="num">6</td></tr>
-              <tr><td>🚀 Astronauta</td><td class="num">0,71</td><td class="num">0,96</td><td class="num">0,81</td><td class="num">2</td></tr>
-            </tbody>
-          </table>
-          <p class="mao" style="margin-top:14px">ninguém vira bailarina ou chef por engano: os erros caem em professora e astronauta</p>
-        </div>
+        <table>
+          <thead><tr><th>Profissão</th><th class="num">Precisão</th><th class="num">Recall</th><th class="num">F1</th></tr></thead>
+          <tbody>
+            <tr><td>Médica</td><td class="num">0,81</td><td class="num">0,76</td><td class="num">0,78</td></tr>
+            <tr><td>Bailarina</td><td class="num">1,00</td><td class="num">0,80</td><td class="num">0,89</td></tr>
+            <tr><td>Professora</td><td class="num">0,71</td><td class="num">0,86</td><td class="num">0,77</td></tr>
+            <tr><td>Chef</td><td class="num">1,00</td><td class="num">0,77</td><td class="num">0,87</td></tr>
+            <tr><td>Astronauta</td><td class="num">0,71</td><td class="num">0,96</td><td class="num">0,81</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <h3 style="margin-top:34px">O modelo achou que era…</h3>
-      <p>Dos 25 erros, 17 vêm de apenas três bonecas, quase sempre na caixa.</p>
-      <div class="grade tres">
-        <div class="cartinha">
-          <span class="contagem">8 erros</span>
-          <div class="seta">🩺 Médica → 📚 Professora</div>
-          <p>Kit de médica com bebês na caixa: as crianças e o berço lembram a professora com alunos mirins.</p>
-        </div>
-        <div class="cartinha">
-          <span class="contagem">6 erros</span>
-          <div class="seta">🩰 Bailarina → 🚀 Astronauta</div>
-          <p>Bailarina do Lago dos Cisnes: tutu branco numa caixa azul-escura com lua e estrelas, parecida com o espaço.</p>
-        </div>
-        <div class="cartinha">
-          <span class="contagem">4 erros</span>
-          <div class="seta">👩‍🍳 Chef → 🩺 Médica</div>
-          <p>Blusa rosa parecida com o pijama cirúrgico; touca ou utensílio pequeno ou ausente.</p>
-        </div>
+      <h3 style="margin-top:30px">17 dos 25 erros vêm de <span class="rosa">3 bonecas</span></h3>
+      <div class="grade tres borda-cartoes">
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_medica_professora.jpg" alt="Kit de médica confundido com professora" loading="lazy"></div><div class="legenda-faixa">Médica → Professora · 8</div><div class="descricao">Kit com bebês na caixa: as crianças e o berço lembram os <b>alunos</b>.</div></div>
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_bailarina_astronauta.jpg" alt="Bailarina confundida com astronauta" loading="lazy"></div><div class="legenda-faixa">Bailarina → Astronauta · 6</div><div class="descricao">Caixa azul-escura com lua e estrelas, parecida com o <b>espaço</b>.</div></div>
+        <div class="cartao-foto quadrado"><div class="foto" data-nome="Exemplo de erro"><img data-foto src="img/erro_chef_medica.jpg" alt="Chef confundida com médica" loading="lazy"></div><div class="legenda-faixa">Chef → Médica · 4</div><div class="descricao">Blusa rosa parecida com o <b>pijama cirúrgico</b>, touca pequena.</div></div>
       </div>
     </section>
 
-    <!-- ======================================================= pergunta de pesquisa -->
-    <section class="cartao aparece" id="acessorio">
-      <span class="enfeite" style="width:110px;height:64px;right:5%;top:-30px"><svg><use href="#laco"/></svg></span>
-      <span class="etiqueta">Pergunta de pesquisa</span>
-      <h2>Acessório ou roupa? <span class="destaque">Depende da profissão!</span></h2>
+    <!-- ======================================================= acessório ou cor -->
+    <section class="painel roxo aparece" id="acessorio">
+      <span class="aba">Acessório ou cor?</span>
 
-      <div class="grade duas" style="align-items:start">
+      <h2>Para onde a rede olha quando <span class="rosa">acerta</span></h2>
+      <div class="grade tres borda-cartoes">
+        <div class="cartao-foto largo"><div class="foto" data-nome="Mapa de calor"><img data-foto src="img/cam_bailarina.jpg" alt="Bailarina e mapa de calor" loading="lazy"></div><div class="legenda-faixa">Bailarina: o tutu</div></div>
+        <div class="cartao-foto largo"><div class="foto" data-nome="Mapa de calor"><img data-foto src="img/cam_chef.jpg" alt="Chef e mapa de calor" loading="lazy"></div><div class="legenda-faixa">Chef: o bolo e a cozinha</div></div>
+        <div class="cartao-foto largo"><div class="foto" data-nome="Mapa de calor"><img data-foto src="img/cam_astronauta.jpg" alt="Astronauta e mapa de calor" loading="lazy"></div><div class="legenda-faixa">Astronauta: cabeça e gola</div></div>
+      </div>
+
+      <div class="grade duas alinha-topo" style="margin-top:30px">
         <div>
-          <h3>Tirar o acessório derruba a confiança</h3>
-          <p>O acessório principal foi coberto com um retângulo cinza em 48 fotos acertadas. Como controle, um retângulo igual cobre outro pedaço da boneca.</p>
-          <div class="grafico-barras" data-barras>
+          <h3>Tirar o acessório <span class="rosa">derruba</span> a confiança</h3>
+          <p class="texto-suave">Acessório coberto com um retângulo cinza em 48 fotos acertadas; o controle cobre outro pedaço da boneca.</p>
+          <div class="grafico-barras">
             <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🩺 estetoscópio</span><div class="trilho"><div class="preenchimento" data-valor="0.334" data-max="0.4"></div></div><span class="valor">0,334</span></div>
+              <div class="linha-barra forte"><span class="rotulo">Médica · estetoscópio</span><div class="trilho"><div class="preenchimento" data-valor="0.334" data-max="0.4"></div></div><span class="valor">0,334</span></div>
               <div class="linha-barra controle"><span class="rotulo">controle</span><div class="trilho"><div class="preenchimento" data-valor="0.002" data-max="0.4"></div></div><span class="valor">0,002</span></div>
             </div>
             <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🚀 capacete</span><div class="trilho"><div class="preenchimento" data-valor="0.293" data-max="0.4"></div></div><span class="valor">0,293</span></div>
+              <div class="linha-barra forte"><span class="rotulo">Astronauta · capacete</span><div class="trilho"><div class="preenchimento" data-valor="0.293" data-max="0.4"></div></div><span class="valor">0,293</span></div>
               <div class="linha-barra controle"><span class="rotulo">controle</span><div class="trilho"><div class="preenchimento" data-valor="0.015" data-max="0.4"></div></div><span class="valor">0,015</span></div>
             </div>
             <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">📚 lousa ou globo</span><div class="trilho"><div class="preenchimento" data-valor="0.217" data-max="0.4"></div></div><span class="valor">0,217</span></div>
+              <div class="linha-barra forte"><span class="rotulo">Professora · lousa</span><div class="trilho"><div class="preenchimento" data-valor="0.217" data-max="0.4"></div></div><span class="valor">0,217</span></div>
               <div class="linha-barra controle"><span class="rotulo">controle</span><div class="trilho"><div class="preenchimento" data-valor="0.063" data-max="0.4"></div></div><span class="valor">0,063</span></div>
             </div>
             <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">👩‍🍳 touca ou utensílio</span><div class="trilho"><div class="preenchimento" data-valor="0.092" data-max="0.4"></div></div><span class="valor">0,092</span></div>
+              <div class="linha-barra forte"><span class="rotulo">Chef · touca</span><div class="trilho"><div class="preenchimento" data-valor="0.092" data-max="0.4"></div></div><span class="valor">0,092</span></div>
               <div class="linha-barra controle"><span class="rotulo">controle</span><div class="trilho"><div class="preenchimento" data-valor="0" data-max="0.4"></div></div><span class="valor">−0,003</span></div>
             </div>
             <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🩰 sapatilhas</span><div class="trilho"><div class="preenchimento" data-valor="0.007" data-max="0.4"></div></div><span class="valor">0,007</span></div>
+              <div class="linha-barra forte"><span class="rotulo">Bailarina · sapatilhas</span><div class="trilho"><div class="preenchimento" data-valor="0.007" data-max="0.4"></div></div><span class="valor">0,007</span></div>
               <div class="linha-barra controle"><span class="rotulo">controle</span><div class="trilho"><div class="preenchimento" data-valor="0.023" data-max="0.4"></div></div><span class="valor">0,023</span></div>
             </div>
           </div>
-          <div class="legenda"><span>queda ao cobrir o acessório</span><span class="controle">queda no controle</span></div>
-          <p style="font-size:0.92rem;color:var(--ameixa-suave)">Todas juntas: 0,196 contra 0,020 (Wilcoxon pareado, p &lt; 0,0001).</p>
+          <div class="legenda"><span class="forte">cobrindo o acessório</span><span class="controle">controle</span></div>
+          <p class="nota">Com as 48 fotos: 0,196 contra 0,020 (Wilcoxon pareado, p &lt; 0,0001).</p>
         </div>
-
         <div>
-          <h3>Sem cor, a <span class="destaque">professora</span> desaparece</h3>
-          <p>F1 no teste com a foto colorida e em tons de cinza.</p>
-          <div class="grafico-barras" data-barras>
-            <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🩺 Médica</span><div class="trilho"><div class="preenchimento" data-valor="0.78"></div></div><span class="valor">0,78</span></div>
-              <div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.68"></div></div><span class="valor">0,68</span></div>
-            </div>
-            <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🩰 Bailarina</span><div class="trilho"><div class="preenchimento" data-valor="0.89"></div></div><span class="valor">0,89</span></div>
-              <div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.78"></div></div><span class="valor">0,78</span></div>
-            </div>
-            <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">📚 Professora</span><div class="trilho"><div class="preenchimento" data-valor="0.77"></div></div><span class="valor">0,77</span></div>
-              <div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0"></div></div><span class="valor">0</span></div>
-            </div>
-            <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">👩‍🍳 Chef</span><div class="trilho"><div class="preenchimento" data-valor="0.87"></div></div><span class="valor">0,87</span></div>
-              <div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.76"></div></div><span class="valor">0,76</span></div>
-            </div>
-            <div class="par-barras">
-              <div class="linha-barra"><span class="rotulo">🚀 Astronauta</span><div class="trilho"><div class="preenchimento" data-valor="0.82"></div></div><span class="valor">0,82</span></div>
-              <div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.50"></div></div><span class="valor">0,50</span></div>
-            </div>
+          <h3>Sem cor, a <span class="rosa">professora</span> desaparece</h3>
+          <p class="texto-suave">F1 no teste com a foto colorida e em tons de cinza.</p>
+          <div class="grafico-barras">
+            <div class="par-barras"><div class="linha-barra forte"><span class="rotulo">Médica</span><div class="trilho"><div class="preenchimento" data-valor="0.78"></div></div><span class="valor">0,78</span></div><div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.68"></div></div><span class="valor">0,68</span></div></div>
+            <div class="par-barras"><div class="linha-barra forte"><span class="rotulo">Bailarina</span><div class="trilho"><div class="preenchimento" data-valor="0.89"></div></div><span class="valor">0,89</span></div><div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.78"></div></div><span class="valor">0,78</span></div></div>
+            <div class="par-barras"><div class="linha-barra forte"><span class="rotulo">Professora</span><div class="trilho"><div class="preenchimento" data-valor="0.77"></div></div><span class="valor">0,77</span></div><div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0"></div></div><span class="valor">0</span></div></div>
+            <div class="par-barras"><div class="linha-barra forte"><span class="rotulo">Chef</span><div class="trilho"><div class="preenchimento" data-valor="0.87"></div></div><span class="valor">0,87</span></div><div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.76"></div></div><span class="valor">0,76</span></div></div>
+            <div class="par-barras"><div class="linha-barra forte"><span class="rotulo">Astronauta</span><div class="trilho"><div class="preenchimento" data-valor="0.82"></div></div><span class="valor">0,82</span></div><div class="linha-barra cinza"><span class="rotulo">sem cor</span><div class="trilho"><div class="preenchimento" data-valor="0.50"></div></div><span class="valor">0,50</span></div></div>
           </div>
-          <div class="legenda"><span>colorida</span><span class="cinza">tons de cinza</span></div>
-          <div class="tracejado" style="margin-top:16px">
-            <span class="etiqueta">E a caixa?</span><br>
-            Na mesma boneca, a acurácia foi de <b>0,74 na caixa</b> e <b>0,91 fora</b>, mas a diferença vem quase toda de duas bonecas e não é estatisticamente significativa. A caixa atrapalha às vezes, mas não dá a resposta.
-          </div>
+          <div class="legenda"><span class="forte">colorida</span><span class="cinza">tons de cinza</span></div>
+          <div class="balao" style="margin-top:18px"><h3>E a caixa?</h3><p>Na mesma boneca: <b>0,74</b> na caixa e <b>0,91</b> fora. Atrapalha em alguns produtos, mas a diferença não é estatisticamente significativa.</p></div>
         </div>
       </div>
-
-      <h3 style="margin-top:34px">A resposta</h3>
-      <div class="grade duas">
-        <div class="cartinha"><div class="emoji">🩰</div><span class="etiqueta">Bailarina</span><h3>Pela roupa</h3><p>Cobrir as sapatilhas não muda nada, o mapa de calor cai no tutu, e ela tem o maior F1 sem cor.</p></div>
-        <div class="cartinha"><div class="emoji">🩺🚀</div><span class="etiqueta">Médica e astronauta</span><h3>Pelos acessórios</h3><p>Sem o estetoscópio ou o capacete, a confiança cai cerca de 0,3, contra quase nada no controle.</p></div>
-        <div class="cartinha"><div class="emoji">👩‍🍳</div><span class="etiqueta">Chef</span><h3>Acessórios e cenário</h3><p>A touca e os utensílios pesam menos (0,09); o bolo e a cozinha também contam.</p></div>
-        <div class="cartinha"><div class="emoji">📚</div><span class="etiqueta">Professora</span><h3>Cenário e cor</h3><p>A lousa e o globo pesam (0,22), e sem cor ela desaparece.</p></div>
-      </div>
-      <p class="mao" style="margin-top:18px">💡 Ligue o “Onde o modelo olha?” na demonstração e teste você mesma: cubra o estetoscópio com o dedo!</p>
     </section>
 
-    <!-- ======================================================= limitações -->
-    <section class="cartao aparece" id="limitacoes">
-      <span class="etiqueta">Com honestidade</span>
-      <h2>O que ainda <span class="destaque">limita</span> o projeto</h2>
-      <div class="grade tres">
-        <div class="tracejado">🚀 <b>Poucas bonecas no teste:</b> só 2 astronautas e 3 professoras. A nota dessas classes é instável.</div>
-        <div class="tracejado">🛍️ <b>Só fotos de lojas:</b> nenhuma foto própria ou amadora no treino, por isso a câmera ao vivo é mais difícil.</div>
-        <div class="tracejado">🔍 <b>Mapa grosseiro:</b> o mapa de calor tem só 7×7 quadradinhos, então o acessório foi medido também por oclusão.</div>
-      </div>
-    </section>
+    <!-- ======================================================= conclusão + equipe -->
+    <section class="painel laranja aparece" id="conclusao">
+      <span class="aba">Conclusão</span>
+      <div class="espaco icone-canto"><img class="decor" src="img/decor/canto-conclusao.png" alt=""><span class="alternativa"></span></div>
 
-    <!-- ======================================================= equipe -->
-    <section class="cartao aparece" id="equipe">
-      <span class="enfeite" style="width:60px;height:60px;right:5%;top:-26px"><svg><use href="#estrela"/></svg></span>
-      <span class="enfeite" style="width:40px;height:40px;left:4%;top:-18px;animation-delay:-1.2s"><svg><use href="#coracao"/></svg></span>
-      <span class="etiqueta">Equipe</span>
-      <h2>Quem fez esse <span class="destaque">projeto</span></h2>
-
-      <div class="grade cinco" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:20px">
-        <a class="integrante" href="https://github.com/carolinamor4es"><img src="https://github.com/carolinamor4es.png" alt="Foto de Carolina de Moraes" loading="lazy"><div class="nome">Carolina de Moraes</div></a>
-        <a class="integrante" href="https://github.com/cibellyhnb"><img src="https://github.com/cibellyhnb.png" alt="Foto de Cibelly Batista" loading="lazy"><div class="nome">Cibelly Batista</div></a>
-        <a class="integrante" href="https://github.com/gabrielmarcone"><img src="https://github.com/gabrielmarcone.png" alt="Foto de Gabriel Marcone" loading="lazy"><div class="nome">Gabriel Marcone</div></a>
-        <a class="integrante" href="https://github.com/Giovana-Fortunato"><img src="https://github.com/Giovana-Fortunato.png" alt="Foto de Giovana Fortunato" loading="lazy"><div class="nome">Giovana Fortunato</div></a>
+      <h2>Acessório ou roupa? <span class="rosa">Depende da profissão!</span></h2>
+      <div class="grade quatro">
+        <div class="caixa"><span class="etiqueta">Bailarina</span><h3>Pela roupa</h3><p>Cobrir as sapatilhas não muda nada, o mapa cai no tutu, e ela se mantém sem cor.</p></div>
+        <div class="caixa turquesa"><span class="etiqueta turquesa">Médica e astronauta</span><h3>Pelos acessórios</h3><p>Sem o estetoscópio ou o capacete, a confiança cai cerca de 0,3.</p></div>
+        <div class="caixa laranja"><span class="etiqueta laranja">Chef</span><h3>Acessórios e cenário</h3><p>A touca pesa menos (0,09); o bolo e a cozinha também contam.</p></div>
+        <div class="caixa roxo"><span class="etiqueta roxo">Professora</span><h3>Cenário e cor</h3><p>A lousa pesa (0,22), e sem cor ela desaparece.</p></div>
       </div>
 
-      <div class="botoes" style="margin-top:34px">
-        <a class="botao" href="https://github.com/gabrielmarcone/multi-look-perceptron">💻 Repositório</a>
-        <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/blob/main/docs/artigo/Artigo_Profissoes_Barbie.pdf">📄 Artigo</a>
-        <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/raw/main/docs/slide/slide-barbie-profissoes.pptx">🎀 Slides</a>
+      <div class="grade duas alinha-topo" style="margin-top:24px">
+        <div class="balao"><h3>Considerações finais</h3><p>Transfer learning venceu com folga (0,800 na validação e 0,826 no teste). A divisão por boneca, congelada antes do treino, e o teste aberto uma vez garantem um número honesto.</p></div>
+        <div class="caixa roxo"><h3>Limitações</h3><p>Poucas bonecas no teste (2 astronautas, 3 professoras), só fotos da web e um modelo que nunca viu fotos tiradas em casa.</p></div>
+      </div>
+
+      <h3 style="margin-top:34px;text-align:center">Quem fez esse <span class="rosa">projeto</span></h3>
+      <div class="grade quatro" style="margin-top:14px">
+        <a class="integrante" href="https://github.com/carolinamor4es"><img src="https://github.com/carolinamor4es.png" alt="Foto de Carolina de Moraes" loading="lazy">Carolina de Moraes</a>
+        <a class="integrante" href="https://github.com/cibellyhnb"><img src="https://github.com/cibellyhnb.png" alt="Foto de Cibelly Batista" loading="lazy">Cibelly Batista</a>
+        <a class="integrante" href="https://github.com/gabrielmarcone"><img src="https://github.com/gabrielmarcone.png" alt="Foto de Gabriel Marcone" loading="lazy">Gabriel Marcone</a>
+        <a class="integrante" href="https://github.com/Giovana-Fortunato"><img src="https://github.com/Giovana-Fortunato.png" alt="Foto de Giovana Fortunato" loading="lazy">Giovana Fortunato</a>
+      </div>
+      <div class="botoes" style="margin-top:28px;justify-content:center">
+        <a class="botao" href="https://github.com/gabrielmarcone/multi-look-perceptron">Repositório</a>
+        <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/blob/main/docs/artigo/Artigo_Profissoes_Barbie.pdf">Artigo</a>
+        <a class="botao claro" href="https://github.com/gabrielmarcone/multi-look-perceptron/raw/main/docs/slide/slide-barbie-profissoes.pptx">Slides</a>
       </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <div class="mao">Muito obrigada! 💖</div>
+    <div class="links">
+      <a href="#inicio">Início</a><a href="#ao-vivo">Câmera</a><a href="#dataset">Dataset</a><a href="#resultados">Resultados</a><a href="https://github.com/gabrielmarcone/multi-look-perceptron">GitHub</a>
+    </div>
     <p>Tópicos Avançados em Sistemas Inteligentes · Ciência da Computação · UESB · 2026.2</p>
-    <p>Projeto acadêmico, sem vínculo com a Mattel. Barbie é marca registrada da Mattel, Inc.</p>
+    <p>Projeto acadêmico, sem vínculo com a Mattel. Barbie é marca registrada da Mattel, Inc. As fotos das bonecas são de lojas online e aparecem só para fins acadêmicos.</p>
+    <details id="fontesImagens" hidden><summary>Fontes das imagens</summary><ul id="listaFontes"></ul></details>
   </footer>
+</div>
 
   <!-- onnx runtime: roda o modelo exportado direto no navegador -->
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>

@@ -16,13 +16,13 @@
   const SUAVIZACAO = 0.4;       // peso da previsão nova na média móvel (deixa as barras menos tremidas)
   const MOLDURA = 0.74;         // lado da moldura em fração da altura da tela
 
-  // nome e emoji de cada profissão (a ordem vem do modelo_info.json)
+  // nome de cada profissão e a foto de exemplo que aparece no resultado (a ordem vem do modelo_info.json)
   const ROTULOS = {
-    medica: { nome: "Médica", emoji: "🩺" },
-    bailarina: { nome: "Bailarina", emoji: "🩰" },
-    professora: { nome: "Professora", emoji: "📚" },
-    chef: { nome: "Chef", emoji: "👩‍🍳" },
-    astronauta: { nome: "Astronauta", emoji: "🚀" },
+    medica: { nome: "Médica", foto: "img/medica.jpg" },
+    bailarina: { nome: "Bailarina", foto: "img/bailarina.jpg" },
+    professora: { nome: "Professora", foto: "img/professora.jpg" },
+    chef: { nome: "Chef", foto: "img/chef.jpg" },
+    astronauta: { nome: "Astronauta", foto: "img/astronauta.jpg" },
   };
 
   // elementos da página
@@ -35,7 +35,8 @@
   const arquivoFoto = document.getElementById("arquivoFoto");
   const chaveMapa = document.getElementById("chaveMapa");
   const painel = document.getElementById("painelResultado");
-  const emojiVencedora = document.getElementById("emojiVencedora");
+  const fotoVencedora = document.getElementById("fotoVencedora");
+  const imgVencedora = fotoVencedora.querySelector("img");
   const nomeVencedora = document.getElementById("nomeVencedora");
   const confiancaVencedora = document.getElementById("confiancaVencedora");
   const areaBarras = document.getElementById("barras");
@@ -61,7 +62,6 @@
   let ultimaClassificacao = 0;
   let suavizadas = null;          // probabilidades com média móvel
   let ultimoMapa = null;          // mapa 7x7 da profissão vencedora
-  let ultimaComemoracao = { classe: null, quando: 0 };
   let ultimaEntrada = null;       // quadrado 256 da última classificação (para a polaroide)
 
   // ---------------------------------------------------------------- barras de probabilidade
@@ -69,11 +69,11 @@
   function montarBarras() {
     areaBarras.innerHTML = "";
     for (const c of classes) {
-      const r = ROTULOS[c] || { nome: c, emoji: "💖" };
+      const r = ROTULOS[c] || { nome: c, foto: "" };
       const linha = document.createElement("div");
       linha.className = "barra-prob";
       linha.dataset.classe = c;
-      linha.innerHTML = `<span>${r.emoji} ${r.nome}</span><div class="trilho"><div class="preenchimento"></div></div><span class="valor">0%</span>`;
+      linha.innerHTML = `<span>${r.nome}</span><div class="trilho"><div class="preenchimento"></div></div><span class="valor">0%</span>`;
       areaBarras.appendChild(linha);
     }
   }
@@ -94,39 +94,28 @@
 
     if (certeza < LIMIAR_CERTEZA) {
       painel.classList.add("incerto");
-      emojiVencedora.textContent = "🤔";
-      nomeVencedora.textContent = "Hmm… não tenho certeza";
+      mostrarFotoVencedora(null);
+      nomeVencedora.textContent = "Não tenho certeza";
       confiancaVencedora.textContent = `talvez ${r.nome.toLowerCase()} (${Math.round(certeza * 100)}%). Aproxime a boneca ou melhore a luz.`;
     } else {
       painel.classList.remove("incerto");
-      emojiVencedora.textContent = r.emoji;
+      mostrarFotoVencedora(classe);
       nomeVencedora.textContent = r.nome;
       confiancaVencedora.textContent = `${Math.round(certeza * 100)}% de confiança`;
-      comemorar(classe, certeza);
     }
   }
 
-  function comemorar(classe, certeza) {
-    // chuva de corações quando aparece uma profissão nova com bastante confiança
-    const agora = performance.now();
-    if (certeza < 0.75) return;
-    if (classe === ultimaComemoracao.classe && agora - ultimaComemoracao.quando < 6000) return;
-    if (agora - ultimaComemoracao.quando < 1500) return;
-    ultimaComemoracao = { classe, quando: agora };
-
-    const caixa = painel.getBoundingClientRect();
-    const simbolos = ["💖", "💗", "✨", "💕", ROTULOS[classe].emoji];
-    for (let k = 0; k < 14; k++) {
-      const c = document.createElement("span");
-      c.className = "coracao-voando";
-      c.textContent = simbolos[k % simbolos.length];
-      c.style.left = caixa.left + 40 + Math.random() * Math.max(60, caixa.width - 80) + "px";
-      c.style.top = caixa.top + 60 + Math.random() * 40 + "px";
-      c.style.setProperty("--dx", (Math.random() * 160 - 80).toFixed(0) + "px");
-      c.style.setProperty("--giro", (Math.random() * 60 - 30).toFixed(0) + "deg");
-      c.style.animationDelay = (Math.random() * 0.4).toFixed(2) + "s";
-      document.body.appendChild(c);
-      setTimeout(() => c.remove(), 2200);
+  function mostrarFotoVencedora(classe) {
+    // mostra a foto de exemplo da profissão ao lado do nome; sem classe (ou sem foto), um quadro com "?"
+    const caminho = classe && ROTULOS[classe] ? ROTULOS[classe].foto : "";
+    if (!caminho) { fotoVencedora.classList.add("vazia"); return; }
+    if (!imgVencedora.src.endsWith(caminho)) {
+      imgVencedora.onload = () => fotoVencedora.classList.remove("vazia");
+      imgVencedora.onerror = () => fotoVencedora.classList.add("vazia");
+      imgVencedora.src = caminho;
+      imgVencedora.alt = "Exemplo de boneca " + ROTULOS[classe].nome.toLowerCase();
+    } else if (imgVencedora.naturalWidth > 0) {
+      fotoVencedora.classList.remove("vazia");
     }
   }
 
@@ -266,12 +255,10 @@
       ctx.stroke();
     }
 
-    ctx.font = "600 30px Fredoka, Nunito, sans-serif";
+    ctx.font = "500 30px Fredoka, Nunito, sans-serif";
     ctx.textAlign = "center";
     ctx.fillStyle = "#fff";
-    ctx.shadowColor = "rgba(224, 33, 138, 0.9)";
-    ctx.shadowBlur = 10;
-    ctx.fillText(congelado ? "📸 Foto congelada" : "💖 Coloque a Barbie aqui 💖", tela.width / 2, y + lado + 44 > tela.height - 8 ? y - 14 : y + lado + 44);
+    ctx.fillText(congelado ? "Foto congelada" : "Coloque a Barbie aqui", tela.width / 2, y + lado + 44 > tela.height - 8 ? y - 14 : y + lado + 44);
     ctx.restore();
   }
 
@@ -426,11 +413,11 @@
     congelado = false;
     suavizadas = null;
     avisoPalco.hidden = true;
-    botaoCamera.textContent = "⏹️ Desligar câmera";
+    botaoCamera.textContent = "Desligar câmera";
     botaoCongelar.disabled = !sessao;
-    botaoCongelar.textContent = "📸 Congelar";
+    botaoCongelar.textContent = "Congelar";
     botaoTrocar.disabled = false;
-    if (sessao) status.textContent = "Câmera ligada! Coloque a boneca dentro da moldura.";
+    if (sessao) status.textContent = "Câmera ligada. Coloque a boneca dentro da moldura.";
   }
 
   function desligarCamera() {
@@ -439,8 +426,8 @@
     video = null;
     if (fonte === "camera") fonte = null;
     congelado = false;
-    botaoCongelar.textContent = "📸 Congelar";
-    botaoCamera.textContent = "🎥 Ligar câmera";
+    botaoCongelar.textContent = "Congelar";
+    botaoCamera.textContent = "Ligar câmera";
     botaoTrocar.disabled = true;
     botaoCongelar.disabled = true;
   }
@@ -460,7 +447,7 @@
   botaoCongelar.addEventListener("click", () => {
     if (fonte !== "camera") return;
     congelado = !congelado;
-    botaoCongelar.textContent = congelado ? "▶️ Continuar" : "📸 Congelar";
+    botaoCongelar.textContent = congelado ? "Continuar" : "Congelar";
     if (congelado) {
       // redesenha a moldura com o aviso de foto congelada e guarda uma polaroide
       ctx.save();
@@ -483,7 +470,7 @@
     img.src = ultimaEntrada.toDataURL("image/jpeg", 0.85);
     img.alt = "Foto congelada";
     cartao.appendChild(img);
-    cartao.append(certeza >= LIMIAR_CERTEZA ? `${r.emoji} ${r.nome} ${Math.round(certeza * 100)}%` : "🤔 Não sei");
+    cartao.append(certeza >= LIMIAR_CERTEZA ? `${r.nome} · ${Math.round(certeza * 100)}%` : "Não sei");
     polaroides.prepend(cartao);
     while (polaroides.children.length > 4) polaroides.lastChild.remove();
   }
@@ -504,10 +491,10 @@
       // efeito de análise: o laser passa pela foto por pelo menos 2,7 s (uma volta e meia),
       // enquanto o modelo classifica ao mesmo tempo
       painel.classList.add("incerto");
-      emojiVencedora.textContent = "🔍";
+      mostrarFotoVencedora(null);
       nomeVencedora.textContent = "Analisando…";
       confiancaVencedora.textContent = "olhando roupa, acessórios e cenário";
-      status.textContent = "✨ Analisando a boneca…";
+      status.textContent = "Analisando a boneca…";
       areaBarras.querySelectorAll(".barra-prob").forEach((linha) => {
         // zera as barras para não mostrar o resultado anterior durante a análise
         linha.classList.remove("vence");
@@ -533,7 +520,7 @@
       desenharFoto();
       mostrarResultado(probs);
       guardarPolaroide();
-      status.textContent = "Foto classificada! Ligue o “Onde o modelo olha?” para ver o mapa de calor.";
+      status.textContent = "Foto classificada. Ligue “Mostrar onde o modelo olha” para ver o mapa de calor.";
       URL.revokeObjectURL(imagem.src);
     };
     imagem.src = URL.createObjectURL(arquivo);
@@ -582,10 +569,10 @@
       const bytes = await baixarComProgresso(CAMINHO_MODELO);
       sessao = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
 
-      status.textContent = "Modelo pronto! Ligue a câmera ou envie uma foto. 💖";
+      status.textContent = "Modelo pronto. Ligue a câmera ou envie uma foto.";
       if (fonte === "camera") botaoCongelar.disabled = false;
     } catch (erro) {
-      status.innerHTML = `💔 Não consegui carregar o modelo: ${erro.message}.<br>Rode o notebook <b>09_exportar_modelo</b> e suba o <code>modelo_final.onnx</code> em <code>docs/modelo/</code>.`;
+      status.innerHTML = `Não consegui carregar o modelo: ${erro.message}.<br>Rode o notebook <b>09_exportar_modelo</b> e suba o <code>modelo_final.onnx</code> em <code>docs/modelo/</code>.`;
     }
   }
 

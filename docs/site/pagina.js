@@ -23,7 +23,7 @@
 
   // ---------------------------------------------------------------- menu marca a seção que está na tela
 
-  const links = [...document.querySelectorAll(".barra nav a")];
+  const links = [...document.querySelectorAll(".faixa-menu a")];
   const secoes = links.map((a) => document.querySelector(a.getAttribute("href")));
 
   function marcarMenu() {
@@ -37,11 +37,50 @@
   window.addEventListener("scroll", marcarMenu, { passive: true });
   marcarMenu();
 
+  // ---------------------------------------------------------------- espaços de imagem decorativa (img/decor/)
+
+  // se o arquivo não existir, o espaço ganha .sem-imagem e mostra a alternativa desenhada
+  document.querySelectorAll(".espaco > img.decor").forEach((img) => {
+    const espaco = img.parentElement;
+    const faltou = () => {
+      espaco.classList.add("sem-imagem");
+      // sem a ilustração grande da capa, o destaque ocupa a largura toda
+      if (espaco.id === "personagemCapa") espaco.closest(".capa")?.classList.add("sem-personagem");
+    };
+    if (img.complete && img.naturalWidth === 0) faltou();
+    img.addEventListener("error", faltou);
+  });
+
+  // ---------------------------------------------------------------- fotos que ainda não foram exportadas
+
+  // se uma foto da pasta img/ não existir, o quadro mostra o nome em rosa no lugar dela
+  document.querySelectorAll("img[data-foto]").forEach((img) => {
+    const marcar = () => img.closest(".foto")?.classList.add("sem-foto");
+    if (img.complete && img.naturalWidth === 0) marcar();
+    img.addEventListener("error", marcar);
+  });
+
+  // lista das fontes das fotos, gerada pelo notebook 09 (img/fontes.json)
+  fetch("img/fontes.json").then((r) => (r.ok ? r.json() : [])).then((fontes) => {
+    if (!fontes.length) return;
+    const lista = document.getElementById("listaFontes");
+    for (const f of fontes) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = f.pagina || f.url;
+      link.textContent = f.imagem;
+      link.rel = "noopener";
+      item.appendChild(link);
+      lista.appendChild(item);
+    }
+    document.getElementById("fontesImagens").hidden = false;
+  }).catch(() => {});
+
   // ---------------------------------------------------------------- matriz de confusão do teste
 
   // linhas = profissão real, colunas = profissão prevista (resultados/teste_final.json)
   const nomes = ["Médica", "Bailarina", "Professora", "Chef", "Astronauta"];
-  const emojis = ["🩺", "🩰", "📚", "👩‍🍳", "🚀"];
+  const curtos = ["Méd.", "Bail.", "Prof.", "Chef", "Astr."];
   const matriz = [
     [25, 0, 8, 0, 0],
     [0, 24, 0, 0, 6],
@@ -56,7 +95,7 @@
 
   // cabeçalho com as profissões previstas
   area.appendChild(document.createElement("div"));
-  emojis.forEach((e, j) => {
+  curtos.forEach((e, j) => {
     const cabeca = document.createElement("div");
     cabeca.className = "cabeca";
     cabeca.textContent = e;
@@ -69,7 +108,7 @@
 
     const lado = document.createElement("div");
     lado.className = "lado";
-    lado.textContent = emojis[i] + " " + nomes[i];
+    lado.textContent = nomes[i];
     area.appendChild(lado);
 
     linha.forEach((n, j) => {
@@ -77,24 +116,21 @@
       celula.className = "celula";
       celula.textContent = n;
 
-      // cor proporcional à fração da linha: acertos em rosa forte, erros em rosa claro
+      // cor proporcional à fração da linha: acertos em rosa forte, erros em rosa mais claro
       const fracao = n / total;
-      if (i === j) {
-        celula.style.background = `rgba(224, 33, 138, ${0.25 + 0.75 * fracao})`;
-        celula.style.color = fracao > 0.5 ? "#fff" : "#4a1036";
-      } else if (n > 0) {
-        celula.style.background = `rgba(94, 175, 188, ${0.2 + 0.8 * fracao * 2})`;
-        celula.style.color = "#4a1036";
-      } else {
+      if (n === 0) {
         celula.style.background = "#fff0f7";
-        celula.style.color = "#cbb4bf";
+        celula.style.color = "#d9bfcd";
+      } else {
+        celula.style.background = `rgba(224, 33, 138, ${0.15 + 0.85 * fracao})`;
+        celula.style.color = fracao > 0.45 ? "#fff" : "#4a1036";
       }
 
       // explicação em texto quando o mouse passa (ou o dedo toca) no quadradinho
       const explicar = () => {
         const pct = Math.round(fracao * 100);
         dica.innerHTML = i === j
-          ? `<b>${n} de ${total}</b> fotos de ${nomes[i].toLowerCase()} foram reconhecidas certo (${pct}%). ${emojis[i]}`
+          ? `<b>${n} de ${total}</b> fotos de ${nomes[i].toLowerCase()} foram reconhecidas certo (${pct}%).`
           : n > 0
             ? `<b>${n} de ${total}</b> fotos de ${nomes[i].toLowerCase()} foram confundidas com ${nomes[j].toLowerCase()} (${pct}%).`
             : `Nenhuma foto de ${nomes[i].toLowerCase()} virou ${nomes[j].toLowerCase()}.`;
